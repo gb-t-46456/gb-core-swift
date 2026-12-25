@@ -31,7 +31,7 @@ Sources/GBInspectorKit/  控制器协议引擎：GBInspectorClient、GBMDNSBrows
 Tests/                   GBCodecTests、GBCryptoTests、GBTransportTests、
                          GBStackTests、GBPairingTests、GBInspectorKitTests
 doc/DESIGN.md            架构设计说明
-doc/PAIRING_QR.md        配网二维码格式规范（v1）
+doc/PAIRING_QR.md        配网二维码格式规范（gb://?...）
 ```
 
 - 纯 Swift 实现，不使用 Java / xiot-core 运行时或任何第三方 Swift 依赖；仅依赖系统框架（Foundation、CryptoKit、CommonCrypto、dnssd、Network）。

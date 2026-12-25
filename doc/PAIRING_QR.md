@@ -1,4 +1,4 @@
-# GB 设备配网二维码格式（v2）
+# GB 设备配网二维码格式
 
 设备模拟器在设备启动后展示配网二维码，iPhone 调试器扫描二维码即可添加设备。二维码内容由核心库 `GBPairing` 模块的 `GBDeviceQRCode` 统一编码与解析，模拟器与调试器必须复用该实现，不要各自拼接或解析字符串。
 
@@ -7,22 +7,21 @@
 二维码内容是一个 URI，UTF-8 编码，查询参数按 `application/x-www-form-urlencoded` 风格使用 `URLComponents` 百分号编码（不是表单 `+` 空格编码）：
 
 ```
-gb-t-46456://add?v=2&did=<22hex>&host=<host>&port=<port>&psrc=<2hex>&ps=<11digits>[&name=<text>]
+gb://?did=<22hex>&host=<host>&port=<port>&psrc=<2hex>&ps=<11digits>[&name=<text>]
 ```
 
 示例：
 
 ```
-gb-t-46456://add?v=2&did=0123456789abcdef01234567&host=192.168.1.20&port=41000&psrc=00&ps=12345678901&name=Living%20Room%20Light
+gb://?did=0123456789abcdef01234567&host=192.168.1.20&port=41000&psrc=00&ps=12345678901&name=Living%20Room%20Light
 ```
 
-v2 只携带建立连接与配置关联所需的最小字段（`did`、`host`、`port`、`psrc`、`ps`）以及可选的设备名称 `name`。`cap`、`cat`、`catcode`、`model`、`piq`、`type` 不再出现在二维码中：控制器连接设备后通过明文 `ProductInfoRequest (0x0D)` 读取 ModelID、CategoryCode、产品信息查询 ID 等元数据。
+二维码只携带建立连接与配置关联所需的最小字段（`did`、`host`、`port`、`psrc`、`ps`）以及可选的设备名称 `name`。`gb` scheme 本身即标识本配网格式，因此不再携带动作 `add` 与版本参数 `v`；`cap`、`cat`、`catcode`、`model`、`piq`、`type` 也不出现在二维码中：控制器连接设备后通过明文 `ProductInfoRequest (0x0D)` 读取 ModelID、CategoryCode、产品信息查询 ID 等元数据。
 
 ## 2. 字段
 
 | 字段 | 必填 | 格式 | 说明 |
 | --- | --- | --- | --- |
-| `v` | 是 | 十进制整数 | 格式版本，当前固定为 `2`；解析同时兼容旧版 `v=1` |
 | `did` | 是 | 22 位十六进制 | 设备 DID，11 字节；编码输出小写，解析接受大小写 |
 | `host` | 是 | IP 地址或主机名 | 设备 UDP 端点所在地址，控制器直接连接该地址；不包含 `[]`、协议、端口、路径；1..255 字符 |
 | `port` | 是 | 十进制整数 | 设备实际监听的 UDP 端口，1..65535，禁止前导零（`0` 除外，但 0 非法） |
@@ -48,14 +47,14 @@ v2 只携带建立连接与配置关联所需的最小字段（`did`、`host`、
 
 `GBDeviceQRCode.parse(_:)` 与 `encodedString()` 执行以下严格校验：
 
-- URI 只接受 scheme `gb-t-46456`（不区分大小写）、host `add`（不区分大小写）、空 path 或 `/`；拒绝 userinfo、URL 端口、fragment、额外 path。
-- 查询键区分大小写；未知键忽略以兼容未来扩展；重复键、缺失必填键、未知版本号直接报错。
+- 当前格式 URI 固定为 scheme `gb`（不区分大小写）、空 host（`gb://?...`）、空 path 或 `/`；拒绝非空 host、userinfo、URL 端口、fragment、额外 path。
+- 查询键区分大小写；未知键忽略以兼容未来扩展；重复键、缺失必填键直接报错。
 - `GBDeviceQRCodeError` 细分错误：`malformedPayload`、`unsupportedScheme`、`unsupportedAction`、`unsupportedVersion`、`missingField`、`duplicateField`、`invalidField(field:reason:)`；`LocalizedError` 提供英文描述。
 - 十六进制字段必须非空、偶数位、仅含 `0-9a-fA-F`；不使用 `Data(hex:)` 的宽松清理（它允许空格/`0x` 前缀）。
-- 编码输出字段顺序固定为：`v`、`did`、`host`、`port`、`psrc`、`ps`（非 No-OOB 时）、`name`（有值时）；十六进制统一小写，`encodedString()` 始终输出 `v=2`。
+- 编码输出字段顺序固定为：`did`、`host`、`port`、`psrc`、`ps`（非 No-OOB 时）、`name`（有值时）；十六进制统一小写，`encodedString()` 始终输出 `gb://?...`。
 - 解析前忽略内容首尾空白/换行，其余不做纠正。
 - `passcodeSource == .noOOB` 时 `ps` 必须省略或为空；其他来源 `ps` 必须存在且为 11 位 ASCII 数字。
-- 兼容旧版 `v=1`：`parse(_:)` 仍接受 `v=1` 并校验其额外字段（`cap`、`cat`、`catcode`、`model`、`piq` 必填，`type` 可选），解析结果保留在 `GBDeviceQRCode` 的可选属性 `capability` / `categoryID` / `categoryCode` / `modelID` / `productInfoQueryID` / `typeURN` 中；再次 `encodedString()` 会输出最小 `v=2`。v2 解析结果中这些属性均为 `nil`。
+- 兼容旧版 `gb-t-46456://add?v=1|2`：`parse(_:)` 仍接受该 scheme 与动作 `add`；`v=1` 校验额外字段（`cap`、`cat`、`catcode`、`model`、`piq` 必填，`type` 可选）并保留在 `GBDeviceQRCode` 的可选属性 `capability` / `categoryID` / `categoryCode` / `modelID` / `productInfoQueryID` / `typeURN` 中；`v=2` 只接受最小字段。旧版解析结果再次 `encodedString()` 时统一输出 `gb://?...`，当前格式解析结果中上述元数据属性均为 `nil`。
 
 ## 4. 生命周期与安全
 
@@ -85,4 +84,4 @@ let code = try GBDeviceQRCode.parse(scannedPayload)
 
 ## 6. 测试
 
-`Tests/GBPairingTests/GBDeviceQRCodeTests.swift` 覆盖：v2 最小字段往返、旧版 v1 解析与转码、可选 `name` 省略、No-OOB 省略口令、动态口令与 IPv6 host、首尾空白、配置构造与来源选择、非法 envelope（scheme/action/version/path/fragment）、缺失/重复字段、v1/v2 各字段长度/格式校验以及口令来源与口令组合校验。
+`Tests/GBPairingTests/GBDeviceQRCodeTests.swift` 覆盖：`gb://` 最小字段往返、旧版 v1/v2 解析与转码、可选 `name` 省略、No-OOB 省略口令、动态口令与 IPv6 host、首尾空白、配置构造与来源选择、非法 envelope（scheme/host/path/fragment）、缺失/重复字段、当前格式与旧版各字段长度/格式校验以及口令来源与口令组合校验。

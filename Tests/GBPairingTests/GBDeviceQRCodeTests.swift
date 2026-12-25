@@ -34,6 +34,18 @@ final class GBDeviceQRCodeTests: XCTestCase {
         )
     }
 
+    private var legacyV2Payload: String {
+        [
+            "gb-t-46456://add?v=2",
+            "did=\(did.hexString)",
+            "host=192.168.1.20",
+            "port=41000",
+            "psrc=00",
+            "ps=12345678901",
+            "name=Living%20Room%20Light",
+        ].joined(separator: "&")
+    }
+
     private var legacyPayload: String {
         [
             "gb-t-46456://add?v=1",
@@ -52,10 +64,12 @@ final class GBDeviceQRCodeTests: XCTestCase {
         ].joined(separator: "&")
     }
 
-    func testRoundTripCanonicalPayloadIsMinimalV2() throws {
+    func testRoundTripCanonicalPayloadIsMinimal() throws {
         let code = try makeCode(name: "客厅吸顶灯 A&B + %20")
         let payload = try code.encodedString()
-        XCTAssertTrue(payload.hasPrefix("gb-t-46456://add?v=2&"))
+        XCTAssertTrue(payload.hasPrefix("gb://?"))
+        XCTAssertFalse(payload.contains("v="))
+        XCTAssertFalse(payload.contains("add"))
         XCTAssertTrue(payload.contains("did=\(did.hexString)"))
         XCTAssertTrue(payload.contains("host=192.168.1.20"))
         XCTAssertTrue(payload.contains("port=41000"))
@@ -80,7 +94,7 @@ final class GBDeviceQRCodeTests: XCTestCase {
         XCTAssertNil(parsed.typeURN)
     }
 
-    func testLegacyV1PayloadParsesAndEncodesAsV2() throws {
+    func testLegacyV1PayloadParsesAndEncodesAsCanonical() throws {
         let parsed = try GBDeviceQRCode.parse(legacyPayload)
         XCTAssertEqual(parsed.did, did)
         XCTAssertEqual(parsed.host, "192.168.1.20")
@@ -96,9 +110,31 @@ final class GBDeviceQRCodeTests: XCTestCase {
         XCTAssertEqual(parsed.typeURN, typeURN)
 
         let reencoded = try parsed.encodedString()
-        XCTAssertTrue(reencoded.hasPrefix("gb-t-46456://add?v=2&"))
+        XCTAssertTrue(reencoded.hasPrefix("gb://?"))
         XCTAssertFalse(reencoded.contains("cap="))
         XCTAssertFalse(reencoded.contains("type="))
+    }
+
+    func testLegacyV2PayloadParsesAndEncodesAsCanonical() throws {
+        let parsed = try GBDeviceQRCode.parse(legacyV2Payload)
+        XCTAssertEqual(parsed.did, did)
+        XCTAssertEqual(parsed.host, "192.168.1.20")
+        XCTAssertEqual(parsed.port, 41000)
+        XCTAssertEqual(parsed.passcodeSource, .staticPasscode)
+        XCTAssertEqual(parsed.passcode, "12345678901")
+        XCTAssertEqual(parsed.name, "Living Room Light")
+        XCTAssertNil(parsed.capability)
+        XCTAssertNil(parsed.categoryID)
+        XCTAssertNil(parsed.categoryCode)
+        XCTAssertNil(parsed.modelID)
+        XCTAssertNil(parsed.productInfoQueryID)
+        XCTAssertNil(parsed.typeURN)
+
+        let reencoded = try parsed.encodedString()
+        XCTAssertTrue(reencoded.hasPrefix("gb://?"))
+        XCTAssertFalse(reencoded.contains("add"))
+        XCTAssertFalse(reencoded.contains("v="))
+        XCTAssertEqual(try GBDeviceQRCode.parse(reencoded), parsed)
     }
 
     func testRoundTripWithoutOptionalFields() throws {
@@ -168,7 +204,8 @@ final class GBDeviceQRCodeTests: XCTestCase {
         XCTAssertNil(dynamicCode.productInfoQueryID)
         XCTAssertNil(dynamicCode.typeURN)
         let payload = try dynamicCode.encodedString()
-        XCTAssertTrue(payload.contains("v=2"))
+        XCTAssertTrue(payload.hasPrefix("gb://?"))
+        XCTAssertFalse(payload.contains("v="))
         XCTAssertFalse(payload.contains("cap="))
         XCTAssertEqual(try GBDeviceQRCode.parse(payload), dynamicCode)
 
@@ -200,10 +237,20 @@ final class GBDeviceQRCodeTests: XCTestCase {
         XCTAssertThrowsError(try GBDeviceQRCode.parse("gb-t-46456://add?v=1#frag")) { error in
             XCTAssertEqual(error as? GBDeviceQRCodeError, .malformedPayload)
         }
-        var payload = try makeCode().encodedString()
-        payload = payload.replacingOccurrences(of: "v=2", with: "v=3")
-        XCTAssertThrowsError(try GBDeviceQRCode.parse(payload)) { error in
+        var legacyV2 = legacyV2Payload
+        legacyV2 = legacyV2.replacingOccurrences(of: "v=2", with: "v=3")
+        XCTAssertThrowsError(try GBDeviceQRCode.parse(legacyV2)) { error in
             XCTAssertEqual(error as? GBDeviceQRCodeError, .unsupportedVersion("3"))
+        }
+        let base = try makeCode().encodedString()
+        XCTAssertThrowsError(try GBDeviceQRCode.parse(base.replacingOccurrences(of: "gb://?", with: "gb://add?"))) { error in
+            XCTAssertEqual(error as? GBDeviceQRCodeError, .malformedPayload)
+        }
+        XCTAssertThrowsError(try GBDeviceQRCode.parse(base.replacingOccurrences(of: "gb://?", with: "gb:///extra?"))) { error in
+            XCTAssertEqual(error as? GBDeviceQRCodeError, .malformedPayload)
+        }
+        XCTAssertThrowsError(try GBDeviceQRCode.parse(base + "#frag")) { error in
+            XCTAssertEqual(error as? GBDeviceQRCodeError, .malformedPayload)
         }
         let missingLegacyMetadata = legacyPayload.replacingOccurrences(of: "&cap=0620", with: "")
         XCTAssertThrowsError(try GBDeviceQRCode.parse(missingLegacyMetadata)) { error in
@@ -217,7 +264,7 @@ final class GBDeviceQRCodeTests: XCTestCase {
     func testMalformedAndDuplicateFieldsRejected() throws {
         let base = try makeCode().encodedString()
 
-        let missingDID = base.replacingOccurrences(of: "&did=\(did.hexString)", with: "")
+        let missingDID = base.replacingOccurrences(of: "did=\(did.hexString)&", with: "")
         XCTAssertThrowsError(try GBDeviceQRCode.parse(missingDID)) { error in
             XCTAssertEqual(error as? GBDeviceQRCodeError, .missingField("did"))
         }

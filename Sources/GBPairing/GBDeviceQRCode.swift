@@ -39,24 +39,31 @@ extension GBDeviceQRCodeError: LocalizedError {
 /// Pairing QR payload for adding a GB device from a controller (for example an
 /// iPhone inspector scanning the QR code shown by the macOS device simulator).
 ///
-/// Canonical v2 URI layout (minimal pairing set):
+/// Canonical URI layout (minimal pairing set):
 ///
-///     gb-t-46456://add?v=2&did=<22hex>&host=<ip-or-host>&port=<udp>&psrc=<2hex>
+///     gb://?did=<22hex>&host=<ip-or-host>&port=<udp>&psrc=<2hex>
 ///       &ps=<11-digits>&name=<urlencoded>
 ///
 /// `ps` is omitted for No-OOB (`psrc=ff`); `name` is optional. Model, category,
-/// capability and type metadata are intentionally not carried in v2; the
-/// controller reads product info from the device after connecting.
+/// capability and type metadata are intentionally not carried in the QR code;
+/// the controller reads product info from the device after connecting.
 ///
-/// Version 1 payloads are still accepted by `parse(_:)` for compatibility.
+/// Legacy `gb-t-46456://add?v=1|2` payloads are still accepted by `parse(_:)`
+/// for compatibility, but `encodedString()` always emits the canonical
+/// `gb://` layout.
 /// See `doc/PAIRING_QR.md` in the core repository for the full specification.
 public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
-    public static let scheme = "gb-t-46456"
+    public static let scheme = "gb"
+    /// Legacy v1/v2 QR payload scheme.
+    public static let legacyScheme = "gb-t-46456"
+    /// Legacy action host used by `legacyScheme`.
     public static let action = "add"
-    public static let currentVersion = 2
     /// Legacy v1 payloads carried extra metadata fields. They are parsed but
     /// never emitted by `encodedString()`.
     public static let legacyVersion = 1
+    /// Legacy v2 payloads carried the minimal pairing set under `legacyScheme`.
+    /// They are parsed but never emitted by `encodedString()`.
+    public static let legacyMinimalVersion = 2
 
     /// Device DID, exactly 11 bytes.
     public var did: Data
@@ -165,11 +172,10 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
 
     // MARK: Encoding
 
-    /// Validates all fields and returns the canonical `gb-t-46456://add?...` URI.
+    /// Validates all fields and returns the canonical `gb://?...` URI.
     public func encodedString() throws -> String {
         try validate()
         var items: [URLQueryItem] = [
-            URLQueryItem(name: "v", value: String(Self.currentVersion)),
             URLQueryItem(name: "did", value: did.hexString),
             URLQueryItem(name: "host", value: host),
             URLQueryItem(name: "port", value: String(port)),
@@ -183,7 +189,7 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         }
         var components = URLComponents()
         components.scheme = Self.scheme
-        components.host = Self.action
+        components.host = ""
         components.queryItems = items
         guard let encoded = components.string else {
             throw GBDeviceQRCodeError.invalidField(field: "payload", reason: "could not encode URI")
@@ -203,14 +209,9 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         guard let scheme = components.scheme else {
             throw GBDeviceQRCodeError.malformedPayload
         }
-        guard scheme.lowercased() == Self.scheme else {
+        let loweredScheme = scheme.lowercased()
+        guard loweredScheme == Self.scheme || loweredScheme == Self.legacyScheme else {
             throw GBDeviceQRCodeError.unsupportedScheme(scheme)
-        }
-        guard let hostAction = components.host else {
-            throw GBDeviceQRCodeError.malformedPayload
-        }
-        guard hostAction.lowercased() == Self.action else {
-            throw GBDeviceQRCodeError.unsupportedAction(hostAction)
         }
         guard components.user == nil, components.password == nil, components.port == nil else {
             throw GBDeviceQRCodeError.malformedPayload
@@ -222,6 +223,81 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
             throw GBDeviceQRCodeError.malformedPayload
         }
 
+        if loweredScheme == Self.scheme {
+            return try parseMinimal(components: components)
+        }
+        return try parseLegacy(components: components)
+    }
+
+    private static func parseMinimal(components: URLComponents) throws -> GBDeviceQRCode {
+        // Canonical `gb://?...` has an empty authority. Reject non-empty hosts
+        // so `gb://add?...` cannot silently drift back into an action-based URI.
+        guard components.host == nil || components.host == "" else {
+            throw GBDeviceQRCodeError.malformedPayload
+        }
+        let fields = try queryFields(from: components)
+        let minimal = try parseMinimalFields(from: fields)
+        return try GBDeviceQRCode(
+            did: minimal.did,
+            host: minimal.host,
+            port: minimal.port,
+            passcode: minimal.passcode,
+            passcodeSource: minimal.passcodeSource,
+            name: minimal.name
+        )
+    }
+
+    private static func parseLegacy(components: URLComponents) throws -> GBDeviceQRCode {
+        guard let hostAction = components.host else {
+            throw GBDeviceQRCodeError.malformedPayload
+        }
+        guard hostAction.lowercased() == Self.action else {
+            throw GBDeviceQRCodeError.unsupportedAction(hostAction)
+        }
+        let fields = try queryFields(from: components)
+        let version = try requiredField("v", in: fields)
+        guard version == String(Self.legacyMinimalVersion) || version == String(Self.legacyVersion) else {
+            throw GBDeviceQRCodeError.unsupportedVersion(version)
+        }
+        let minimal = try parseMinimalFields(from: fields)
+
+        if version == String(Self.legacyVersion) {
+            let capabilityString = try requiredField("cap", in: fields)
+            guard capabilityString.count == 4, let capability = UInt16(capabilityString, radix: 16) else {
+                throw GBDeviceQRCodeError.invalidField(field: "cap", reason: "must be 4 hex digits")
+            }
+            let categoryID = try requiredField("cat", in: fields)
+            let categoryCode = try parseHex(try requiredField("catcode", in: fields), field: "catcode", exactBytes: 3)
+            let modelID = try parseHex(try requiredField("model", in: fields), field: "model", minBytes: 1, maxBytes: 64)
+            let productInfoQueryID = try requiredField("piq", in: fields)
+            let typeURN = fields["type"]
+            return try GBDeviceQRCode(
+                did: minimal.did,
+                host: minimal.host,
+                port: minimal.port,
+                passcode: minimal.passcode,
+                passcodeSource: minimal.passcodeSource,
+                capability: capability,
+                categoryID: categoryID,
+                categoryCode: categoryCode,
+                modelID: modelID,
+                productInfoQueryID: productInfoQueryID,
+                name: minimal.name,
+                typeURN: typeURN
+            )
+        }
+
+        return try GBDeviceQRCode(
+            did: minimal.did,
+            host: minimal.host,
+            port: minimal.port,
+            passcode: minimal.passcode,
+            passcodeSource: minimal.passcodeSource,
+            name: minimal.name
+        )
+    }
+
+    private static func queryFields(from components: URLComponents) throws -> [String: String] {
         var fields: [String: String] = [:]
         for item in components.queryItems ?? [] {
             if fields[item.name] != nil {
@@ -229,26 +305,33 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
             }
             fields[item.name] = item.value ?? ""
         }
+        return fields
+    }
 
-        func required(_ key: String) throws -> String {
-            guard let value = fields[key] else {
-                throw GBDeviceQRCodeError.missingField(key)
-            }
-            return value
+    private static func requiredField(_ key: String, in fields: [String: String]) throws -> String {
+        guard let value = fields[key] else {
+            throw GBDeviceQRCodeError.missingField(key)
         }
+        return value
+    }
 
-        let version = try required("v")
-        guard version == String(Self.currentVersion) || version == String(Self.legacyVersion) else {
-            throw GBDeviceQRCodeError.unsupportedVersion(version)
-        }
+    private struct MinimalFields {
+        let did: Data
+        let host: String
+        let port: UInt16
+        let passcode: String
+        let passcodeSource: GBPasscodeSource
+        let name: String?
+    }
 
-        let did = try parseHex(try required("did"), field: "did", exactBytes: 11)
-        let host = try required("host")
-        let portString = try required("port")
+    private static func parseMinimalFields(from fields: [String: String]) throws -> MinimalFields {
+        let did = try parseHex(try requiredField("did", in: fields), field: "did", exactBytes: 11)
+        let host = try requiredField("host", in: fields)
+        let portString = try requiredField("port", in: fields)
         guard let port = parsePort(portString), port != 0 else {
             throw GBDeviceQRCodeError.invalidField(field: "port", reason: "must be a decimal integer in 1...65535")
         }
-        let sourceString = try required("psrc")
+        let sourceString = try requiredField("psrc", in: fields)
         guard sourceString.count == 2,
               let sourceRaw = parseStrictHexByte(sourceString),
               let source = GBPasscodeSource(rawValue: sourceRaw) else {
@@ -262,48 +345,20 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
             }
             passcode = ""
         } else {
-            let supplied = try required("ps")
+            let supplied = try requiredField("ps", in: fields)
             guard isValidPasscode(supplied) else {
                 throw GBDeviceQRCodeError.invalidField(field: "ps", reason: "must be 11 ASCII digits")
             }
             passcode = supplied
         }
 
-        let name = fields["name"]
-
-        if version == String(Self.legacyVersion) {
-            let capabilityString = try required("cap")
-            guard capabilityString.count == 4, let capability = UInt16(capabilityString, radix: 16) else {
-                throw GBDeviceQRCodeError.invalidField(field: "cap", reason: "must be 4 hex digits")
-            }
-            let categoryID = try required("cat")
-            let categoryCode = try parseHex(try required("catcode"), field: "catcode", exactBytes: 3)
-            let modelID = try parseHex(try required("model"), field: "model", minBytes: 1, maxBytes: 64)
-            let productInfoQueryID = try required("piq")
-            let typeURN = fields["type"]
-            return try GBDeviceQRCode(
-                did: did,
-                host: host,
-                port: port,
-                passcode: passcode,
-                passcodeSource: source,
-                capability: capability,
-                categoryID: categoryID,
-                categoryCode: categoryCode,
-                modelID: modelID,
-                productInfoQueryID: productInfoQueryID,
-                name: name,
-                typeURN: typeURN
-            )
-        }
-
-        return try GBDeviceQRCode(
+        return MinimalFields(
             did: did,
             host: host,
             port: port,
             passcode: passcode,
             passcodeSource: source,
-            name: name
+            name: fields["name"]
         )
     }
 

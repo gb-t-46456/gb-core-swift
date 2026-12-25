@@ -22,7 +22,7 @@
 6. 语言模式：Swift 5（`swiftLanguageModes: [.v5]`），最低 macOS 14 / iOS 17；库代码不得依赖 AppKit / UIKit / SwiftUI。
 7. 物模型 URN 命名空间固定为 `gb-t-46456`，不要再写回 `gb-spec`。
 8. 改动实现必须同步文档：`doc/DESIGN.md`、`doc/PAIRING_QR.md`（二维码格式）、本文件、`README.md`（如涉及）。
-10. **配网二维码格式属于共享契约**：模拟器展示二维码与 iPhone 扫描二维码必须通过 `GBDeviceQRCode.encodedString()` / `GBDeviceQRCode.parse(_:)`，不要在 App 内重复解析；修改格式需提升 `v` 或保持向后兼容。
+10. **配网二维码格式属于共享契约**：模拟器展示二维码与 iPhone 扫描二维码必须通过 `GBDeviceQRCode.encodedString()` / `GBDeviceQRCode.parse(_:)`，不要在 App 内重复解析；修改格式需保持 `parse(_:)` 对旧格式向后兼容并同步文档与测试。
 9. **所有 shell 命令使用绝对路径或先 `cd` 到本仓库目录**，避免 cwd 漂移写错文件。
 
 ## 模块速查
@@ -36,7 +36,7 @@ Sources/GBTransport/    GBTransportFrame、GBReliableTransport、GBUDPTransport�
                         GBMDNSAdvertisement、GBMDNSAdvertiser
 Sources/GBStack/        GBProtocol、GBStackEvent、GBACL、GBDeviceConfiguration、GBDeviceServer
                         （+Association / +Session / +ACL / +ProductInfo / +Business）
-Sources/GBPairing/      GBDeviceQRCode 配网二维码（gb-t-46456://add?...）编解码与校验
+Sources/GBPairing/      GBDeviceQRCode 配网二维码（gb://?...，兼容旧版 gb-t-46456://add?v=1|2）编解码与校验
 Sources/GBDeviceCoreKit/ 聚合 library product（@_exported 全部共享模块）
 Sources/GBInspectorKit/
   GBInspectorClient.swift     控制器状态机：connect / 产品信息 / 关联 / 会话 / 模型 / 业务 / ACL / 心跳 / 断开
