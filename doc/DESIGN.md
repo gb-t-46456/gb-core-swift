@@ -27,7 +27,7 @@ GBInspectorKit
 
 ## 配网二维码（`GBPairing`）
 
-- `GBDeviceQRCode` 定义精简配网 URI：`gb://?did=...&host=...&port=...&psrc=...&ps=...[&name=...]`；`parse(_:)` 仍兼容旧版 `gb-t-46456://add?v=1|2`，`encodedString()` 始终输出 `gb://?...`。字段与校验规则详见 `doc/PAIRING_QR.md`。
+- `GBDeviceQRCode` 定义精简配网 URI：`gb://?did=...&host=...&port=...&psrc=...&ps=...`；`parse(_:)` 仍兼容旧版 `gb-t-46456://add?v=1|2`，`encodedString()` 始终输出 `gb://?...`。字段与校验规则详见 `doc/PAIRING_QR.md`。
 - 模拟器在设备启动后以实际监听端口、LAN IPv4 与当前配置生成并展示二维码；iPhone 调试器用 `AVCaptureMetadataOutput` 扫描二维码后调用 `GBDeviceQRCode.parse(_:)` 得到连接目标与关联口令/来源。
 - 口令来源选择（`preferredPasscodeSource(for:)`）与设备端 `GBDeviceServer` 口令解析规则保持一致；No-OOB 不携带 `ps`。
 - 编解码完全基于 Foundation `URLComponents`，不依赖 UI/系统扫码框架，可跨 macOS / iOS 复用。

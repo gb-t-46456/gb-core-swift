@@ -7,16 +7,16 @@
 二维码内容是一个 URI，UTF-8 编码，查询参数按 `application/x-www-form-urlencoded` 风格使用 `URLComponents` 百分号编码（不是表单 `+` 空格编码）：
 
 ```
-gb://?did=<22hex>&host=<host>&port=<port>&psrc=<2hex>&ps=<11digits>[&name=<text>]
+gb://?did=<22hex>&host=<host>&port=<port>&psrc=<2hex>&ps=<11digits>
 ```
 
 示例：
 
 ```
-gb://?did=0123456789abcdef01234567&host=192.168.1.20&port=41000&psrc=00&ps=12345678901&name=Living%20Room%20Light
+gb://?did=0123456789abcdef01234567&host=192.168.1.20&port=41000&psrc=00&ps=12345678901
 ```
 
-二维码只携带建立连接与配置关联所需的最小字段（`did`、`host`、`port`、`psrc`、`ps`）以及可选的设备名称 `name`。`gb` scheme 本身即标识本配网格式，因此不再携带动作 `add` 与版本参数 `v`；`cap`、`cat`、`catcode`、`model`、`piq`、`type` 也不出现在二维码中：控制器连接设备后通过明文 `ProductInfoRequest (0x0D)` 读取 ModelID、CategoryCode、产品信息查询 ID 等元数据。
+二维码只携带建立连接与配置关联所需的最小字段（`did`、`host`、`port`、`psrc`、`ps`）。`gb` scheme 本身即标识本配网格式，因此不再携带动作 `add` 与版本参数 `v`；设备名称 `name` 以及 `cap`、`cat`、`catcode`、`model`、`piq`、`type` 均不携带：控制器本地默认显示 `GB Device <DID 后 4 位>`，连接设备后通过明文 `ProductInfoRequest (0x0D)` 读取 ModelID、CategoryCode、产品信息查询 ID 等元数据。
 
 ## 2. 字段
 
@@ -27,7 +27,6 @@ gb://?did=0123456789abcdef01234567&host=192.168.1.20&port=41000&psrc=00&ps=12345
 | `port` | 是 | 十进制整数 | 设备实际监听的 UDP 端口，1..65535，禁止前导零（`0` 除外，但 0 非法） |
 | `psrc` | 是 | 2 位十六进制 | 配置关联口令来源，取值见下表；解析接受大小写 |
 | `ps` | 除 No-OOB 外必填 | 11 位 ASCII 数字 | 配置关联口令；`psrc=ff`（No-OOB）时不出现，其余来源必须为 11 位数字 |
-| `name` | 否 | UTF-8 文本 | 设备展示名，1..128 字符，不能含控制字符，不能有首尾空白 |
 
 ### 口令来源 `psrc`
 
@@ -51,10 +50,10 @@ gb://?did=0123456789abcdef01234567&host=192.168.1.20&port=41000&psrc=00&ps=12345
 - 查询键区分大小写；未知键忽略以兼容未来扩展；重复键、缺失必填键直接报错。
 - `GBDeviceQRCodeError` 细分错误：`malformedPayload`、`unsupportedScheme`、`unsupportedAction`、`unsupportedVersion`、`missingField`、`duplicateField`、`invalidField(field:reason:)`；`LocalizedError` 提供英文描述。
 - 十六进制字段必须非空、偶数位、仅含 `0-9a-fA-F`；不使用 `Data(hex:)` 的宽松清理（它允许空格/`0x` 前缀）。
-- 编码输出字段顺序固定为：`did`、`host`、`port`、`psrc`、`ps`（非 No-OOB 时）、`name`（有值时）；十六进制统一小写，`encodedString()` 始终输出 `gb://?...`。
+- 编码输出字段顺序固定为：`did`、`host`、`port`、`psrc`、`ps`（非 No-OOB 时）；十六进制统一小写，`encodedString()` 始终输出 `gb://?...`。
 - 解析前忽略内容首尾空白/换行，其余不做纠正。
 - `passcodeSource == .noOOB` 时 `ps` 必须省略或为空；其他来源 `ps` 必须存在且为 11 位 ASCII 数字。
-- 兼容旧版 `gb-t-46456://add?v=1|2`：`parse(_:)` 仍接受该 scheme 与动作 `add`；`v=1` 校验额外字段（`cap`、`cat`、`catcode`、`model`、`piq` 必填，`type` 可选）并保留在 `GBDeviceQRCode` 的可选属性 `capability` / `categoryID` / `categoryCode` / `modelID` / `productInfoQueryID` / `typeURN` 中；`v=2` 只接受最小字段。旧版解析结果再次 `encodedString()` 时统一输出 `gb://?...`，当前格式解析结果中上述元数据属性均为 `nil`。
+- 兼容旧版 `gb-t-46456://add?v=1|2`：`parse(_:)` 仍接受该 scheme 与动作 `add`；`v=1` 校验额外字段（`cap`、`cat`、`catcode`、`model`、`piq` 必填，`type` 可选）并保留在 `GBDeviceQRCode` 的可选属性 `capability` / `categoryID` / `categoryCode` / `modelID` / `productInfoQueryID` / `typeURN` 中；`v=2` 只接受最小字段。旧版 payload 中的 `name` 作为未知键忽略；旧版解析结果再次 `encodedString()` 时统一输出 `gb://?...`，当前格式解析结果中上述元数据属性均为 `nil`。
 
 ## 4. 生命周期与安全
 
@@ -62,7 +61,7 @@ gb://?did=0123456789abcdef01234567&host=192.168.1.20&port=41000&psrc=00&ps=12345
 2. 二维码中的 `host` 是模拟器所在主机在局域网中的 IPv4 地址（优先非回环 `en*` 接口，其次 `utun`/其他非回环接口，再次主机名 `.local`，最后回退 `127.0.0.1`）；`port` 必须是实际绑定端口（配置端口为 0 时为系统分配端口）。
 3. 设备配置关联窗口关闭时，二维码仍可展示但关联会被设备拒绝（`windowClosed`）；界面提示用户重新打开关联窗口或恢复出厂重置。
 4. 二维码包含配置关联口令（或动态口令），属于敏感信息；只在可信网络内展示，不要截图外传。关联成功后控制器保存设备配置与 LTK，后续会话恢复不再依赖口令。
-5. `name` 仅用于设备列表展示与连接前确认；连接后控制器从设备产品信息读取 ModelID、CategoryCode、ProductInfoQueryID 等并更新本地保存的设备信息。
+5. 二维码不携带设备名称；控制器添加设备时本地默认命名为 `GB Device <DID 后 4 位>`，连接后从设备产品信息读取 ModelID、CategoryCode、ProductInfoQueryID 等并更新本地保存的设备信息。
 
 ## 5. Swift 用法
 
@@ -79,9 +78,9 @@ let payload = try qr.encodedString()
 
 // 控制器端（iPhone）：解析扫码结果
 let code = try GBDeviceQRCode.parse(scannedPayload)
-// code.did / code.host / code.port / code.passcode / code.passcodeSource / code.name
+// code.did / code.host / code.port / code.passcode / code.passcodeSource
 ```
 
 ## 6. 测试
 
-`Tests/GBPairingTests/GBDeviceQRCodeTests.swift` 覆盖：`gb://` 最小字段往返、旧版 v1/v2 解析与转码、可选 `name` 省略、No-OOB 省略口令、动态口令与 IPv6 host、首尾空白、配置构造与来源选择、非法 envelope（scheme/host/path/fragment）、缺失/重复字段、当前格式与旧版各字段长度/格式校验以及口令来源与口令组合校验。
+`Tests/GBPairingTests/GBDeviceQRCodeTests.swift` 覆盖：`gb://` 最小字段往返、旧版 v1/v2 解析与转码（忽略其中的 `name`）、No-OOB 省略口令、动态口令与 IPv6 host、首尾空白、配置构造与来源选择、非法 envelope（scheme/host/path/fragment）、缺失/重复字段、当前格式与旧版各字段长度/格式校验以及口令来源与口令组合校验。

@@ -15,7 +15,6 @@ final class GBDeviceQRCodeTests: XCTestCase {
         source: GBPasscodeSource = .staticPasscode,
         capability: UInt16? = nil,
         categoryID: String? = nil,
-        name: String? = "Living Room Light",
         typeURN: String? = nil
     ) throws -> GBDeviceQRCode {
         try GBDeviceQRCode(
@@ -29,7 +28,6 @@ final class GBDeviceQRCodeTests: XCTestCase {
             categoryCode: capability != nil ? categoryCode : nil,
             modelID: capability != nil ? modelID : nil,
             productInfoQueryID: capability != nil ? "1000" : nil,
-            name: name,
             typeURN: typeURN
         )
     }
@@ -65,7 +63,7 @@ final class GBDeviceQRCodeTests: XCTestCase {
     }
 
     func testRoundTripCanonicalPayloadIsMinimal() throws {
-        let code = try makeCode(name: "客厅吸顶灯 A&B + %20")
+        let code = try makeCode()
         let payload = try code.encodedString()
         XCTAssertTrue(payload.hasPrefix("gb://?"))
         XCTAssertFalse(payload.contains("v="))
@@ -75,7 +73,7 @@ final class GBDeviceQRCodeTests: XCTestCase {
         XCTAssertTrue(payload.contains("port=41000"))
         XCTAssertTrue(payload.contains("psrc=00"))
         XCTAssertTrue(payload.contains("ps=12345678901"))
-        XCTAssertTrue(payload.contains("name="))
+        XCTAssertFalse(payload.contains("name="))
         XCTAssertFalse(payload.contains("cap="))
         XCTAssertFalse(payload.contains("cat="))
         XCTAssertFalse(payload.contains("catcode="))
@@ -101,7 +99,6 @@ final class GBDeviceQRCodeTests: XCTestCase {
         XCTAssertEqual(parsed.port, 41000)
         XCTAssertEqual(parsed.passcodeSource, .staticPasscode)
         XCTAssertEqual(parsed.passcode, "12345678901")
-        XCTAssertEqual(parsed.name, "Living Room Light")
         XCTAssertEqual(parsed.capability, 0x0620)
         XCTAssertEqual(parsed.categoryID, "W0")
         XCTAssertEqual(parsed.categoryCode, categoryCode)
@@ -113,6 +110,7 @@ final class GBDeviceQRCodeTests: XCTestCase {
         XCTAssertTrue(reencoded.hasPrefix("gb://?"))
         XCTAssertFalse(reencoded.contains("cap="))
         XCTAssertFalse(reencoded.contains("type="))
+        XCTAssertFalse(reencoded.contains("name="))
     }
 
     func testLegacyV2PayloadParsesAndEncodesAsCanonical() throws {
@@ -122,7 +120,6 @@ final class GBDeviceQRCodeTests: XCTestCase {
         XCTAssertEqual(parsed.port, 41000)
         XCTAssertEqual(parsed.passcodeSource, .staticPasscode)
         XCTAssertEqual(parsed.passcode, "12345678901")
-        XCTAssertEqual(parsed.name, "Living Room Light")
         XCTAssertNil(parsed.capability)
         XCTAssertNil(parsed.categoryID)
         XCTAssertNil(parsed.categoryCode)
@@ -134,11 +131,12 @@ final class GBDeviceQRCodeTests: XCTestCase {
         XCTAssertTrue(reencoded.hasPrefix("gb://?"))
         XCTAssertFalse(reencoded.contains("add"))
         XCTAssertFalse(reencoded.contains("v="))
+        XCTAssertFalse(reencoded.contains("name="))
         XCTAssertEqual(try GBDeviceQRCode.parse(reencoded), parsed)
     }
 
-    func testRoundTripWithoutOptionalFields() throws {
-        let code = try makeCode(name: nil, typeURN: nil)
+    func testRoundTripWithoutLegacyTypeField() throws {
+        let code = try makeCode(typeURN: nil)
         let payload = try code.encodedString()
         XCTAssertFalse(payload.contains("name="))
         XCTAssertFalse(payload.contains("type="))
@@ -196,7 +194,6 @@ final class GBDeviceQRCodeTests: XCTestCase {
         XCTAssertEqual(dynamicCode.passcodeSource, .configDynamicPIN)
         XCTAssertEqual(dynamicCode.passcode, "98765432109")
         XCTAssertEqual(dynamicCode.did, did)
-        XCTAssertEqual(dynamicCode.name, "Dynamic Device")
         XCTAssertNil(dynamicCode.capability)
         XCTAssertNil(dynamicCode.categoryID)
         XCTAssertNil(dynamicCode.categoryCode)
@@ -206,6 +203,7 @@ final class GBDeviceQRCodeTests: XCTestCase {
         let payload = try dynamicCode.encodedString()
         XCTAssertTrue(payload.hasPrefix("gb://?"))
         XCTAssertFalse(payload.contains("v="))
+        XCTAssertFalse(payload.contains("name="))
         XCTAssertFalse(payload.contains("cap="))
         XCTAssertEqual(try GBDeviceQRCode.parse(payload), dynamicCode)
 
@@ -288,9 +286,6 @@ final class GBDeviceQRCodeTests: XCTestCase {
         XCTAssertThrowsError(try makeCode(categoryID: "W"))
         XCTAssertThrowsError(try makeCode(categoryID: "W-"))
         XCTAssertThrowsError(try makeCode(categoryID: "中文"))
-        XCTAssertThrowsError(try makeCode(name: ""))
-        XCTAssertThrowsError(try makeCode(name: "Bad\nName"))
-        XCTAssertThrowsError(try makeCode(name: " leading"))
         XCTAssertThrowsError(try makeCode(typeURN: "not-a-urn"))
 
         let valid = try makeCode()

@@ -41,12 +41,12 @@ extension GBDeviceQRCodeError: LocalizedError {
 ///
 /// Canonical URI layout (minimal pairing set):
 ///
-///     gb://?did=<22hex>&host=<ip-or-host>&port=<udp>&psrc=<2hex>
-///       &ps=<11-digits>&name=<urlencoded>
+///     gb://?did=<22hex>&host=<ip-or-host>&port=<udp>&psrc=<2hex>&ps=<11-digits>
 ///
-/// `ps` is omitted for No-OOB (`psrc=ff`); `name` is optional. Model, category,
+/// `ps` is omitted for No-OOB (`psrc=ff`). Device name, model, category,
 /// capability and type metadata are intentionally not carried in the QR code;
-/// the controller reads product info from the device after connecting.
+/// the controller reads product info from the device after connecting and uses
+/// a local default display name derived from the DID.
 ///
 /// Legacy `gb-t-46456://add?v=1|2` payloads are still accepted by `parse(_:)`
 /// for compatibility, but `encodedString()` always emits the canonical
@@ -75,8 +75,6 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
     public var passcode: String
     /// Passcode source reported during association.
     public var passcodeSource: GBPasscodeSource
-    /// Optional human-readable device name.
-    public var name: String?
     /// Legacy v1 metadata: device capability bitmask (`GBDeviceCapability`).
     public var capability: UInt16?
     /// Legacy v1 metadata: category ID, two ASCII alphanumeric characters.
@@ -101,7 +99,6 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         categoryCode: Data? = nil,
         modelID: Data? = nil,
         productInfoQueryID: String? = nil,
-        name: String? = nil,
         typeURN: String? = nil
     ) throws {
         self.did = did
@@ -114,7 +111,6 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         self.categoryCode = categoryCode
         self.modelID = modelID
         self.productInfoQueryID = productInfoQueryID
-        self.name = name
         self.typeURN = typeURN
         try validate()
     }
@@ -140,14 +136,12 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         guard let passcode = String(data: passcodeData, encoding: .utf8) else {
             throw GBDeviceQRCodeError.invalidField(field: "ps", reason: "passcode is not valid UTF-8")
         }
-        let trimmedName = configuration.name.trimmingCharacters(in: .whitespacesAndNewlines)
         try self.init(
             did: configuration.did,
             host: host,
             port: port,
             passcode: passcode,
-            passcodeSource: source,
-            name: trimmedName.isEmpty ? nil : trimmedName
+            passcodeSource: source
         )
     }
 
@@ -183,9 +177,6 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         ]
         if passcodeSource != .noOOB {
             items.append(URLQueryItem(name: "ps", value: passcode))
-        }
-        if let name {
-            items.append(URLQueryItem(name: "name", value: name))
         }
         var components = URLComponents()
         components.scheme = Self.scheme
@@ -242,8 +233,7 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
             host: minimal.host,
             port: minimal.port,
             passcode: minimal.passcode,
-            passcodeSource: minimal.passcodeSource,
-            name: minimal.name
+            passcodeSource: minimal.passcodeSource
         )
     }
 
@@ -282,7 +272,6 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
                 categoryCode: categoryCode,
                 modelID: modelID,
                 productInfoQueryID: productInfoQueryID,
-                name: minimal.name,
                 typeURN: typeURN
             )
         }
@@ -292,8 +281,7 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
             host: minimal.host,
             port: minimal.port,
             passcode: minimal.passcode,
-            passcodeSource: minimal.passcodeSource,
-            name: minimal.name
+            passcodeSource: minimal.passcodeSource
         )
     }
 
@@ -321,7 +309,6 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         let port: UInt16
         let passcode: String
         let passcodeSource: GBPasscodeSource
-        let name: String?
     }
 
     private static func parseMinimalFields(from fields: [String: String]) throws -> MinimalFields {
@@ -357,8 +344,7 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
             host: host,
             port: port,
             passcode: passcode,
-            passcodeSource: source,
-            name: fields["name"]
+            passcodeSource: source
         )
     }
 
@@ -399,17 +385,6 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         }
         if let productInfoQueryID {
             try Self.validatePrintableASCII(productInfoQueryID, field: "piq", maxLength: 64)
-        }
-        if let name {
-            guard !name.isEmpty, name.count <= 128 else {
-                throw GBDeviceQRCodeError.invalidField(field: "name", reason: "must be 1...128 characters")
-            }
-            guard !name.unicodeScalars.contains(where: { $0.properties.generalCategory == .control }) else {
-                throw GBDeviceQRCodeError.invalidField(field: "name", reason: "must not contain control characters")
-            }
-            guard name == name.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else {
-                throw GBDeviceQRCodeError.invalidField(field: "name", reason: "must not have leading/trailing whitespace")
-            }
         }
         if let typeURN {
             guard !typeURN.isEmpty, typeURN.count <= 256 else {
