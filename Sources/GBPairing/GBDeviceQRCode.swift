@@ -1,0 +1,470 @@
+import Foundation
+import GBCodec
+import GBModel
+import GBTransport
+import GBStack
+
+/// Errors thrown while validating, encoding or parsing a GB device pairing QR code.
+public enum GBDeviceQRCodeError: Error, Equatable, Sendable {
+    case malformedPayload
+    case unsupportedScheme(String)
+    case unsupportedAction(String)
+    case unsupportedVersion(String)
+    case missingField(String)
+    case duplicateField(String)
+    case invalidField(field: String, reason: String)
+}
+
+extension GBDeviceQRCodeError: LocalizedError {
+    public var errorDescription: String? {
+        switch self {
+        case .malformedPayload:
+            return "Malformed GB pairing QR payload"
+        case .unsupportedScheme(let scheme):
+            return "Unsupported QR scheme '\(scheme)'"
+        case .unsupportedAction(let action):
+            return "Unsupported QR action '\(action)'"
+        case .unsupportedVersion(let version):
+            return "Unsupported QR format version '\(version)'"
+        case .missingField(let field):
+            return "Missing QR field '\(field)'"
+        case .duplicateField(let field):
+            return "Duplicate QR field '\(field)'"
+        case .invalidField(let field, let reason):
+            return "Invalid QR field '\(field)': \(reason)"
+        }
+    }
+}
+
+/// Pairing QR payload for adding a GB device from a controller (for example an
+/// iPhone inspector scanning the QR code shown by the macOS device simulator).
+///
+/// Canonical URI layout:
+///
+///     gb-t-46456://add?v=1&did=<22hex>&host=<ip-or-host>&port=<udp>&psrc=<2hex>
+///       &ps=<11-digits>&cap=<4hex>&cat=<2-char>&catcode=<6hex>&model=<hex>
+///       &piq=<query-id>&name=<urlencoded>&type=<urlencoded-urn>
+///
+/// `ps` is omitted for No-OOB (`psrc=ff`); `name` and `type` are optional.
+/// See `doc/PAIRING_QR.md` in the core repository for the full specification.
+public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
+    public static let scheme = "gb-t-46456"
+    public static let action = "add"
+    public static let currentVersion = 1
+
+    /// Device DID, exactly 11 bytes.
+    public var did: Data
+    /// Device LAN host or IP address of its UDP endpoint.
+    public var host: String
+    /// Device UDP port.
+    public var port: UInt16
+    /// Pairing passcode. Empty for No-OOB, otherwise 11 ASCII digits.
+    public var passcode: String
+    /// Passcode source reported during association.
+    public var passcodeSource: GBPasscodeSource
+    /// Device capability bitmask (`GBDeviceCapability`).
+    public var capability: UInt16
+    /// Category ID, two ASCII alphanumeric characters (e.g. `W0`).
+    public var categoryID: String
+    /// Category code, exactly 3 bytes.
+    public var categoryCode: Data
+    /// Model ID, 1...64 bytes.
+    public var modelID: Data
+    /// Product info query ID (1...64 printable ASCII characters).
+    public var productInfoQueryID: String
+    /// Optional human-readable device name.
+    public var name: String?
+    /// Optional device type URN (`urn:gb-t-46456:device:...`).
+    public var typeURN: String?
+
+    public init(
+        did: Data,
+        host: String,
+        port: UInt16,
+        passcode: String,
+        passcodeSource: GBPasscodeSource,
+        capability: UInt16,
+        categoryID: String,
+        categoryCode: Data,
+        modelID: Data,
+        productInfoQueryID: String,
+        name: String? = nil,
+        typeURN: String? = nil
+    ) throws {
+        self.did = did
+        self.host = host
+        self.port = port
+        self.passcode = passcode
+        self.passcodeSource = passcodeSource
+        self.capability = capability
+        self.categoryID = categoryID
+        self.categoryCode = categoryCode
+        self.modelID = modelID
+        self.productInfoQueryID = productInfoQueryID
+        self.name = name
+        self.typeURN = typeURN
+        try validate()
+    }
+
+    /// Builds a QR payload from a device configuration using the simulator's
+    /// effective passcode for the selected source.
+    public init(
+        configuration: GBDeviceConfiguration,
+        host: String,
+        port: UInt16,
+        passcodeSource: GBPasscodeSource? = nil,
+        typeURN: String? = nil
+    ) throws {
+        let source = passcodeSource ?? Self.preferredPasscodeSource(for: configuration)
+        let passcodeData: Data
+        switch source {
+        case .noOOB:
+            passcodeData = Data()
+        case .productDynamicPIN, .configDynamicPIN, .scanConfigQR:
+            passcodeData = configuration.dynamicPasscode ?? configuration.staticPasscode
+        default:
+            passcodeData = configuration.staticPasscode
+        }
+        guard let passcode = String(data: passcodeData, encoding: .utf8) else {
+            throw GBDeviceQRCodeError.invalidField(field: "ps", reason: "passcode is not valid UTF-8")
+        }
+        let trimmedName = configuration.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedType = typeURN?.trimmingCharacters(in: .whitespacesAndNewlines)
+        try self.init(
+            did: configuration.did,
+            host: host,
+            port: port,
+            passcode: passcode,
+            passcodeSource: source,
+            capability: configuration.capability,
+            categoryID: configuration.categoryID,
+            categoryCode: configuration.normalizedCategoryCode,
+            modelID: configuration.modelID,
+            productInfoQueryID: configuration.productInfoQueryID,
+            name: trimmedName.isEmpty ? nil : trimmedName,
+            typeURN: (trimmedType?.isEmpty ?? true) ? nil : trimmedType
+        )
+    }
+
+    /// Selects the passcode source the simulator should advertise for a device,
+    /// matching how `GBDeviceServer` resolves passcodes for each source.
+    public static func preferredPasscodeSource(for configuration: GBDeviceConfiguration) -> GBPasscodeSource {
+        if configuration.isNoOOBDevice { return .noOOB }
+        let capability = configuration.capability
+        let hasDynamic = !(configuration.dynamicPasscode ?? Data()).isEmpty
+        if hasDynamic {
+            if capability & GBDeviceCapability.configPIN != 0 { return .configDynamicPIN }
+            if capability & GBDeviceCapability.productPIN != 0 { return .productDynamicPIN }
+        }
+        if capability & GBDeviceCapability.staticPasscode != 0 { return .staticPasscode }
+        if capability & GBDeviceCapability.configPIN != 0 { return .configDynamicPIN }
+        if capability & GBDeviceCapability.productPIN != 0 { return .productDynamicPIN }
+        if capability & GBDeviceCapability.configScansProductQR != 0 { return .scanProductQR }
+        if capability & GBDeviceCapability.productScansConfigQR != 0 { return .scanConfigQR }
+        if capability & GBDeviceCapability.nfc != 0 { return .nfc }
+        return .staticPasscode
+    }
+
+    // MARK: Encoding
+
+    /// Validates all fields and returns the canonical `gb-t-46456://add?...` URI.
+    public func encodedString() throws -> String {
+        try validate()
+        var items: [URLQueryItem] = [
+            URLQueryItem(name: "v", value: String(Self.currentVersion)),
+            URLQueryItem(name: "did", value: did.hexString),
+            URLQueryItem(name: "host", value: host),
+            URLQueryItem(name: "port", value: String(port)),
+            URLQueryItem(name: "psrc", value: String(format: "%02x", passcodeSource.rawValue)),
+        ]
+        if passcodeSource != .noOOB {
+            items.append(URLQueryItem(name: "ps", value: passcode))
+        }
+        items.append(contentsOf: [
+            URLQueryItem(name: "cap", value: String(format: "%04x", capability)),
+            URLQueryItem(name: "cat", value: categoryID),
+            URLQueryItem(name: "catcode", value: categoryCode.hexString),
+            URLQueryItem(name: "model", value: modelID.hexString),
+            URLQueryItem(name: "piq", value: productInfoQueryID),
+        ])
+        if let name {
+            items.append(URLQueryItem(name: "name", value: name))
+        }
+        if let typeURN {
+            items.append(URLQueryItem(name: "type", value: typeURN))
+        }
+        var components = URLComponents()
+        components.scheme = Self.scheme
+        components.host = Self.action
+        components.queryItems = items
+        guard let encoded = components.string else {
+            throw GBDeviceQRCodeError.invalidField(field: "payload", reason: "could not encode URI")
+        }
+        return encoded
+    }
+
+    // MARK: Parsing
+
+    /// Parses and validates a pairing QR payload. Leading/trailing whitespace is
+    /// ignored; all other syntax is checked strictly.
+    public static func parse(_ payload: String) throws -> GBDeviceQRCode {
+        let trimmed = payload.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, let components = URLComponents(string: trimmed) else {
+            throw GBDeviceQRCodeError.malformedPayload
+        }
+        guard let scheme = components.scheme else {
+            throw GBDeviceQRCodeError.malformedPayload
+        }
+        guard scheme.lowercased() == Self.scheme else {
+            throw GBDeviceQRCodeError.unsupportedScheme(scheme)
+        }
+        guard let hostAction = components.host else {
+            throw GBDeviceQRCodeError.malformedPayload
+        }
+        guard hostAction.lowercased() == Self.action else {
+            throw GBDeviceQRCodeError.unsupportedAction(hostAction)
+        }
+        guard components.user == nil, components.password == nil, components.port == nil else {
+            throw GBDeviceQRCodeError.malformedPayload
+        }
+        guard components.path.isEmpty || components.path == "/" else {
+            throw GBDeviceQRCodeError.malformedPayload
+        }
+        guard components.fragment == nil else {
+            throw GBDeviceQRCodeError.malformedPayload
+        }
+
+        var fields: [String: String] = [:]
+        for item in components.queryItems ?? [] {
+            if fields[item.name] != nil {
+                throw GBDeviceQRCodeError.duplicateField(item.name)
+            }
+            fields[item.name] = item.value ?? ""
+        }
+
+        func required(_ key: String) throws -> String {
+            guard let value = fields[key] else {
+                throw GBDeviceQRCodeError.missingField(key)
+            }
+            return value
+        }
+
+        let version = try required("v")
+        guard version == String(Self.currentVersion) else {
+            throw GBDeviceQRCodeError.unsupportedVersion(version)
+        }
+
+        let did = try parseHex(try required("did"), field: "did", exactBytes: 11)
+        let host = try required("host")
+        let portString = try required("port")
+        guard let port = parsePort(portString), port != 0 else {
+            throw GBDeviceQRCodeError.invalidField(field: "port", reason: "must be a decimal integer in 1...65535")
+        }
+        let sourceString = try required("psrc")
+        guard sourceString.count == 2,
+              let sourceRaw = parseStrictHexByte(sourceString),
+              let source = GBPasscodeSource(rawValue: sourceRaw) else {
+            throw GBDeviceQRCodeError.invalidField(field: "psrc", reason: "unknown passcode source")
+        }
+
+        let passcode: String
+        if source == .noOOB {
+            if let supplied = fields["ps"], !supplied.isEmpty {
+                throw GBDeviceQRCodeError.invalidField(field: "ps", reason: "must be omitted for No-OOB")
+            }
+            passcode = ""
+        } else {
+            let supplied = try required("ps")
+            guard isValidPasscode(supplied) else {
+                throw GBDeviceQRCodeError.invalidField(field: "ps", reason: "must be 11 ASCII digits")
+            }
+            passcode = supplied
+        }
+
+        let capabilityString = try required("cap")
+        guard capabilityString.count == 4, let capability = UInt16(capabilityString, radix: 16) else {
+            throw GBDeviceQRCodeError.invalidField(field: "cap", reason: "must be 4 hex digits")
+        }
+        let categoryID = try required("cat")
+        let categoryCode = try parseHex(try required("catcode"), field: "catcode", exactBytes: 3)
+        let modelID = try parseHex(try required("model"), field: "model", minBytes: 1, maxBytes: 64)
+        let productInfoQueryID = try required("piq")
+
+        let name = fields["name"]
+        let typeURN = fields["type"]
+
+        let code = try GBDeviceQRCode(
+            did: did,
+            host: host,
+            port: port,
+            passcode: passcode,
+            passcodeSource: source,
+            capability: capability,
+            categoryID: categoryID,
+            categoryCode: categoryCode,
+            modelID: modelID,
+            productInfoQueryID: productInfoQueryID,
+            name: name,
+            typeURN: typeURN
+        )
+        return code
+    }
+
+    // MARK: Validation
+
+    /// Checks all field invariants, throwing `GBDeviceQRCodeError` on the first
+    /// violation.
+    public func validate() throws {
+        guard did.count == 11 else {
+            throw GBDeviceQRCodeError.invalidField(field: "did", reason: "must be 11 bytes")
+        }
+        try Self.validateHost(host)
+        guard port != 0 else {
+            throw GBDeviceQRCodeError.invalidField(field: "port", reason: "must be in 1...65535")
+        }
+        switch passcodeSource {
+        case .noOOB:
+            guard passcode.isEmpty else {
+                throw GBDeviceQRCodeError.invalidField(field: "ps", reason: "must be empty for No-OOB")
+            }
+        default:
+            guard Self.isValidPasscode(passcode) else {
+                throw GBDeviceQRCodeError.invalidField(field: "ps", reason: "must be 11 ASCII digits")
+            }
+        }
+        try Self.validateCategoryID(categoryID)
+        guard categoryCode.count == 3 else {
+            throw GBDeviceQRCodeError.invalidField(field: "catcode", reason: "must be 3 bytes")
+        }
+        guard (1...64).contains(modelID.count) else {
+            throw GBDeviceQRCodeError.invalidField(field: "model", reason: "must be 1...64 bytes")
+        }
+        try Self.validatePrintableASCII(productInfoQueryID, field: "piq", maxLength: 64)
+        if let name {
+            guard !name.isEmpty, name.count <= 128 else {
+                throw GBDeviceQRCodeError.invalidField(field: "name", reason: "must be 1...128 characters")
+            }
+            guard !name.unicodeScalars.contains(where: { $0.properties.generalCategory == .control }) else {
+                throw GBDeviceQRCodeError.invalidField(field: "name", reason: "must not contain control characters")
+            }
+            guard name == name.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else {
+                throw GBDeviceQRCodeError.invalidField(field: "name", reason: "must not have leading/trailing whitespace")
+            }
+        }
+        if let typeURN {
+            guard !typeURN.isEmpty, typeURN.count <= 256 else {
+                throw GBDeviceQRCodeError.invalidField(field: "type", reason: "must be 1...256 characters")
+            }
+            guard GBDeviceTypeInfo(urn: typeURN) != nil else {
+                throw GBDeviceQRCodeError.invalidField(field: "type", reason: "must be a device type URN")
+            }
+            guard typeURN == typeURN.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !typeURN.unicodeScalars.contains(where: { CharacterSet.whitespacesAndNewlines.contains($0) || $0.properties.generalCategory == .control }) else {
+                throw GBDeviceQRCodeError.invalidField(field: "type", reason: "must not contain whitespace or control characters")
+            }
+        }
+    }
+
+    private static func validateHost(_ host: String) throws {
+        guard !host.isEmpty, host.count <= 255 else {
+            throw GBDeviceQRCodeError.invalidField(field: "host", reason: "must be 1...255 characters")
+        }
+        guard host == host.trimmingCharacters(in: .whitespacesAndNewlines) else {
+            throw GBDeviceQRCodeError.invalidField(field: "host", reason: "must not have leading/trailing whitespace")
+        }
+        let forbidden = CharacterSet.whitespacesAndNewlines
+            .union(.controlCharacters)
+            .union(CharacterSet(charactersIn: "/?#@"))
+        guard host.unicodeScalars.allSatisfy({ $0.isASCII && !forbidden.contains($0) }) else {
+            throw GBDeviceQRCodeError.invalidField(field: "host", reason: "must be an IP address or hostname")
+        }
+    }
+
+    private static func validateCategoryID(_ value: String) throws {
+        let scalars = value.unicodeScalars
+        guard scalars.count == 2, scalars.allSatisfy({ $0.isASCII && (CharacterSet.alphanumerics.contains($0)) }) else {
+            throw GBDeviceQRCodeError.invalidField(field: "cat", reason: "must be 2 ASCII alphanumeric characters")
+        }
+    }
+
+    private static func validatePrintableASCII(_ value: String, field: String, maxLength: Int) throws {
+        guard !value.isEmpty, value.count <= maxLength else {
+            throw GBDeviceQRCodeError.invalidField(field: field, reason: "must be 1...\(maxLength) characters")
+        }
+        guard value.unicodeScalars.allSatisfy({ (0x20...0x7E).contains($0.value) }) else {
+            throw GBDeviceQRCodeError.invalidField(field: field, reason: "must be printable ASCII")
+        }
+    }
+
+    private static func isValidPasscode(_ value: String) -> Bool {
+        let scalars = value.unicodeScalars
+        return scalars.count == 11 && scalars.allSatisfy { (0x30...0x39).contains($0.value) }
+    }
+
+    private static func parsePort(_ value: String) -> UInt16? {
+        guard !value.isEmpty, value.count <= 5, value.allSatisfy({ $0.isASCII && $0.isNumber }) else {
+            return nil
+        }
+        guard let port = UInt16(value), String(port) == value else { return nil }
+        return port
+    }
+
+    private static func parseStrictHexByte(_ value: String) -> UInt8? {
+        guard value.count == 2, value.unicodeScalars.allSatisfy({ isHexDigit($0) }) else { return nil }
+        return UInt8(value, radix: 16)
+    }
+
+    private static func isHexDigit(_ scalar: Unicode.Scalar) -> Bool {
+        switch scalar.value {
+        case 0x30...0x39, 0x41...0x46, 0x61...0x66:
+            return true
+        default:
+            return false
+        }
+    }
+
+    private static func parseHex(
+        _ value: String,
+        field: String,
+        exactBytes: Int? = nil,
+        minBytes: Int? = nil,
+        maxBytes: Int? = nil
+    ) throws -> Data {
+        let scalars = Array(value.unicodeScalars)
+        guard !scalars.isEmpty, scalars.count % 2 == 0 else {
+            throw GBDeviceQRCodeError.invalidField(field: field, reason: "must be non-empty even-length hex")
+        }
+        guard scalars.allSatisfy({ isHexDigit($0) }) else {
+            throw GBDeviceQRCodeError.invalidField(field: field, reason: "must contain only hex digits")
+        }
+        let byteCount = scalars.count / 2
+        if let exactBytes, byteCount != exactBytes {
+            throw GBDeviceQRCodeError.invalidField(field: field, reason: "must be \(exactBytes) bytes")
+        }
+        if let minBytes, byteCount < minBytes {
+            throw GBDeviceQRCodeError.invalidField(field: field, reason: "must be at least \(minBytes) bytes")
+        }
+        if let maxBytes, byteCount > maxBytes {
+            throw GBDeviceQRCodeError.invalidField(field: field, reason: "must be at most \(maxBytes) bytes")
+        }
+        var bytes: [UInt8] = []
+        bytes.reserveCapacity(byteCount)
+        var index = 0
+        while index < scalars.count {
+            let high = hexValue(scalars[index])
+            let low = hexValue(scalars[index + 1])
+            bytes.append((high << 4) | low)
+            index += 2
+        }
+        return Data(bytes)
+    }
+
+    private static func hexValue(_ scalar: Unicode.Scalar) -> UInt8 {
+        switch scalar.value {
+        case 0x30...0x39: return UInt8(scalar.value - 0x30)
+        case 0x41...0x46: return UInt8(scalar.value - 0x41 + 10)
+        case 0x61...0x66: return UInt8(scalar.value - 0x61 + 10)
+        default: return 0
+        }
+    }
+}

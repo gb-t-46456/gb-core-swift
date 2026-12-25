@@ -3,3 +3,4 @@
 @_exported import GBModel
 @_exported import GBTransport
 @_exported import GBStack
+@_exported import GBPairing

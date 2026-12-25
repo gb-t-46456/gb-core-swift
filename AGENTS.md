@@ -4,23 +4,25 @@
 
 ## 项目是什么
 
-本仓库是 GB 智能家居互联互通（第 1 部分：局域网接入要求）协议的 Swift 共享库，供两个独立的 macOS App 仓库依赖：
+本仓库是 GB 智能家居互联互通（第 1 部分：局域网接入要求）协议的 Swift 共享库，供独立 App 仓库依赖：
 
 - `gb-t-46456-device-simulator-for-mac`：设备模拟器，只依赖 `GBDeviceCoreKit`。
-- `gb-t-46456-device-inspector-for-mac`：设备调试器/控制器，依赖 `GBDeviceCoreKit` 与 `GBInspectorKit`。
+- `gb-t-46456-device-inspector-for-mac`：macOS 设备调试器/控制器，依赖 `GBDeviceCoreKit` 与 `GBInspectorKit`。
+- `gb-t-46456-device-inspector-for-iphone`：iPhone 设备调试器/控制器，扫码添加设备，依赖 `GBDeviceCoreKit` 与 `GBInspectorKit`。
 
-本仓库只包含协议栈、物模型与控制器协议引擎，不包含 SwiftUI/AppKit App 代码。
+本仓库只包含协议栈、物模型、配网二维码格式与控制器协议引擎，不包含 SwiftUI/AppKit/UIKit App 代码。
 
 ## 硬性约束
 
 1. **纯 Swift**。不引入 Java 子进程、xiot-core 运行时或第三方 Swift 依赖。允许使用系统框架：Foundation / CryptoKit / CommonCrypto / dnssd / Network（库代码不依赖 SwiftUI / AppKit）。
-2. **协议实现只有一份**。设备端与控制器共用 `GBCodec` / `GBCrypto` / `GBModel` / `GBTransport` / `GBStack`；`GBDeviceCoreKit` 用 `@_exported import` 聚合它们。控制器特有逻辑（状态机、DNS-SD 浏览、远端模型解析、日志条目）放在 `GBInspectorKit`。
+2. **协议实现只有一份**。设备端与控制器共用 `GBCodec` / `GBCrypto` / `GBModel` / `GBTransport` / `GBStack`；配网二维码格式由 `GBPairing` 的 `GBDeviceQRCode` 统一编解码；`GBDeviceCoreKit` 用 `@_exported import` 聚合它们。控制器特有逻辑（状态机、DNS-SD 浏览、远端模型解析、日志条目）放在 `GBInspectorKit`。
 3. **不要为每个产品手写设备类**。设备来自 `Sources/GBModel/Resources/templates/*.json` 与 `products/*.json`；新增产品 = 新增 JSON。
 4. **设计与代码对齐 xiot-core 思路**：产品规范（`GBSpecification` / `gb-spec.json`）→ 产品模板（`GBDeviceTemplate`）→ 产品定义（`GBProductDefinition`）→ 运行时设备实例（`GBDeviceInstance` / `GBService` / `GBProperty`），约束与访问控制（`GBAccess` / `GBPropertyConstraint`）与数值缩放（`scale` 系数）统一校验。
 5. **规格以 Part 1 Markdown 为准**：`/Users/ouyang/works/openxiot/gb-t-46456/gb-t-46456/gb-iot/智能家居互联互通_第1部分_局域网接入要求_12221500_清稿.md`。第 1 部分与第 2 部分操作码/mDNS 键不一致时以第 1 部分为准。**不要读取 `gb-iot/doc/` 里的 docx（用户明确要求）；只有用户明确核对原件时才动它**。
-6. 语言模式：Swift 5（`swiftLanguageModes: [.v5]`），macOS 14+。
+6. 语言模式：Swift 5（`swiftLanguageModes: [.v5]`），最低 macOS 14 / iOS 17；库代码不得依赖 AppKit / UIKit / SwiftUI。
 7. 物模型 URN 命名空间固定为 `gb-t-46456`，不要再写回 `gb-spec`。
-8. 改动实现必须同步文档：`doc/DESIGN.md`、本文件、`README.md`（如涉及）。
+8. 改动实现必须同步文档：`doc/DESIGN.md`、`doc/PAIRING_QR.md`（二维码格式）、本文件、`README.md`（如涉及）。
+10. **配网二维码格式属于共享契约**：模拟器展示二维码与 iPhone 扫描二维码必须通过 `GBDeviceQRCode.encodedString()` / `GBDeviceQRCode.parse(_:)`，不要在 App 内重复解析；修改格式需提升 `v` 或保持向后兼容。
 9. **所有 shell 命令使用绝对路径或先 `cd` 到本仓库目录**，避免 cwd 漂移写错文件。
 
 ## 模块速查
@@ -34,6 +36,7 @@ Sources/GBTransport/    GBTransportFrame、GBReliableTransport、GBUDPTransport�
                         GBMDNSAdvertisement、GBMDNSAdvertiser
 Sources/GBStack/        GBProtocol、GBStackEvent、GBACL、GBDeviceConfiguration、GBDeviceServer
                         （+Association / +Session / +ACL / +ProductInfo / +Business）
+Sources/GBPairing/      GBDeviceQRCode 配网二维码（gb-t-46456://add?...）编解码与校验
 Sources/GBDeviceCoreKit/ 聚合 library product（@_exported 全部共享模块）
 Sources/GBInspectorKit/
   GBInspectorClient.swift     控制器状态机：connect / 产品信息 / 关联 / 会话 / 模型 / 业务 / ACL / 心跳 / 断开
@@ -41,7 +44,7 @@ Sources/GBInspectorKit/
   GBRemoteModelParser.swift   CBOR 本地模型 → GBRemoteModel / GBRemoteService / Property / Action / Event
   InspectorModels.swift       协议名、结果结构、GBBusinessValue TLV 解析/编码、InspectorError
   InspectorLog.swift          InspectorLogEntry / InspectorLogger 环形缓冲 / InspectorHex
-Tests/                        GBCodecTests、GBCryptoTests、GBTransportTests、GBStackTests、GBInspectorKitTests
+Tests/                        GBCodecTests、GBCryptoTests、GBTransportTests、GBStackTests、GBPairingTests、GBInspectorKitTests
 ```
 
 ## 协议实现要点（设备端 / 共享栈，避免踩坑）
@@ -85,7 +88,7 @@ swift test
 
 测试位于 `Tests/`：
 
-- 协议栈测试（Codec / Crypto / Transport / Stack）覆盖设备端与共享协议实现。
+- 协议栈测试（Codec / Crypto / Transport / Stack / Pairing）覆盖设备端与共享协议实现；`Tests/GBPairingTests/GBDeviceQRCodeTests.swift` 覆盖二维码往返、配置来源选择与严格校验。
 - 控制器测试位于 `Tests/GBInspectorKitTests/GBInspectorClientTests.swift`，全部为回环集成测试：用 `GBDeviceServer` 的真实协议实现配合 `sendDatagram` 重定向与客户端直连，无需真实网络或 mDNS：
   - `testFullControllerFlowWithLoopbackServer`：完整流程（同步、产品信息、静态关联、会话、模型查询、属性读写、定时写、方法调用、心跳、ACL 查询/删除、日志断言）。
   - `testEventReportDeliveryAndDoorSensorRead`：门窗传感器模板、事件上报、加密产品信息、关闭会话。

@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "GBDeviceCore",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v14), .iOS(.v17)],
     products: [
         .library(name: "GBDeviceCoreKit", targets: ["GBDeviceCoreKit"]),
         .library(name: "GBInspectorKit", targets: ["GBInspectorKit"]),
@@ -30,8 +30,12 @@ let package = Package(
             dependencies: ["GBCodec", "GBCrypto", "GBModel", "GBTransport"]
         ),
         .target(
+            name: "GBPairing",
+            dependencies: ["GBCodec", "GBModel", "GBTransport", "GBStack"]
+        ),
+        .target(
             name: "GBDeviceCoreKit",
-            dependencies: ["GBCodec", "GBCrypto", "GBModel", "GBTransport", "GBStack"]
+            dependencies: ["GBCodec", "GBCrypto", "GBModel", "GBTransport", "GBStack", "GBPairing"]
         ),
         .target(
             name: "GBInspectorKit",
@@ -41,6 +45,7 @@ let package = Package(
         .testTarget(name: "GBCryptoTests", dependencies: ["GBCrypto"]),
         .testTarget(name: "GBTransportTests", dependencies: ["GBTransport", "GBCrypto"]),
         .testTarget(name: "GBStackTests", dependencies: ["GBStack", "GBCodec", "GBCrypto", "GBModel", "GBTransport"]),
+        .testTarget(name: "GBPairingTests", dependencies: ["GBPairing", "GBDeviceCoreKit"]),
         .testTarget(name: "GBInspectorKitTests", dependencies: ["GBInspectorKit", "GBDeviceCoreKit"]),
     ],
     swiftLanguageModes: [.v5]
