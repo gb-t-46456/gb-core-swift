@@ -28,7 +28,7 @@
 ## 模块速查
 
 ```
-Sources/GBCodec/        ByteCoding、GBTLV、GBValue、CBOR
+Sources/GBCodec/        ByteCoding、GBTLV、GBValue、CBOR、GBManualPasscode（E.1.7）
 Sources/GBCrypto/       P256、AESCCM、KDF、GBPAKE、GBCredentials（Resources/test_credentials.json）
 Sources/GBModel/        GBSpecification、GBDeviceTemplate、GBDeviceInstance、GBModelEncoder、
                         LocalizedText、GBAccess；Resources/{templates,products,gb-spec.json}
@@ -36,7 +36,8 @@ Sources/GBTransport/    GBTransportFrame、GBReliableTransport、GBUDPTransport�
                         GBMDNSAdvertisement、GBMDNSAdvertiser
 Sources/GBStack/        GBProtocol、GBStackEvent、GBACL、GBDeviceConfiguration、GBDeviceServer
                         （+Association / +Session / +ACL / +ProductInfo / +Business）
-Sources/GBPairing/      GBDeviceQRCode 配网二维码（gb://?...，兼容旧版 gb-t-46456://add?v=1|2）编解码与校验
+Sources/GBPairing/      GBDeviceQRCode 配网二维码（附录 E.1 表 E.1 + base64url + m 厂商扩展，
+                        兼容旧版 gb://?... 与 gb-t-46456://add?v=1|2）编解码与校验
 Sources/GBDeviceCoreKit/ 聚合 library product（@_exported 全部共享模块）
 Sources/GBInspectorKit/
   GBInspectorClient.swift     控制器状态机：connect / 产品信息 / 关联 / 会话 / 模型 / 业务 / ACL / 心跳 / 断开
@@ -57,6 +58,7 @@ Tests/                        GBCodecTests、GBCryptoTests、GBTransportTests、
 - DID 标志：单播请求可带 SrcDID/DstDID；响应交换并镜像标志；设备主动上报/心跳复用最近 DID 上下文。
 - 会话建立：M1 `0x46` 54 字节（`0 | LTK_ID4 | C_PubKey33 | C_PubKey_HMAC16`，HMAC 为对 `C_PubKey` 的 HMAC-SHA256 的后 16 字节）；M2 `0x47` 成功 `0 | D_PubKey33 | D_Finished26`；D_Finished 明文 18 字节（HMAC16 + D_SessionID2），TK nonce `0x44||0x00[11]`；M3 `0x48` C_Finished 30 字节，**明文 22 字节**（HMAC16 + C_SessionID2 + UTC4 LE），TK nonce `0x43||0x00[11]`。曾因服务端误写 24 字节导致会话无法建立，单测已覆盖。
 - 配置关联：窗口 OOB 3-30 分钟默认 10 分钟；NoOOB（能力低 6 位全 0）≤10 分钟；窗口关闭后停止未关联 mDNS 广播。PBKDFParamReq 35 字节，上下文 = `SHA256("<GB IISH PAKE V1>" || 请求载荷 || 完整响应载荷含错误码)`。PasscodeSource 决定 salt/iter：静态用配置 salt/iter；动态每次新 16 字节 salt、iter=1；NoOOB 固定 salt `"GB-IISH-NOOOB-V1"`、iter=1000、固定口令 `"GB IISH PAKE NO-OOB V1"`。
+- 配网二维码（附录 E.1）：`GBDeviceQRCode` 编码输出 `gb=<base64url(表 E.1 载荷)>&m=<v1. 厂商扩展>`；表 E.1 含 3B 头部（MSB 优先 Version/Capability/RFU）、VendorID 3B、BrandID 1B、PIQ、DescriptionCode 3B、11B E.1.7 静态口令、可选 Manu、2B 小端 CRC16/IH。能力位 2（`0x0004`）与 5（`0x0020`）必须同时置位，口令来源为 `0x03 scanProductQR`，No-OOB 禁止携带。`m` 的 `v1.` 扩展承载 DID 后 8B + 地址类型/长度/地址 + 大端端口。旧格式解析兼容但编码统一输出 E.1。细节与实现假设见 `doc/PAIRING_QR.md`。
 - PAKE：`GBPAKE.kae` 32 字节 = Ka||Ke；`keyDerivationMaterial(ke:)` 内部取 IKM 前缀 16 字节，所以调用方传 `Data(kae.suffix(16))`。AttestReq 25 字节（I2RKey、nonce `0x41||0x00[11]`、明文 `Nonce16 | CertChainFlag1`，MIC8）。ProvisionConfig 用 Provision 密钥（`HKDF(ikm: kae.suffix(16), salt: kae(full32), info:"provision", 32)` → LTK 前 16、SK 后 16），nonce `0x43||0x00[11]`，TLV8：0x00 DID(11)、0x01 UTC(4 LE)、0x02 UnitID(11)、0x03 UnitName(≤16 UTF-8)；ProvisionResult nonce `0x44||0x00[11]`，成功 `0 | Enc(LTK_ID4)` 共 13 字节。LTK_ID = `SHA256(LTK)` 前 4 字节。
 - ACL：记录含 `cfgLTKID、ltkID、ltk、perm、ctrID、unitID、unitName`；权限 1 读、2 控制、3 全部。AssocQuery/AssocDelete 仅 ALL 权限；无权限时 Query 返回 NUM=0、Delete 逐条返回 RetCode=1 不删除。删除最后一条记录在回复/通知后执行恢复出厂设置（清会话、ACL、默认值、时间同步，并重开配置关联窗口）。
 - 业务层 TLV：业务 tag 2 字节 `CID<<8 | PID/AID/EID`（CID 高字节在前），嵌套 tag 1 字节 PID；变长长度 1 字节 <0x80，2 字节 `110xxxxx 10xxxxxx`，3 字节 `1110xxxx 10xxxxxx 10xxxxxx`（2048 编码为 `E0 A0 80`）。响应失败项 `[tag2][0x00][feedback u16 LE]`，成功项 `[tag2][varLen][value]`。定时写/调用校验顺序：14 时间未同步 → 12 Validtime 过期 → 13 不支持定时。
@@ -88,7 +90,7 @@ swift test
 
 测试位于 `Tests/`：
 
-- 协议栈测试（Codec / Crypto / Transport / Stack / Pairing）覆盖设备端与共享协议实现；`Tests/GBPairingTests/GBDeviceQRCodeTests.swift` 覆盖二维码往返、配置来源选择与严格校验。
+- 协议栈测试（Codec / Crypto / Transport / Stack / Pairing）覆盖设备端与共享协议实现；`Tests/GBPairingTests/GBDeviceQRCodeTests.swift` 覆盖附录 E.1 载荷、CRC16/IH、E.1.7 口令、base64url、HTTPS fragment、`m` 厂商扩展、No-OOB 限制、旧版兼容与配置来源选择。
 - 控制器测试位于 `Tests/GBInspectorKitTests/GBInspectorClientTests.swift`，全部为回环集成测试：用 `GBDeviceServer` 的真实协议实现配合 `sendDatagram` 重定向与客户端直连，无需真实网络或 mDNS：
   - `testFullControllerFlowWithLoopbackServer`：完整流程（同步、产品信息、静态关联、会话、模型查询、属性读写、定时写、方法调用、心跳、ACL 查询/删除、日志断言）。
   - `testEventReportDeliveryAndDoorSensorRead`：门窗传感器模板、事件上报、加密产品信息、关闭会话。

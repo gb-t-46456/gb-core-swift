@@ -250,14 +250,21 @@ public struct GBDeviceConfiguration: Sendable {
         GBCrypto.randomBytes(11)
     }
 
+    /// Generates an 11-digit static manual passcode conforming to Appendix
+    /// E.1.7 (random first 10 digits plus weighted mod-10 check digit).
     public static func makeRandomPasscode() -> Data {
-        var bytes = [UInt8]()
-        let random = GBCrypto.randomBytes(11)
-        for (index, byte) in random.enumerated() {
-            let digit = byte % 10
-            bytes.append(0x30 + (index == 0 ? max(1, digit) : digit))
+        while true {
+            let random = GBCrypto.randomBytes(GBManualPasscode.payloadDigitCount)
+            var scalars: [Unicode.Scalar] = []
+            scalars.reserveCapacity(GBManualPasscode.length)
+            for byte in random {
+                scalars.append(Unicode.Scalar(0x30 + (byte % 10)) ?? "0")
+            }
+            let first10 = String(String.UnicodeScalarView(scalars))
+            guard let check = GBManualPasscode.checkDigit(forFirst10: first10) else { continue }
+            scalars.append(Unicode.Scalar(0x30 + check) ?? "0")
+            return Data(String(String.UnicodeScalarView(scalars)).utf8)
         }
-        return Data(bytes)
     }
 
     public static func makeRandomSalt() -> Data {

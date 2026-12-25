@@ -181,6 +181,8 @@ public enum GBDeviceCapability {
     public static let hasProductInfoQueryID: UInt16 = 1 << 10
     public static let notConfigurable: UInt16 = 1 << 11
 
-    /// Default simulator capability: 11-digit static passcode + WLAN + query ID.
-    public static let simulatorDefault: UInt16 = staticPasscode | wlan | hasProductInfoQueryID
+    /// Default simulator capability: static passcode + QR scan source (bit 2,
+    /// required together with bit 5 for E.1 pairing QR products) + WLAN + query ID.
+    public static let simulatorDefault: UInt16 =
+        staticPasscode | configScansProductQR | wlan | hasProductInfoQueryID
 }

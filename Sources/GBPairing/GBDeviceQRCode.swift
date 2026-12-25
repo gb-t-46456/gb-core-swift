@@ -39,18 +39,19 @@ extension GBDeviceQRCodeError: LocalizedError {
 /// Pairing QR payload for adding a GB device from a controller (for example an
 /// iPhone inspector scanning the QR code shown by the macOS device simulator).
 ///
-/// Canonical URI layout (minimal pairing set):
+/// Canonical encoding follows GB/T 46456 Part 1 Appendix E.1:
 ///
-///     gb://?did=<22hex>&host=<ip-or-host>&port=<udp>&psrc=<2hex>&ps=<11-digits>
+///     gb=<base64url(Table E.1 payload)>&m=<optional vendor extension>
 ///
-/// `ps` is omitted for No-OOB (`psrc=ff`). Device name, model, category,
-/// capability and type metadata are intentionally not carried in the QR code;
-/// the controller reads product info from the device after connecting and uses
-/// a local default display name derived from the DID.
+/// The optional `m` parameter in this implementation carries the LAN endpoint
+/// and full DID in the `v1.<base64url>` vendor extension format described by
+/// `GBAppendixE1ConnectionHint`. A standard HTTPS fragment envelope
+/// (`https://<host>/<path>#gb=...&m=...`) is also accepted and can be emitted
+/// with `encodedString(httpsBaseURL:)`.
 ///
-/// Legacy `gb-t-46456://add?v=1|2` payloads are still accepted by `parse(_:)`
-/// for compatibility, but `encodedString()` always emits the canonical
-/// `gb://` layout.
+/// Legacy `gb://?did=...` and `gb-t-46456://add?v=1|2` payloads are still
+/// accepted by `parse(_:)` for compatibility, but `encodedString()` always
+/// emits the Appendix E.1 format.
 /// See `doc/PAIRING_QR.md` in the core repository for the full specification.
 public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
     public static let scheme = "gb"
@@ -73,9 +74,11 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
     public var port: UInt16
     /// Pairing passcode. Empty for No-OOB, otherwise 11 ASCII digits.
     public var passcode: String
-    /// Passcode source reported during association.
+    /// Passcode source reported during association. Appendix E.1 QR codes use
+    /// `.scanProductQR` (0x03).
     public var passcodeSource: GBPasscodeSource
-    /// Legacy v1 metadata: device capability bitmask (`GBDeviceCapability`).
+    /// Appendix E.1 metadata: device capability bitmask (`GBDeviceCapability`).
+    /// Legacy v1 payloads also carried this field.
     public var capability: UInt16?
     /// Legacy v1 metadata: category ID, two ASCII alphanumeric characters.
     public var categoryID: String?
@@ -83,10 +86,24 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
     public var categoryCode: Data?
     /// Legacy v1 metadata: model ID, 1...64 bytes.
     public var modelID: Data?
-    /// Legacy v1 metadata: product info query ID, 1...64 printable ASCII chars.
+    /// Product info query ID, printable ASCII when representable.
     public var productInfoQueryID: String?
     /// Legacy v1 metadata: device type URN (`urn:gb-t-46456:device:...`).
     public var typeURN: String?
+    /// Appendix E.1 payload format version (3-bit Version field).
+    public var formatVersion: UInt8?
+    /// Appendix E.1 VendorID, exactly 3 bytes (equals the first 3 DID bytes).
+    public var vendorID: Data?
+    /// Appendix E.1 BrandID, one printable ASCII character.
+    public var brandID: String?
+    /// Appendix E.1 DescriptionCode, exactly 3 bytes.
+    public var descriptionCode: Data?
+    /// Appendix E.1 ProductInfoQueryID raw bytes (0...32 bytes).
+    public var productInfoQueryIDData: Data?
+    /// Appendix E.1 optional manufacturer data (`ManuLen` + `Manu`).
+    public var manufacturerData: Data?
+    /// Optional `m` vendor extension carried alongside `gb`.
+    public var vendorExtension: String?
 
     public init(
         did: Data,
@@ -99,7 +116,14 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         categoryCode: Data? = nil,
         modelID: Data? = nil,
         productInfoQueryID: String? = nil,
-        typeURN: String? = nil
+        typeURN: String? = nil,
+        formatVersion: UInt8? = nil,
+        vendorID: Data? = nil,
+        brandID: String? = nil,
+        descriptionCode: Data? = nil,
+        productInfoQueryIDData: Data? = nil,
+        manufacturerData: Data? = nil,
+        vendorExtension: String? = nil
     ) throws {
         self.did = did
         self.host = host
@@ -112,43 +136,92 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         self.modelID = modelID
         self.productInfoQueryID = productInfoQueryID
         self.typeURN = typeURN
+        self.formatVersion = formatVersion
+        self.vendorID = vendorID
+        self.brandID = brandID
+        self.descriptionCode = descriptionCode
+        self.productInfoQueryIDData = productInfoQueryIDData
+        self.manufacturerData = manufacturerData
+        self.vendorExtension = vendorExtension
         try validate()
     }
 
-    /// Builds a minimal QR payload from a device configuration using the
-    /// simulator's effective passcode for the selected source.
+    /// Builds an Appendix E.1 QR payload from a device configuration. E.1 QR
+    /// products use the static manual passcode with passcode source 0x03
+    /// (`scanProductQR`) and must have capability bits 2 and 5 set. No-OOB
+    /// products must not carry an E.1 QR code.
     public init(
         configuration: GBDeviceConfiguration,
         host: String,
         port: UInt16,
         passcodeSource: GBPasscodeSource? = nil
     ) throws {
-        let source = passcodeSource ?? Self.preferredPasscodeSource(for: configuration)
-        let passcodeData: Data
-        switch source {
-        case .noOOB:
-            passcodeData = Data()
-        case .productDynamicPIN, .configDynamicPIN, .scanConfigQR:
-            passcodeData = configuration.dynamicPasscode ?? configuration.staticPasscode
-        default:
-            passcodeData = configuration.staticPasscode
+        let source = passcodeSource ?? .scanProductQR
+        guard source == .scanProductQR else {
+            throw GBDeviceQRCodeError.invalidField(
+                field: "psrc",
+                reason: "Appendix E.1 QR uses passcode source 0x03 (scan product QR)"
+            )
         }
-        guard let passcode = String(data: passcodeData, encoding: .utf8) else {
-            throw GBDeviceQRCodeError.invalidField(field: "ps", reason: "passcode is not valid UTF-8")
+        guard !configuration.isNoOOBDevice else {
+            throw GBDeviceQRCodeError.invalidField(
+                field: "capability",
+                reason: "No-OOB products must not carry an Appendix E.1 QR code"
+            )
         }
+        let required = GBAppendixE1Payload.requiredCapabilityBits
+        guard configuration.capability & required == required else {
+            throw GBDeviceQRCodeError.invalidField(
+                field: "capability",
+                reason: "E.1 QR products must set capability bits 2 (scan product QR) and 5 (static passcode)"
+            )
+        }
+        guard let passcode = String(data: configuration.staticPasscode, encoding: .utf8),
+              GBManualPasscode.isValid(passcode) else {
+            throw GBDeviceQRCodeError.invalidField(
+                field: "ps",
+                reason: "static passcode must be a valid 11-digit E.1.7 manual passcode"
+            )
+        }
+        let vendorID = Data(configuration.did.prefix(GBAppendixE1.vendorIDLength))
+        let descriptionCode = Data(configuration.descriptionCode.utf8)
+        let queryIDData = Data(configuration.productInfoQueryID.utf8)
+        // Validate all E.1 fields up front so construction fails early rather
+        // than only when encodedString() is called.
+        _ = try GBAppendixE1Payload(
+            capability: configuration.capability,
+            vendorID: vendorID,
+            brandID: configuration.brandID,
+            productInfoQueryID: queryIDData,
+            descriptionCode: descriptionCode,
+            passcode: passcode
+        )
+        let queryIDString: String? = queryIDData.isEmpty ? nil : configuration.productInfoQueryID
         try self.init(
             did: configuration.did,
             host: host,
             port: port,
             passcode: passcode,
-            passcodeSource: source
+            passcodeSource: .scanProductQR,
+            capability: configuration.capability,
+            productInfoQueryID: queryIDString,
+            formatVersion: GBAppendixE1.currentVersion,
+            vendorID: vendorID,
+            brandID: configuration.brandID,
+            descriptionCode: descriptionCode,
+            productInfoQueryIDData: queryIDData
         )
     }
 
-    /// Selects the passcode source the simulator should advertise for a device,
-    /// matching how `GBDeviceServer` resolves passcodes for each source.
+    /// Selects the passcode source a product should advertise. Products that
+    /// can carry the Appendix E.1 pairing QR use `.scanProductQR`; otherwise the
+    /// legacy preference order is preserved.
     public static func preferredPasscodeSource(for configuration: GBDeviceConfiguration) -> GBPasscodeSource {
         if configuration.isNoOOBDevice { return .noOOB }
+        let required = GBAppendixE1Payload.requiredCapabilityBits
+        if configuration.capability & required == required {
+            return .scanProductQR
+        }
         let capability = configuration.capability
         let hasDynamic = !(configuration.dynamicPasscode ?? Data()).isEmpty
         if hasDynamic {
@@ -166,58 +239,143 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
 
     // MARK: Encoding
 
-    /// Validates all fields and returns the canonical `gb://?...` URI.
-    public func encodedString() throws -> String {
+    /// Validates all fields and returns the canonical Appendix E.1 payload
+    /// (`gb=...` or `gb=...&m=...`), or wraps it in an HTTPS fragment envelope
+    /// when `httpsBaseURL` is provided.
+    public func encodedString(httpsBaseURL: URL? = nil) throws -> String {
         try validate()
-        var items: [URLQueryItem] = [
-            URLQueryItem(name: "did", value: did.hexString),
-            URLQueryItem(name: "host", value: host),
-            URLQueryItem(name: "port", value: String(port)),
-            URLQueryItem(name: "psrc", value: String(format: "%02x", passcodeSource.rawValue)),
-        ]
-        if passcodeSource != .noOOB {
-            items.append(URLQueryItem(name: "ps", value: passcode))
+        guard passcodeSource != .noOOB else {
+            throw GBDeviceQRCodeError.invalidField(
+                field: "psrc",
+                reason: "No-OOB products must not carry an Appendix E.1 QR code"
+            )
         }
-        var components = URLComponents()
-        components.scheme = Self.scheme
-        components.host = ""
-        components.queryItems = items
-        guard let encoded = components.string else {
-            throw GBDeviceQRCodeError.invalidField(field: "payload", reason: "could not encode URI")
+        guard GBManualPasscode.isValid(passcode) else {
+            throw GBDeviceQRCodeError.invalidField(
+                field: "ps",
+                reason: "must be a valid 11-digit E.1.7 manual passcode"
+            )
         }
-        return encoded
+        let resolvedVendorID = vendorID ?? Data(did.prefix(GBAppendixE1.vendorIDLength))
+        let resolvedBrandID = brandID ?? "0"
+        let resolvedDescriptionCode = descriptionCode ?? Data("000".utf8)
+        let resolvedQueryIDData: Data
+        if let productInfoQueryIDData {
+            resolvedQueryIDData = productInfoQueryIDData
+        } else if let productInfoQueryID {
+            resolvedQueryIDData = Data(productInfoQueryID.utf8)
+        } else {
+            resolvedQueryIDData = Data()
+        }
+        let required = GBAppendixE1Payload.requiredCapabilityBits
+        let resolvedCapability = (capability ?? GBDeviceCapability.simulatorDefault) | required
+        let payload = try GBAppendixE1Payload(
+            version: formatVersion ?? GBAppendixE1.currentVersion,
+            capability: resolvedCapability,
+            vendorID: resolvedVendorID,
+            brandID: resolvedBrandID,
+            productInfoQueryID: resolvedQueryIDData,
+            descriptionCode: resolvedDescriptionCode,
+            passcode: passcode,
+            manufacturerData: manufacturerData
+        )
+        let resolvedExtension: String
+        if let vendorExtension {
+            resolvedExtension = vendorExtension
+        } else {
+            let hint = try GBAppendixE1ConnectionHint(
+                vendorDID: Data(did.suffix(GBAppendixE1ConnectionHint.vendorDIDLength)),
+                host: host,
+                port: port
+            )
+            resolvedExtension = try hint.encodedString()
+        }
+        let e1 = try GBAppendixE1QRCode(payload: payload, vendorExtension: resolvedExtension)
+        return try e1.encodedString(httpsBaseURL: httpsBaseURL)
     }
 
     // MARK: Parsing
 
-    /// Parses and validates a pairing QR payload. Leading/trailing whitespace is
+    /// Parses and validates a pairing QR payload (Appendix E.1 or legacy
+    /// `gb://?...`/`gb-t-46456://add?...`). Leading/trailing whitespace is
     /// ignored; all other syntax is checked strictly.
     public static func parse(_ payload: String) throws -> GBDeviceQRCode {
         let trimmed = payload.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, let components = URLComponents(string: trimmed) else {
+        guard !trimmed.isEmpty else {
             throw GBDeviceQRCodeError.malformedPayload
         }
-        guard let scheme = components.scheme else {
-            throw GBDeviceQRCodeError.malformedPayload
+        let scheme: String?
+        if let range = trimmed.range(of: "://") {
+            scheme = String(trimmed[..<range.lowerBound])
+        } else {
+            scheme = nil
         }
-        let loweredScheme = scheme.lowercased()
-        guard loweredScheme == Self.scheme || loweredScheme == Self.legacyScheme else {
-            throw GBDeviceQRCodeError.unsupportedScheme(scheme)
-        }
-        guard components.user == nil, components.password == nil, components.port == nil else {
-            throw GBDeviceQRCodeError.malformedPayload
-        }
-        guard components.path.isEmpty || components.path == "/" else {
-            throw GBDeviceQRCodeError.malformedPayload
-        }
-        guard components.fragment == nil else {
-            throw GBDeviceQRCodeError.malformedPayload
+        let loweredScheme = scheme?.lowercased()
+
+        if loweredScheme == Self.scheme || loweredScheme == Self.legacyScheme {
+            guard let components = URLComponents(string: trimmed) else {
+                throw GBDeviceQRCodeError.malformedPayload
+            }
+            guard components.user == nil, components.password == nil, components.port == nil else {
+                throw GBDeviceQRCodeError.malformedPayload
+            }
+            guard components.path.isEmpty || components.path == "/" else {
+                throw GBDeviceQRCodeError.malformedPayload
+            }
+            guard components.fragment == nil else {
+                throw GBDeviceQRCodeError.malformedPayload
+            }
+            if loweredScheme == Self.scheme {
+                return try parseMinimal(components: components)
+            }
+            return try parseLegacy(components: components)
         }
 
-        if loweredScheme == Self.scheme {
-            return try parseMinimal(components: components)
+        if loweredScheme == "https" {
+            if let hash = trimmed.firstIndex(of: "#"),
+               trimmed[trimmed.index(after: hash)...].contains("gb=") {
+                return try parseAppendixE1(trimmed)
+            }
+            throw GBDeviceQRCodeError.unsupportedScheme(scheme ?? "https")
         }
-        return try parseLegacy(components: components)
+        if let scheme {
+            throw GBDeviceQRCodeError.unsupportedScheme(scheme)
+        }
+        if trimmed.hasPrefix("gb=") || trimmed.hasPrefix("m=") {
+            return try parseAppendixE1(trimmed)
+        }
+        throw GBDeviceQRCodeError.malformedPayload
+    }
+
+    private static func parseAppendixE1(_ payload: String) throws -> GBDeviceQRCode {
+        let e1 = try GBAppendixE1QRCode.parse(payload)
+        guard let connectionHint = e1.connectionHint, let did = e1.did else {
+            throw GBDeviceQRCodeError.missingField("m")
+        }
+        let profile = e1.payload
+        let queryIDString: String?
+        if let string = String(data: profile.productInfoQueryID, encoding: .utf8),
+           (try? validatePrintableASCII(string, field: "piq", maxLength: 64)) != nil {
+            queryIDString = string
+        } else {
+            queryIDString = nil
+        }
+        return try GBDeviceQRCode(
+            did: did,
+            host: connectionHint.host,
+            port: connectionHint.port,
+            passcode: profile.passcode,
+            passcodeSource: .scanProductQR,
+            capability: profile.capability,
+            productInfoQueryID: queryIDString,
+            formatVersion: profile.version,
+            vendorID: profile.vendorID,
+            brandID: profile.brandID,
+            descriptionCode: profile.descriptionCode,
+            productInfoQueryIDData: profile.productInfoQueryID,
+            manufacturerData: profile.manufacturerData,
+            vendorExtension: e1.connectionHint == nil ? e1.vendorExtension : nil
+        )
     }
 
     private static func parseMinimal(components: URLComponents) throws -> GBDeviceQRCode {
@@ -370,6 +528,99 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
                 throw GBDeviceQRCodeError.invalidField(field: "ps", reason: "must be 11 ASCII digits")
             }
         }
+        if let formatVersion {
+            guard formatVersion == GBAppendixE1.currentVersion else {
+                throw GBDeviceQRCodeError.invalidField(
+                    field: "version",
+                    reason: "unsupported E.1 payload version \(formatVersion)"
+                )
+            }
+            guard !passcode.isEmpty, GBManualPasscode.isValid(passcode) else {
+                throw GBDeviceQRCodeError.invalidField(
+                    field: "passcode",
+                    reason: "must be a valid 11-digit E.1.7 manual passcode"
+                )
+            }
+            if let capability {
+                let required = GBAppendixE1Payload.requiredCapabilityBits
+                guard capability & required == required else {
+                    throw GBDeviceQRCodeError.invalidField(
+                        field: "capability",
+                        reason: "E.1 QR products must set capability bits 2 (scan product QR) and 5 (static passcode)"
+                    )
+                }
+            } else {
+                throw GBDeviceQRCodeError.missingField("capability")
+            }
+            guard let vendorID else {
+                throw GBDeviceQRCodeError.missingField("vendorID")
+            }
+            guard vendorID.count == GBAppendixE1.vendorIDLength else {
+                throw GBDeviceQRCodeError.invalidField(field: "vendorID", reason: "must be 3 bytes")
+            }
+            guard vendorID == did.prefix(GBAppendixE1.vendorIDLength) else {
+                throw GBDeviceQRCodeError.invalidField(field: "vendorID", reason: "must equal the first 3 DID bytes")
+            }
+            guard let brandID else {
+                throw GBDeviceQRCodeError.missingField("brandID")
+            }
+            let brandScalars = Array(brandID.unicodeScalars)
+            guard brandScalars.count == 1, let scalar = brandScalars.first,
+                  (0x20...0x7E).contains(scalar.value) else {
+                throw GBDeviceQRCodeError.invalidField(field: "brandID", reason: "must be one printable ASCII byte")
+            }
+            guard let descriptionCode else {
+                throw GBDeviceQRCodeError.missingField("descriptionCode")
+            }
+            guard descriptionCode.count == GBAppendixE1.descriptionCodeLength else {
+                throw GBDeviceQRCodeError.invalidField(field: "descriptionCode", reason: "must be 3 bytes")
+            }
+            guard let productInfoQueryIDData else {
+                throw GBDeviceQRCodeError.missingField("productInfoQueryID")
+            }
+            guard productInfoQueryIDData.count <= GBAppendixE1.maxProductInfoQueryIDLength else {
+                throw GBDeviceQRCodeError.invalidField(field: "productInfoQueryID", reason: "must be at most 32 bytes")
+            }
+        } else {
+            if let vendorID {
+                guard vendorID.count == GBAppendixE1.vendorIDLength else {
+                    throw GBDeviceQRCodeError.invalidField(field: "vendorID", reason: "must be 3 bytes")
+                }
+                guard vendorID == did.prefix(GBAppendixE1.vendorIDLength) else {
+                    throw GBDeviceQRCodeError.invalidField(field: "vendorID", reason: "must equal the first 3 DID bytes")
+                }
+            }
+            if let brandID {
+                let brandScalars = Array(brandID.unicodeScalars)
+                guard brandScalars.count == 1, let scalar = brandScalars.first,
+                      (0x20...0x7E).contains(scalar.value) else {
+                    throw GBDeviceQRCodeError.invalidField(field: "brandID", reason: "must be one printable ASCII byte")
+                }
+            }
+            if let descriptionCode {
+                guard descriptionCode.count == GBAppendixE1.descriptionCodeLength else {
+                    throw GBDeviceQRCodeError.invalidField(field: "descriptionCode", reason: "must be 3 bytes")
+                }
+            }
+            if let productInfoQueryIDData {
+                guard productInfoQueryIDData.count <= GBAppendixE1.maxProductInfoQueryIDLength else {
+                    throw GBDeviceQRCodeError.invalidField(field: "productInfoQueryID", reason: "must be at most 32 bytes")
+                }
+            }
+        }
+        if let manufacturerData {
+            guard (1...255).contains(manufacturerData.count) else {
+                throw GBDeviceQRCodeError.invalidField(field: "manu", reason: "must be 1...255 bytes")
+            }
+        }
+        if let vendorExtension {
+            guard GBAppendixE1.isUnreservedVendorExtension(vendorExtension) else {
+                throw GBDeviceQRCodeError.invalidField(
+                    field: "m",
+                    reason: "must contain only RFC 3986 unreserved characters"
+                )
+            }
+        }
         if let categoryID {
             try Self.validateCategoryID(categoryID)
         }
@@ -400,7 +651,7 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         }
     }
 
-    private static func validateHost(_ host: String) throws {
+    static func validateHost(_ host: String) throws {
         guard !host.isEmpty, host.count <= 255 else {
             throw GBDeviceQRCodeError.invalidField(field: "host", reason: "must be 1...255 characters")
         }

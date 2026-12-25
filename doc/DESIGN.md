@@ -15,7 +15,7 @@ GBDeviceCoreKit (聚合库, @_exported)
   GBModel        产品规范/模板/定义、运行时实例、约束校验、物模型 CBOR 编码
   GBTransport    传输帧、可靠传输（同步/分片/ACK/重传）、安全会话编解码、mDNS、UDP
   GBStack        设备端服务编排（关联、会话、ACL、产品信息、模型查询、业务交互）
-  GBPairing      配网二维码 URI（gb://?...）编解码与严格校验
+  GBPairing      配网二维码（附录 E.1 表 E.1 + base64url + m 厂商扩展）编解码与严格校验
 
 GBInspectorKit
   GBInspectorClient   控制器协议状态机（串行队列）
@@ -27,10 +27,10 @@ GBInspectorKit
 
 ## 配网二维码（`GBPairing`）
 
-- `GBDeviceQRCode` 定义精简配网 URI：`gb://?did=...&host=...&port=...&psrc=...&ps=...`；`parse(_:)` 仍兼容旧版 `gb-t-46456://add?v=1|2`，`encodedString()` 始终输出 `gb://?...`。字段与校验规则详见 `doc/PAIRING_QR.md`。
-- 模拟器在设备启动后以实际监听端口、LAN IPv4 与当前配置生成并展示二维码；iPhone 调试器用 `AVCaptureMetadataOutput` 扫描二维码后调用 `GBDeviceQRCode.parse(_:)` 得到连接目标与关联口令/来源。
-- 口令来源选择（`preferredPasscodeSource(for:)`）与设备端 `GBDeviceServer` 口令解析规则保持一致；No-OOB 不携带 `ps`。
-- 编解码完全基于 Foundation `URLComponents`，不依赖 UI/系统扫码框架，可跨 macOS / iOS 复用。
+- `GBDeviceQRCode` 按附录 E.1 表 E.1 编码：`gb=<base64url(表 E.1 载荷)>&m=<可选 v1. 厂商扩展>`（也支持 HTTPS fragment 封装）。表 E.1 携带 Version/Capability/RFU 头部、VendorID、BrandID、ProductInfoQueryID、DescriptionCode、11 位 E.1.7 静态口令、可选 Manu 与小端 CRC16/IH。能力位 2（scan product QR）与 5（static passcode）必须置位，口令来源固定 `0x03 scanProductQR`，No-OOB 禁止携带。`parse(_:)` 仍兼容旧版 `gb://?...` 与 `gb-t-46456://add?v=1|2`，`encodedString()` 始终输出 E.1。实现约定、厂商扩展 `m` 布局与校验规则详见 `doc/PAIRING_QR.md`。
+- 模拟器在设备启动后以实际监听端口、LAN 地址与当前配置生成并展示二维码（纠错等级 Q、4 模块静区），持久化加载时迁移旧记录的能力位与 E.1.7 静态口令；iPhone 调试器用 `AVCaptureMetadataOutput` 扫描二维码后调用 `GBDeviceQRCode.parse(_:)` 得到连接目标、E.1 元数据与关联口令/来源。
+- 口令来源选择（`preferredPasscodeSource(for:)`）与设备端 `GBDeviceServer` 口令解析规则保持一致；No-OOB 不携带二维码。
+- E.1.7 口令校验在 `GBCodec/GBManualPasscode`；表 E.1 二进制、base64url 与 `m` 厂商扩展在 `GBPairing/GBAppendixE1QRCode`；编解码只依赖 Foundation，不依赖 UI/系统扫码框架，可跨 macOS / iOS 复用。
 
 ## 物模型设计（对齐 xiot-core 思路）
 

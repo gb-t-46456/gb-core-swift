@@ -16,7 +16,7 @@
 ## 模块
 
 ```
-Sources/GBCodec/         字节序、变长整数、TLV / TLV8、属性值编解码、CBOR
+Sources/GBCodec/         字节序、变长整数、TLV / TLV8、属性值编解码、CBOR、E.1.7 口令校验
 Sources/GBCrypto/        P-256、AES-CCM、HMAC/HKDF/PBKDF2、PAKE、设备测试凭据
                          Resources/test_credentials.json
 Sources/GBModel/         产品规范/模板/定义、运行时物模型、约束与访问、GBModel 编码器
@@ -24,14 +24,14 @@ Sources/GBModel/         产品规范/模板/定义、运行时物模型、约�
 Sources/GBTransport/     传输帧、可靠传输（分片/ACK/重传/同步握手）、安全会话编解码、
                          mDNS 广播、UDP 传输
 Sources/GBStack/         设备端服务：关联、会话、ACL、产品信息、模型查询、业务交互
-Sources/GBPairing/       配网二维码格式 `GBDeviceQRCode` 编解码与校验
+Sources/GBPairing/       配网二维码格式（附录 E.1 表 E.1 载荷 + base64url + 厂商扩展 m）编解码与校验
 Sources/GBDeviceCoreKit/ 聚合 library product（@_exported 全部共享模块）
 Sources/GBInspectorKit/  控制器协议引擎：GBInspectorClient、GBMDNSBrowser、
                          GBRemoteModelParser、InspectorModels、InspectorLog
 Tests/                   GBCodecTests、GBCryptoTests、GBTransportTests、
                          GBStackTests、GBPairingTests、GBInspectorKitTests
 doc/DESIGN.md            架构设计说明
-doc/PAIRING_QR.md        配网二维码格式规范（gb://?...）
+doc/PAIRING_QR.md        配网二维码格式规范（附录 E.1，兼容旧版 gb:// / gb-t-46456://）
 ```
 
 - 纯 Swift 实现，不使用 Java / xiot-core 运行时或任何第三方 Swift 依赖；仅依赖系统框架（Foundation、CryptoKit、CommonCrypto、dnssd、Network）。
@@ -45,7 +45,7 @@ Swift Package：
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/openxiot/gb-t-46456-core-swift.git", from: "0.2.0"),
+    .package(url: "https://github.com/openxiot/gb-t-46456-core-swift.git", from: "0.6.0"),
 ],
 targets: [
     .target(
@@ -63,7 +63,7 @@ XcodeGen：
 packages:
   GBDeviceCore:
     url: https://github.com/openxiot/gb-t-46456-core-swift.git
-    from: 0.2.0
+    from: 0.6.0
 
 targets:
   YourApp:
