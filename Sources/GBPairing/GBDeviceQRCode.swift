@@ -39,18 +39,24 @@ extension GBDeviceQRCodeError: LocalizedError {
 /// Pairing QR payload for adding a GB device from a controller (for example an
 /// iPhone inspector scanning the QR code shown by the macOS device simulator).
 ///
-/// Canonical URI layout:
+/// Canonical v2 URI layout (minimal pairing set):
 ///
-///     gb-t-46456://add?v=1&did=<22hex>&host=<ip-or-host>&port=<udp>&psrc=<2hex>
-///       &ps=<11-digits>&cap=<4hex>&cat=<2-char>&catcode=<6hex>&model=<hex>
-///       &piq=<query-id>&name=<urlencoded>&type=<urlencoded-urn>
+///     gb-t-46456://add?v=2&did=<22hex>&host=<ip-or-host>&port=<udp>&psrc=<2hex>
+///       &ps=<11-digits>&name=<urlencoded>
 ///
-/// `ps` is omitted for No-OOB (`psrc=ff`); `name` and `type` are optional.
+/// `ps` is omitted for No-OOB (`psrc=ff`); `name` is optional. Model, category,
+/// capability and type metadata are intentionally not carried in v2; the
+/// controller reads product info from the device after connecting.
+///
+/// Version 1 payloads are still accepted by `parse(_:)` for compatibility.
 /// See `doc/PAIRING_QR.md` in the core repository for the full specification.
 public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
     public static let scheme = "gb-t-46456"
     public static let action = "add"
-    public static let currentVersion = 1
+    public static let currentVersion = 2
+    /// Legacy v1 payloads carried extra metadata fields. They are parsed but
+    /// never emitted by `encodedString()`.
+    public static let legacyVersion = 1
 
     /// Device DID, exactly 11 bytes.
     public var did: Data
@@ -62,19 +68,19 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
     public var passcode: String
     /// Passcode source reported during association.
     public var passcodeSource: GBPasscodeSource
-    /// Device capability bitmask (`GBDeviceCapability`).
-    public var capability: UInt16
-    /// Category ID, two ASCII alphanumeric characters (e.g. `W0`).
-    public var categoryID: String
-    /// Category code, exactly 3 bytes.
-    public var categoryCode: Data
-    /// Model ID, 1...64 bytes.
-    public var modelID: Data
-    /// Product info query ID (1...64 printable ASCII characters).
-    public var productInfoQueryID: String
     /// Optional human-readable device name.
     public var name: String?
-    /// Optional device type URN (`urn:gb-t-46456:device:...`).
+    /// Legacy v1 metadata: device capability bitmask (`GBDeviceCapability`).
+    public var capability: UInt16?
+    /// Legacy v1 metadata: category ID, two ASCII alphanumeric characters.
+    public var categoryID: String?
+    /// Legacy v1 metadata: category code, exactly 3 bytes.
+    public var categoryCode: Data?
+    /// Legacy v1 metadata: model ID, 1...64 bytes.
+    public var modelID: Data?
+    /// Legacy v1 metadata: product info query ID, 1...64 printable ASCII chars.
+    public var productInfoQueryID: String?
+    /// Legacy v1 metadata: device type URN (`urn:gb-t-46456:device:...`).
     public var typeURN: String?
 
     public init(
@@ -83,11 +89,11 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         port: UInt16,
         passcode: String,
         passcodeSource: GBPasscodeSource,
-        capability: UInt16,
-        categoryID: String,
-        categoryCode: Data,
-        modelID: Data,
-        productInfoQueryID: String,
+        capability: UInt16? = nil,
+        categoryID: String? = nil,
+        categoryCode: Data? = nil,
+        modelID: Data? = nil,
+        productInfoQueryID: String? = nil,
         name: String? = nil,
         typeURN: String? = nil
     ) throws {
@@ -106,14 +112,13 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         try validate()
     }
 
-    /// Builds a QR payload from a device configuration using the simulator's
-    /// effective passcode for the selected source.
+    /// Builds a minimal QR payload from a device configuration using the
+    /// simulator's effective passcode for the selected source.
     public init(
         configuration: GBDeviceConfiguration,
         host: String,
         port: UInt16,
-        passcodeSource: GBPasscodeSource? = nil,
-        typeURN: String? = nil
+        passcodeSource: GBPasscodeSource? = nil
     ) throws {
         let source = passcodeSource ?? Self.preferredPasscodeSource(for: configuration)
         let passcodeData: Data
@@ -129,20 +134,13 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
             throw GBDeviceQRCodeError.invalidField(field: "ps", reason: "passcode is not valid UTF-8")
         }
         let trimmedName = configuration.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let trimmedType = typeURN?.trimmingCharacters(in: .whitespacesAndNewlines)
         try self.init(
             did: configuration.did,
             host: host,
             port: port,
             passcode: passcode,
             passcodeSource: source,
-            capability: configuration.capability,
-            categoryID: configuration.categoryID,
-            categoryCode: configuration.normalizedCategoryCode,
-            modelID: configuration.modelID,
-            productInfoQueryID: configuration.productInfoQueryID,
-            name: trimmedName.isEmpty ? nil : trimmedName,
-            typeURN: (trimmedType?.isEmpty ?? true) ? nil : trimmedType
+            name: trimmedName.isEmpty ? nil : trimmedName
         )
     }
 
@@ -180,18 +178,8 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         if passcodeSource != .noOOB {
             items.append(URLQueryItem(name: "ps", value: passcode))
         }
-        items.append(contentsOf: [
-            URLQueryItem(name: "cap", value: String(format: "%04x", capability)),
-            URLQueryItem(name: "cat", value: categoryID),
-            URLQueryItem(name: "catcode", value: categoryCode.hexString),
-            URLQueryItem(name: "model", value: modelID.hexString),
-            URLQueryItem(name: "piq", value: productInfoQueryID),
-        ])
         if let name {
             items.append(URLQueryItem(name: "name", value: name))
-        }
-        if let typeURN {
-            items.append(URLQueryItem(name: "type", value: typeURN))
         }
         var components = URLComponents()
         components.scheme = Self.scheme
@@ -250,7 +238,7 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
         }
 
         let version = try required("v")
-        guard version == String(Self.currentVersion) else {
+        guard version == String(Self.currentVersion) || version == String(Self.legacyVersion) else {
             throw GBDeviceQRCodeError.unsupportedVersion(version)
         }
 
@@ -281,33 +269,42 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
             passcode = supplied
         }
 
-        let capabilityString = try required("cap")
-        guard capabilityString.count == 4, let capability = UInt16(capabilityString, radix: 16) else {
-            throw GBDeviceQRCodeError.invalidField(field: "cap", reason: "must be 4 hex digits")
-        }
-        let categoryID = try required("cat")
-        let categoryCode = try parseHex(try required("catcode"), field: "catcode", exactBytes: 3)
-        let modelID = try parseHex(try required("model"), field: "model", minBytes: 1, maxBytes: 64)
-        let productInfoQueryID = try required("piq")
-
         let name = fields["name"]
-        let typeURN = fields["type"]
 
-        let code = try GBDeviceQRCode(
+        if version == String(Self.legacyVersion) {
+            let capabilityString = try required("cap")
+            guard capabilityString.count == 4, let capability = UInt16(capabilityString, radix: 16) else {
+                throw GBDeviceQRCodeError.invalidField(field: "cap", reason: "must be 4 hex digits")
+            }
+            let categoryID = try required("cat")
+            let categoryCode = try parseHex(try required("catcode"), field: "catcode", exactBytes: 3)
+            let modelID = try parseHex(try required("model"), field: "model", minBytes: 1, maxBytes: 64)
+            let productInfoQueryID = try required("piq")
+            let typeURN = fields["type"]
+            return try GBDeviceQRCode(
+                did: did,
+                host: host,
+                port: port,
+                passcode: passcode,
+                passcodeSource: source,
+                capability: capability,
+                categoryID: categoryID,
+                categoryCode: categoryCode,
+                modelID: modelID,
+                productInfoQueryID: productInfoQueryID,
+                name: name,
+                typeURN: typeURN
+            )
+        }
+
+        return try GBDeviceQRCode(
             did: did,
             host: host,
             port: port,
             passcode: passcode,
             passcodeSource: source,
-            capability: capability,
-            categoryID: categoryID,
-            categoryCode: categoryCode,
-            modelID: modelID,
-            productInfoQueryID: productInfoQueryID,
-            name: name,
-            typeURN: typeURN
+            name: name
         )
-        return code
     }
 
     // MARK: Validation
@@ -332,14 +329,22 @@ public struct GBDeviceQRCode: Equatable, Hashable, Sendable {
                 throw GBDeviceQRCodeError.invalidField(field: "ps", reason: "must be 11 ASCII digits")
             }
         }
-        try Self.validateCategoryID(categoryID)
-        guard categoryCode.count == 3 else {
-            throw GBDeviceQRCodeError.invalidField(field: "catcode", reason: "must be 3 bytes")
+        if let categoryID {
+            try Self.validateCategoryID(categoryID)
         }
-        guard (1...64).contains(modelID.count) else {
-            throw GBDeviceQRCodeError.invalidField(field: "model", reason: "must be 1...64 bytes")
+        if let categoryCode {
+            guard categoryCode.count == 3 else {
+                throw GBDeviceQRCodeError.invalidField(field: "catcode", reason: "must be 3 bytes")
+            }
         }
-        try Self.validatePrintableASCII(productInfoQueryID, field: "piq", maxLength: 64)
+        if let modelID {
+            guard (1...64).contains(modelID.count) else {
+                throw GBDeviceQRCodeError.invalidField(field: "model", reason: "must be 1...64 bytes")
+            }
+        }
+        if let productInfoQueryID {
+            try Self.validatePrintableASCII(productInfoQueryID, field: "piq", maxLength: 64)
+        }
         if let name {
             guard !name.isEmpty, name.count <= 128 else {
                 throw GBDeviceQRCodeError.invalidField(field: "name", reason: "must be 1...128 characters")

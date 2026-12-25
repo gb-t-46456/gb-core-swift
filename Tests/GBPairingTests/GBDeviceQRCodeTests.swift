@@ -13,8 +13,8 @@ final class GBDeviceQRCodeTests: XCTestCase {
         port: UInt16 = 41000,
         passcode: String = "12345678901",
         source: GBPasscodeSource = .staticPasscode,
-        capability: UInt16 = GBDeviceCapability.simulatorDefault,
-        categoryID: String = "W0",
+        capability: UInt16? = nil,
+        categoryID: String? = nil,
         name: String? = "Living Room Light",
         typeURN: String? = nil
     ) throws -> GBDeviceQRCode {
@@ -26,32 +26,79 @@ final class GBDeviceQRCodeTests: XCTestCase {
             passcodeSource: source,
             capability: capability,
             categoryID: categoryID,
-            categoryCode: categoryCode,
-            modelID: modelID,
-            productInfoQueryID: "1000",
+            categoryCode: capability != nil ? categoryCode : nil,
+            modelID: capability != nil ? modelID : nil,
+            productInfoQueryID: capability != nil ? "1000" : nil,
             name: name,
             typeURN: typeURN
         )
     }
 
-    func testRoundTripCanonicalPayload() throws {
-        let code = try makeCode(name: "客厅吸顶灯 A&B + %20", typeURN: typeURN)
+    private var legacyPayload: String {
+        [
+            "gb-t-46456://add?v=1",
+            "did=\(did.hexString)",
+            "host=192.168.1.20",
+            "port=41000",
+            "psrc=00",
+            "ps=12345678901",
+            "cap=0620",
+            "cat=W0",
+            "catcode=005730",
+            "model=00474253573001000100",
+            "piq=1000",
+            "name=Living%20Room%20Light",
+            "type=\(typeURN.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")",
+        ].joined(separator: "&")
+    }
+
+    func testRoundTripCanonicalPayloadIsMinimalV2() throws {
+        let code = try makeCode(name: "客厅吸顶灯 A&B + %20")
         let payload = try code.encodedString()
-        XCTAssertTrue(payload.hasPrefix("gb-t-46456://add?v=1&"))
+        XCTAssertTrue(payload.hasPrefix("gb-t-46456://add?v=2&"))
         XCTAssertTrue(payload.contains("did=\(did.hexString)"))
         XCTAssertTrue(payload.contains("host=192.168.1.20"))
         XCTAssertTrue(payload.contains("port=41000"))
         XCTAssertTrue(payload.contains("psrc=00"))
         XCTAssertTrue(payload.contains("ps=12345678901"))
-        XCTAssertTrue(payload.contains("cap=0620"))
-        XCTAssertTrue(payload.contains("cat=W0"))
-        XCTAssertTrue(payload.contains("catcode=005730"))
-        XCTAssertTrue(payload.contains("model=00474253573001000100"))
-        XCTAssertTrue(payload.contains("piq=1000"))
+        XCTAssertTrue(payload.contains("name="))
+        XCTAssertFalse(payload.contains("cap="))
+        XCTAssertFalse(payload.contains("cat="))
+        XCTAssertFalse(payload.contains("catcode="))
+        XCTAssertFalse(payload.contains("model="))
+        XCTAssertFalse(payload.contains("piq="))
+        XCTAssertFalse(payload.contains("type="))
 
         let parsed = try GBDeviceQRCode.parse(payload)
         XCTAssertEqual(parsed, code)
         XCTAssertEqual(try parsed.encodedString(), payload)
+        XCTAssertNil(parsed.capability)
+        XCTAssertNil(parsed.categoryID)
+        XCTAssertNil(parsed.categoryCode)
+        XCTAssertNil(parsed.modelID)
+        XCTAssertNil(parsed.productInfoQueryID)
+        XCTAssertNil(parsed.typeURN)
+    }
+
+    func testLegacyV1PayloadParsesAndEncodesAsV2() throws {
+        let parsed = try GBDeviceQRCode.parse(legacyPayload)
+        XCTAssertEqual(parsed.did, did)
+        XCTAssertEqual(parsed.host, "192.168.1.20")
+        XCTAssertEqual(parsed.port, 41000)
+        XCTAssertEqual(parsed.passcodeSource, .staticPasscode)
+        XCTAssertEqual(parsed.passcode, "12345678901")
+        XCTAssertEqual(parsed.name, "Living Room Light")
+        XCTAssertEqual(parsed.capability, 0x0620)
+        XCTAssertEqual(parsed.categoryID, "W0")
+        XCTAssertEqual(parsed.categoryCode, categoryCode)
+        XCTAssertEqual(parsed.modelID, modelID)
+        XCTAssertEqual(parsed.productInfoQueryID, "1000")
+        XCTAssertEqual(parsed.typeURN, typeURN)
+
+        let reencoded = try parsed.encodedString()
+        XCTAssertTrue(reencoded.hasPrefix("gb-t-46456://add?v=2&"))
+        XCTAssertFalse(reencoded.contains("cap="))
+        XCTAssertFalse(reencoded.contains("type="))
     }
 
     func testRoundTripWithoutOptionalFields() throws {
@@ -63,7 +110,7 @@ final class GBDeviceQRCodeTests: XCTestCase {
     }
 
     func testNoOOBPasscodeIsOmitted() throws {
-        let code = try makeCode(passcode: "", source: .noOOB, capability: 0)
+        let code = try makeCode(passcode: "", source: .noOOB)
         let payload = try code.encodedString()
         XCTAssertTrue(payload.contains("psrc=ff"))
         XCTAssertFalse(payload.contains("ps="))
@@ -78,8 +125,7 @@ final class GBDeviceQRCodeTests: XCTestCase {
             host: "fe80::1",
             port: 65535,
             passcode: "98765432109",
-            source: .configDynamicPIN,
-            capability: 0x0621
+            source: .configDynamicPIN
         )
         let parsed = try GBDeviceQRCode.parse(try code.encodedString())
         XCTAssertEqual(parsed.host, "fe80::1")
@@ -110,15 +156,21 @@ final class GBDeviceQRCodeTests: XCTestCase {
             pakeSalt: Data(repeating: 0x11, count: 16)
         )
         XCTAssertEqual(GBDeviceQRCode.preferredPasscodeSource(for: config), .configDynamicPIN)
-        let dynamicCode = try GBDeviceQRCode(configuration: config, host: "10.0.0.8", port: 4040, typeURN: typeURN)
+        let dynamicCode = try GBDeviceQRCode(configuration: config, host: "10.0.0.8", port: 4040)
         XCTAssertEqual(dynamicCode.passcodeSource, .configDynamicPIN)
         XCTAssertEqual(dynamicCode.passcode, "98765432109")
-        XCTAssertEqual(dynamicCode.typeURN, typeURN)
         XCTAssertEqual(dynamicCode.did, did)
-        XCTAssertEqual(dynamicCode.categoryCode, categoryCode)
-        XCTAssertEqual(dynamicCode.modelID, modelID)
-        XCTAssertEqual(dynamicCode.productInfoQueryID, "1000")
         XCTAssertEqual(dynamicCode.name, "Dynamic Device")
+        XCTAssertNil(dynamicCode.capability)
+        XCTAssertNil(dynamicCode.categoryID)
+        XCTAssertNil(dynamicCode.categoryCode)
+        XCTAssertNil(dynamicCode.modelID)
+        XCTAssertNil(dynamicCode.productInfoQueryID)
+        XCTAssertNil(dynamicCode.typeURN)
+        let payload = try dynamicCode.encodedString()
+        XCTAssertTrue(payload.contains("v=2"))
+        XCTAssertFalse(payload.contains("cap="))
+        XCTAssertEqual(try GBDeviceQRCode.parse(payload), dynamicCode)
 
         config.capability = GBDeviceCapability.staticPasscode
         XCTAssertEqual(GBDeviceQRCode.preferredPasscodeSource(for: config), .staticPasscode)
@@ -149,9 +201,13 @@ final class GBDeviceQRCodeTests: XCTestCase {
             XCTAssertEqual(error as? GBDeviceQRCodeError, .malformedPayload)
         }
         var payload = try makeCode().encodedString()
-        payload = payload.replacingOccurrences(of: "v=1", with: "v=2")
+        payload = payload.replacingOccurrences(of: "v=2", with: "v=3")
         XCTAssertThrowsError(try GBDeviceQRCode.parse(payload)) { error in
-            XCTAssertEqual(error as? GBDeviceQRCodeError, .unsupportedVersion("2"))
+            XCTAssertEqual(error as? GBDeviceQRCodeError, .unsupportedVersion("3"))
+        }
+        let missingLegacyMetadata = legacyPayload.replacingOccurrences(of: "&cap=0620", with: "")
+        XCTAssertThrowsError(try GBDeviceQRCode.parse(missingLegacyMetadata)) { error in
+            XCTAssertEqual(error as? GBDeviceQRCodeError, .missingField("cap"))
         }
         XCTAssertThrowsError(try GBDeviceQRCode.parse("not a uri")) { error in
             XCTAssertEqual(error as? GBDeviceQRCodeError, .malformedPayload)
@@ -220,24 +276,28 @@ final class GBDeviceQRCodeTests: XCTestCase {
 
     func testParseRejectsMalformedHexAndPasscodeOmission() throws {
         let base = try makeCode().encodedString()
-        func replace(_ needle: String, _ replacement: String) -> String {
-            base.replacingOccurrences(of: needle, with: replacement)
+        let legacy = legacyPayload
+        func replace(_ source: String, _ needle: String, _ replacement: String) -> String {
+            source.replacingOccurrences(of: needle, with: replacement)
         }
-        let cases: [(String, String)] = [
-            (replace("did=\(did.hexString)", "did=0011"), "did"),
-            (replace("did=\(did.hexString)", "did=zz112233445566778899aabb"), "did"),
-            (replace("port=41000", "port=041000"), "port"),
-            (replace("port=41000", "port=70000"), "port"),
-            (replace("port=41000", "port=0"), "port"),
-            (replace("psrc=00", "psrc=ab"), "psrc"),
-            (replace("ps=12345678901", "ps=123"), "ps"),
-            (replace("cap=0620", "cap=620"), "cap"),
-            (replace("cat=W0", "cat=W-"), "cat"),
-            (replace("catcode=005730", "catcode=05730"), "catcode"),
-            (replace("model=00474253573001000100", "model=abc"), "model"),
-            (replace("piq=1000", "piq="), "piq"),
+        let v2Cases: [(String, String)] = [
+            (replace(base, "did=\(did.hexString)", "did=0011"), "did"),
+            (replace(base, "did=\(did.hexString)", "did=zz112233445566778899aabb"), "did"),
+            (replace(base, "port=41000", "port=041000"), "port"),
+            (replace(base, "port=41000", "port=70000"), "port"),
+            (replace(base, "port=41000", "port=0"), "port"),
+            (replace(base, "psrc=00", "psrc=ab"), "psrc"),
+            (replace(base, "ps=12345678901", "ps=123"), "ps"),
         ]
-        for (payload, field) in cases {
+        let legacyCases: [(String, String)] = [
+            (replace(legacy, "cap=0620", "cap=620"), "cap"),
+            (replace(legacy, "cat=W0", "cat=W-"), "cat"),
+            (replace(legacy, "catcode=005730", "catcode=05730"), "catcode"),
+            (replace(legacy, "model=00474253573001000100", "model=abc"), "model"),
+            (replace(legacy, "piq=1000", "piq="), "piq"),
+            (replace(legacy, "type=\(typeURN.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")", "type=not-a-urn"), "type"),
+        ]
+        for (payload, field) in v2Cases + legacyCases {
             XCTAssertThrowsError(try GBDeviceQRCode.parse(payload), "expected failure for \(field)") { error in
                 guard case GBDeviceQRCodeError.invalidField(let actual, _) = error else {
                     return XCTFail("unexpected error \(error) for \(field)")
@@ -246,7 +306,7 @@ final class GBDeviceQRCodeTests: XCTestCase {
             }
         }
 
-        let noOob = try makeCode(passcode: "", source: .noOOB, capability: 0).encodedString()
+        let noOob = try makeCode(passcode: "", source: .noOOB).encodedString()
         XCTAssertThrowsError(try GBDeviceQRCode.parse(noOob + "&ps=12345678901")) { error in
             guard case GBDeviceQRCodeError.invalidField(let field, _) = error else {
                 return XCTFail("unexpected error \(error)")

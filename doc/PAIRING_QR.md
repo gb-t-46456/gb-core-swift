@@ -1,4 +1,4 @@
-# GB 设备配网二维码格式（v1）
+# GB 设备配网二维码格式（v2）
 
 设备模拟器在设备启动后展示配网二维码，iPhone 调试器扫描二维码即可添加设备。二维码内容由核心库 `GBPairing` 模块的 `GBDeviceQRCode` 统一编码与解析，模拟器与调试器必须复用该实现，不要各自拼接或解析字符串。
 
@@ -7,32 +7,28 @@
 二维码内容是一个 URI，UTF-8 编码，查询参数按 `application/x-www-form-urlencoded` 风格使用 `URLComponents` 百分号编码（不是表单 `+` 空格编码）：
 
 ```
-gb-t-46456://add?v=1&did=<22hex>&host=<host>&port=<port>&psrc=<2hex>&ps=<11digits>&cap=<4hex>&cat=<2chars>&catcode=<6hex>&model=<hex>&piq=<queryId>[&name=<text>][&type=<urn>]
+gb-t-46456://add?v=2&did=<22hex>&host=<host>&port=<port>&psrc=<2hex>&ps=<11digits>[&name=<text>]
 ```
 
 示例：
 
 ```
-gb-t-46456://add?v=1&did=0123456789abcdef01234567&host=192.168.1.20&port=41000&psrc=00&ps=12345678901&cap=0620&cat=W0&catcode=005730&model=00474253573001000100&piq=1000&name=Living%20Room%20Light&type=urn%3Agb-t-46456%3Adevice%3Acolor-lighting%3A00005730%3Agb%3Acolor-lighting%3A1
+gb-t-46456://add?v=2&did=0123456789abcdef01234567&host=192.168.1.20&port=41000&psrc=00&ps=12345678901&name=Living%20Room%20Light
 ```
+
+v2 只携带建立连接与配置关联所需的最小字段（`did`、`host`、`port`、`psrc`、`ps`）以及可选的设备名称 `name`。`cap`、`cat`、`catcode`、`model`、`piq`、`type` 不再出现在二维码中：控制器连接设备后通过明文 `ProductInfoRequest (0x0D)` 读取 ModelID、CategoryCode、产品信息查询 ID 等元数据。
 
 ## 2. 字段
 
 | 字段 | 必填 | 格式 | 说明 |
 | --- | --- | --- | --- |
-| `v` | 是 | 十进制整数 | 格式版本，当前固定为 `1` |
+| `v` | 是 | 十进制整数 | 格式版本，当前固定为 `2`；解析同时兼容旧版 `v=1` |
 | `did` | 是 | 22 位十六进制 | 设备 DID，11 字节；编码输出小写，解析接受大小写 |
 | `host` | 是 | IP 地址或主机名 | 设备 UDP 端点所在地址，控制器直接连接该地址；不包含 `[]`、协议、端口、路径；1..255 字符 |
 | `port` | 是 | 十进制整数 | 设备实际监听的 UDP 端口，1..65535，禁止前导零（`0` 除外，但 0 非法） |
 | `psrc` | 是 | 2 位十六进制 | 配置关联口令来源，取值见下表；解析接受大小写 |
 | `ps` | 除 No-OOB 外必填 | 11 位 ASCII 数字 | 配置关联口令；`psrc=ff`（No-OOB）时不出现，其余来源必须为 11 位数字 |
-| `cap` | 是 | 4 位十六进制 | 设备能力位掩码（`GBDeviceCapability`），如 `0620` |
-| `cat` | 是 | 2 个 ASCII 字母/数字 | CategoryID，如 `W0` |
-| `catcode` | 是 | 6 位十六进制 | CategoryCode，3 字节，原样传给关联/产品信息展示 |
-| `model` | 是 | 偶数位十六进制 | ModelID，1..64 字节；编码输出小写 |
-| `piq` | 是 | 1..64 个可打印 ASCII | 产品信息查询 ID，通常为 `1000` |
 | `name` | 否 | UTF-8 文本 | 设备展示名，1..128 字符，不能含控制字符，不能有首尾空白 |
-| `type` | 否 | URI 文本 | 设备类型 URN，必须能被 `GBDeviceTypeInfo(urn:)` 解析，如 `urn:gb-t-46456:device:color-lighting:00005730:gb:color-lighting:1` |
 
 ### 口令来源 `psrc`
 
@@ -56,9 +52,10 @@ gb-t-46456://add?v=1&did=0123456789abcdef01234567&host=192.168.1.20&port=41000&p
 - 查询键区分大小写；未知键忽略以兼容未来扩展；重复键、缺失必填键、未知版本号直接报错。
 - `GBDeviceQRCodeError` 细分错误：`malformedPayload`、`unsupportedScheme`、`unsupportedAction`、`unsupportedVersion`、`missingField`、`duplicateField`、`invalidField(field:reason:)`；`LocalizedError` 提供英文描述。
 - 十六进制字段必须非空、偶数位、仅含 `0-9a-fA-F`；不使用 `Data(hex:)` 的宽松清理（它允许空格/`0x` 前缀）。
-- 编码输出字段顺序固定为：`v`、`did`、`host`、`port`、`psrc`、`ps`（非 No-OOB 时）、`cap`、`cat`、`catcode`、`model`、`piq`、`name`（有值时）、`type`（有值时）；十六进制统一小写。
+- 编码输出字段顺序固定为：`v`、`did`、`host`、`port`、`psrc`、`ps`（非 No-OOB 时）、`name`（有值时）；十六进制统一小写，`encodedString()` 始终输出 `v=2`。
 - 解析前忽略内容首尾空白/换行，其余不做纠正。
 - `passcodeSource == .noOOB` 时 `ps` 必须省略或为空；其他来源 `ps` 必须存在且为 11 位 ASCII 数字。
+- 兼容旧版 `v=1`：`parse(_:)` 仍接受 `v=1` 并校验其额外字段（`cap`、`cat`、`catcode`、`model`、`piq` 必填，`type` 可选），解析结果保留在 `GBDeviceQRCode` 的可选属性 `capability` / `categoryID` / `categoryCode` / `modelID` / `productInfoQueryID` / `typeURN` 中；再次 `encodedString()` 会输出最小 `v=2`。v2 解析结果中这些属性均为 `nil`。
 
 ## 4. 生命周期与安全
 
@@ -66,7 +63,7 @@ gb-t-46456://add?v=1&did=0123456789abcdef01234567&host=192.168.1.20&port=41000&p
 2. 二维码中的 `host` 是模拟器所在主机在局域网中的 IPv4 地址（优先非回环 `en*` 接口，其次 `utun`/其他非回环接口，再次主机名 `.local`，最后回退 `127.0.0.1`）；`port` 必须是实际绑定端口（配置端口为 0 时为系统分配端口）。
 3. 设备配置关联窗口关闭时，二维码仍可展示但关联会被设备拒绝（`windowClosed`）；界面提示用户重新打开关联窗口或恢复出厂重置。
 4. 二维码包含配置关联口令（或动态口令），属于敏感信息；只在可信网络内展示，不要截图外传。关联成功后控制器保存设备配置与 LTK，后续会话恢复不再依赖口令。
-5. `name`、`type`、`cap`、`cat`、`catcode`、`model`、`piq` 用于设备列表展示、连接前预填与调试参考；真正建立连接与关联所需的最小字段是 `did`、`host`、`port`、`psrc`、`ps`（No-OOB 除外）。
+5. `name` 仅用于设备列表展示与连接前确认；连接后控制器从设备产品信息读取 ModelID、CategoryCode、ProductInfoQueryID 等并更新本地保存的设备信息。
 
 ## 5. Swift 用法
 
@@ -77,16 +74,15 @@ import GBDeviceCoreKit
 let qr = try GBDeviceQRCode(
     configuration: configuration,
     host: lanIPv4,
-    port: actualPort,
-    typeURN: typeURN
+    port: actualPort
 )
 let payload = try qr.encodedString()
 
 // 控制器端（iPhone）：解析扫码结果
 let code = try GBDeviceQRCode.parse(scannedPayload)
-// code.did / code.host / code.port / code.passcode / code.passcodeSource ...
+// code.did / code.host / code.port / code.passcode / code.passcodeSource / code.name
 ```
 
 ## 6. 测试
 
-`Tests/GBPairingTests/GBDeviceQRCodeTests.swift` 覆盖：完整字段往返、可选字段省略、No-OOB 省略口令、动态口令与 IPv6 host、首尾空白、配置构造与来源选择、非法 envelope（scheme/action/version/path/fragment）、缺失/重复字段、各字段长度/格式校验以及口令来源与口令组合校验。
+`Tests/GBPairingTests/GBDeviceQRCodeTests.swift` 覆盖：v2 最小字段往返、旧版 v1 解析与转码、可选 `name` 省略、No-OOB 省略口令、动态口令与 IPv6 host、首尾空白、配置构造与来源选择、非法 envelope（scheme/action/version/path/fragment）、缺失/重复字段、v1/v2 各字段长度/格式校验以及口令来源与口令组合校验。
