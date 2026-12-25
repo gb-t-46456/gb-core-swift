@@ -1,0 +1,243 @@
+{
+  "type": "urn:gb-t-46456:device:electric-kettle:00003441:emsd:lt2x:1",
+  "description": {
+    "en-US": "Electric kettle (pot)",
+    "zh-CN": "电水壶（瓶）",
+    "zh-TW": "電水壺（瓶）"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:emsd:lt2x:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:emsd:lt2x:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:electric-kettle:00000407:emsd:lt2x:1",
+      "description": {
+        "en-US": "Electric kettle (pot)",
+        "zh-CN": "电水壶（瓶）",
+        "zh-TW": "電水壺（瓶）"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:00002e1b:emsd:lt2x:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Keeping warm",
+                "zh-CN": "保温中",
+                "zh-TW": "保溫中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Heating",
+                "zh-CN": "加热中",
+                "zh-TW": "加熱中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:water-temperature:00002070:emsd:lt2x:1",
+          "description": {
+            "en-US": "Current water temperature",
+            "zh-CN": "当前水温",
+            "zh-TW": "當前水溫"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:heat-keeping-temperature:00002e19:emsd:lt2x:1",
+          "description": {
+            "en-US": "Keep-warm temperature",
+            "zh-CN": "保温温度",
+            "zh-TW": "保溫溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            35,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:heat-keeping-status:00002e1a:emsd:lt2x:1",
+          "description": {
+            "en-US": "Keep-warm function",
+            "zh-CN": "保温功能",
+            "zh-TW": "保溫功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:out-water-flow:00002e1c:emsd:lt2x:1",
+          "description": {
+            "en-US": "Water dispense volume",
+            "zh-CN": "出水量",
+            "zh-TW": "出水量"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            50,
+            1000,
+            50
+          ],
+          "unit": "mL"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:stop:00000067:emsd:lt2x:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:remote-control:00000003:emsd:lt2x:1",
+      "description": {
+        "en-US": "Remote control authorization",
+        "zh-CN": "远程控制授权",
+        "zh-TW": "遠端控制授權"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:remote-control:00000066:emsd:lt2x:1",
+          "description": {
+            "en-US": "Remote control authorization",
+            "zh-CN": "远程控制授权",
+            "zh-TW": "遠端控制授權"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

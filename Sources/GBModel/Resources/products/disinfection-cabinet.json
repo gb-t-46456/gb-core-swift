@@ -1,0 +1,391 @@
+{
+  "type": "urn:gb-t-46456:device:disinfection-cabinet:00003349:rhsdds:v7jrx:1",
+  "description": {
+    "en-US": "Disinfection cabinet",
+    "zh-CN": "消毒柜",
+    "zh-TW": "消毒櫃"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:rhsdds:v7jrx:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:rhsdds:v7jrx:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:disinfecting-cabinet:0000030b:rhsdds:v7jrx:1",
+      "description": {
+        "en-US": "Disinfection cabinet",
+        "zh-CN": "消毒柜",
+        "zh-TW": "消毒櫃"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:00002711:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Dry",
+                "zh-CN": "烘干",
+                "zh-TW": "烘乾"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Sterilize",
+                "zh-CN": "消毒",
+                "zh-TW": "消毒"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Save",
+                "zh-CN": "保存",
+                "zh-TW": "儲存"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:work-status:00002712:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Running",
+                "zh-CN": "运行中",
+                "zh-TW": "執行中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Scheduled",
+                "zh-CN": "预约中",
+                "zh-TW": "預約中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:remaining-time:00002713:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Remaining run time",
+            "zh-CN": "剩余运行时间",
+            "zh-TW": "剩餘執行時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            4320,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:door-status:00001713:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Door status",
+            "zh-CN": "门状态",
+            "zh-TW": "門狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:start:00000065:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Start",
+            "zh-CN": "启动",
+            "zh-TW": "啟動"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:pause:00000066:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Pause",
+            "zh-CN": "暂停",
+            "zh-TW": "暫停"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:action:stop:00000067:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:action:start-working:00002711:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Start working",
+            "zh-CN": "开始工作",
+            "zh-TW": "開始工作"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:operation-mode:00002711:rhsdds:v7jrx:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:work-finished:00002711:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Work complete",
+            "zh-CN": "工作完成",
+            "zh-TW": "工作完成"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:remote-control:00000003:rhsdds:v7jrx:1",
+      "description": {
+        "en-US": "Remote control authorization",
+        "zh-CN": "远程控制授权",
+        "zh-TW": "遠端控制授權"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:remote-control:00000066:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Remote control authorization",
+            "zh-CN": "远程控制授权",
+            "zh-TW": "遠端控制授權"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:rhsdds:v7jrx:1",
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:rhsdds:v7jrx:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

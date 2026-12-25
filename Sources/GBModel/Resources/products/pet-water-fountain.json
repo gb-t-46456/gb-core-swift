@@ -1,0 +1,334 @@
+{
+  "type": "urn:gb-t-46456:device:pet-water-fountain:00003930:henu:h9fd:1",
+  "description": {
+    "en-US": "Pet water dispenser",
+    "zh-CN": "宠物饮水机",
+    "zh-TW": "寵物飲水機"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:henu:h9fd:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:henu:h9fd:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:henu:h9fd:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:henu:h9fd:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:pet-water-dispenser:00000800:henu:h9fd:1",
+      "description": {
+        "en-US": "Pet water dispenser",
+        "zh-CN": "宠物饮水机",
+        "zh-TW": "寵物飲水機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:out-water-mode:00003b61:henu:h9fd:1",
+          "description": {
+            "en-US": "Water dispense mode",
+            "zh-CN": "出水模式",
+            "zh-TW": "出水模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Continuous water flow",
+                "zh-CN": "持续出水",
+                "zh-TW": "持續出水"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Intermittent water outlet",
+                "zh-CN": "间歇出水",
+                "zh-TW": "間歇出水"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Sensor-activated water flow",
+                "zh-CN": "感应出水",
+                "zh-TW": "感應出水"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:out-water-switch:00003b62:henu:h9fd:1",
+          "description": {
+            "en-US": "Water dispense switch",
+            "zh-CN": "出水开关",
+            "zh-TW": "出水開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:water-lack-status:00003b63:henu:h9fd:1",
+          "description": {
+            "en-US": "Water shortage status",
+            "zh-CN": "缺水状态",
+            "zh-TW": "缺水狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Normal",
+                "zh-CN": "正常",
+                "zh-TW": "正常"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Water shortage",
+                "zh-CN": "缺水",
+                "zh-TW": "缺水"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:out-water-interval:00003b64:henu:h9fd:1",
+          "description": {
+            "en-US": "Water dispense interval",
+            "zh-CN": "出水间隔",
+            "zh-TW": "出水間隔"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            90,
+            1
+          ],
+          "unit": "min"
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:water-lack-alarm:00001e79:henu:h9fd:1",
+          "description": {
+            "en-US": "Water shortage alarm",
+            "zh-CN": "缺水告警",
+            "zh-TW": "缺水告警"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:pump-dry-alarm:00003b61:henu:h9fd:1",
+          "description": {
+            "en-US": "Water pump dry-burn alarm",
+            "zh-CN": "水泵干烧告警",
+            "zh-TW": "水泵乾燒告警"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:indicator-light:00000009:henu:h9fd:1",
+      "description": {
+        "en-US": "Indicator light",
+        "zh-CN": "指示灯",
+        "zh-TW": "指示燈"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:indicator-light-on-off:00000071:henu:h9fd:1",
+          "description": {
+            "en-US": "Indicator light switch",
+            "zh-CN": "指示灯开关",
+            "zh-TW": "指示燈開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:filter:0000000b:henu:h9fd:1",
+      "description": {
+        "en-US": "Filter/filter cartridge",
+        "zh-CN": "滤网/滤芯",
+        "zh-TW": "濾網/濾芯"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:filter-life-remained:0000183e:henu:h9fd:1",
+          "description": {
+            "en-US": "Filter/filter cartridge remaining life",
+            "zh-CN": "滤网/滤芯剩余寿命",
+            "zh-TW": "濾網/濾芯剩餘壽命"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:filter-replace-reset:00001e15:henu:h9fd:1",
+          "description": {
+            "en-US": "Filter/filter cartridge replacement reset",
+            "zh-CN": "滤网/滤芯更换复位",
+            "zh-TW": "濾網/濾芯更換復位"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    }
+  ]
+}

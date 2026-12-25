@@ -1,0 +1,461 @@
+{
+  "type": "urn:gb-t-46456:device:fresh-air-ventilator:00003234:vafgs:i9w944:1",
+  "description": {
+    "en-US": "Fresh air unit",
+    "zh-CN": "新风机",
+    "zh-TW": "新風機"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:vafgs:i9w944:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:vafgs:i9w944:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:vafgs:i9w944:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:fresh-air-ventilator:00000205:vafgs:i9w944:1",
+      "description": {
+        "en-US": "Fresh air",
+        "zh-CN": "新风",
+        "zh-TW": "新風"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:00001e15:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Auto",
+                "zh-CN": "自动",
+                "zh-TW": "自動"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Heat exchange",
+                "zh-CN": "热交换",
+                "zh-TW": "熱交換"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Internal circulation",
+                "zh-CN": "内循环",
+                "zh-TW": "內迴圈"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Bypass",
+                "zh-CN": "旁通",
+                "zh-TW": "旁通"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Fresh air",
+                "zh-CN": "新风",
+                "zh-TW": "新風"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Exhaust",
+                "zh-CN": "排风",
+                "zh-TW": "排風"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:wind-speed:00001e19:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Wind speed level",
+            "zh-CN": "风速档位",
+            "zh-TW": "風速檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Auto",
+                "zh-CN": "自动",
+                "zh-TW": "自動"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Low fan",
+                "zh-CN": "低风",
+                "zh-TW": "低風"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Medium fan",
+                "zh-CN": "中风",
+                "zh-TW": "中風"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "High fan",
+                "zh-CN": "高风",
+                "zh-TW": "高風"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:filter-replace-reminder:00001e15:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Filter/filter cartridge replacement reminder",
+            "zh-CN": "滤网/滤芯更换提醒",
+            "zh-TW": "濾網/濾芯更換提醒"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:filter-clean-reminder:00001e16:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Filter/filter cartridge cleaning reminder",
+            "zh-CN": "滤网/滤芯清洁提醒",
+            "zh-TW": "濾網/濾芯清潔提醒"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:environment-data:00000006:vafgs:i9w944:1",
+      "description": {
+        "en-US": "Environmental parameters",
+        "zh-CN": "环境参数",
+        "zh-TW": "環境引數"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:indoor-pm2p5-value:00001e17:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Indoor PM2.5 concentration",
+            "zh-CN": "室内PM2.5浓度",
+            "zh-TW": "室內PM2.5濃度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1000,
+            1
+          ],
+          "unit": "µg/m³"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:co2-value:00001e18:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Indoor CO2 concentration",
+            "zh-CN": "室内CO2浓度",
+            "zh-TW": "室內CO2濃度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            10000,
+            1
+          ],
+          "unit": "ppm"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:current-temperature:00000068:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Current temperature",
+            "zh-CN": "当前温度",
+            "zh-TW": "當前溫度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -40,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:current-humidity:00000069:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Current humidity",
+            "zh-CN": "当前湿度",
+            "zh-TW": "當前溼度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:filter:0000000b:vafgs:i9w944:1",
+      "description": {
+        "en-US": "Filter/filter cartridge",
+        "zh-CN": "滤网/滤芯",
+        "zh-TW": "濾網/濾芯"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:filter-life-remained:0000183e:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Filter/filter cartridge remaining life",
+            "zh-CN": "滤网/滤芯剩余寿命",
+            "zh-TW": "濾網/濾芯剩餘壽命"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:filter-replace-reset:00001e15:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Filter/filter cartridge replacement reset",
+            "zh-CN": "滤网/滤芯更换复位",
+            "zh-TW": "濾網/濾芯更換復位"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:humidification:00000206:vafgs:i9w944:1",
+      "description": {
+        "en-US": "Humidifying",
+        "zh-CN": "加湿",
+        "zh-TW": "加溼"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:humidification-status:00001e16:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Humidify function",
+            "zh-CN": "加湿功能",
+            "zh-TW": "加溼功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 7,
+      "type": "urn:gb-t-46456:service:fault-alert:00000214:vafgs:i9w944:1",
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:00001e1a:vafgs:i9w944:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Outdoor temperature sensor fault",
+                "zh-CN": "室外温度传感器故障",
+                "zh-TW": "室外溫度感測器故障"
+              }
+            },
+            {
+              "bit": 1,
+              "description": {
+                "en-US": "Indoor fan fault",
+                "zh-CN": "室内风机故障",
+                "zh-TW": "室內風機故障"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

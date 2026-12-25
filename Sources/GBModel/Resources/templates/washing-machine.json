@@ -1,0 +1,831 @@
+{
+  "type": "urn:gb-t-46456:device:washing-machine:00003130:gb:washing-machine:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Top-load and front-load washing machines",
+    "zh-CN": "波轮洗衣机、滚筒洗衣机",
+    "zh-TW": "波輪洗衣機、滾筒洗衣機"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:washing-machine:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:washing-machine:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:gb:washing-machine:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gb:washing-machine:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:washing-machine:00000105:gb:washing-machine:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Washing machine",
+        "zh-CN": "洗衣机",
+        "zh-TW": "洗衣機"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:laundry-cycle:0000170d:gb:washing-machine:1",
+          "description": {
+            "en-US": "Laundry program",
+            "zh-CN": "洗衣程序",
+            "zh-TW": "洗衣程式"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Mix",
+                "zh-CN": "混合",
+                "zh-TW": "混合"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Quick wash",
+                "zh-CN": "快洗",
+                "zh-TW": "快洗"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Spin only",
+                "zh-CN": "单脱",
+                "zh-TW": "單脫"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Tub self-clean",
+                "zh-CN": "桶自洁",
+                "zh-TW": "桶自潔"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Down",
+                "zh-CN": "羽绒",
+                "zh-TW": "羽絨"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Large item",
+                "zh-CN": "大物",
+                "zh-TW": "大物"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Rinse and spin",
+                "zh-CN": "漂脱",
+                "zh-TW": "漂脫"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "Wool",
+                "zh-CN": "羊毛",
+                "zh-TW": "羊毛"
+              }
+            },
+            {
+              "value": 9,
+              "description": {
+                "en-US": "Smart",
+                "zh-CN": "智慧",
+                "zh-TW": "智慧"
+              }
+            },
+            {
+              "value": 10,
+              "description": {
+                "en-US": "Cotton and linen",
+                "zh-CN": "棉麻",
+                "zh-TW": "棉麻"
+              }
+            },
+            {
+              "value": 11,
+              "description": {
+                "en-US": "Synthetic fiber",
+                "zh-CN": "化纤",
+                "zh-TW": "化纖"
+              }
+            },
+            {
+              "value": 12,
+              "description": {
+                "en-US": "High power",
+                "zh-CN": "强力",
+                "zh-TW": "強力"
+              }
+            },
+            {
+              "value": 13,
+              "description": {
+                "en-US": "Sterilization",
+                "zh-CN": "除菌",
+                "zh-TW": "除菌"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:work-status:0000170e:gb:washing-machine:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Running",
+                "zh-CN": "运行中",
+                "zh-TW": "執行中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Paused",
+                "zh-CN": "暂停中",
+                "zh-TW": "暫停中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Scheduled",
+                "zh-CN": "预约中",
+                "zh-TW": "預約中"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Run complete",
+                "zh-CN": "运行完成",
+                "zh-TW": "執行完成"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Fault",
+                "zh-CN": "故障中",
+                "zh-TW": "故障中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:remaining-time:0000170f:gb:washing-machine:1",
+          "description": {
+            "en-US": "Remaining run time",
+            "zh-CN": "剩余运行时间",
+            "zh-TW": "剩餘執行時間"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1440,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:wash-temperature:00001710:gb:washing-machine:1",
+          "description": {
+            "en-US": "Wash water temperature",
+            "zh-CN": "洗涤水温",
+            "zh-TW": "洗滌水溫"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "No heating",
+                "zh-CN": "不加热",
+                "zh-TW": "不加熱"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "20℃",
+                "zh-CN": "20℃",
+                "zh-TW": "20℃"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "30℃",
+                "zh-CN": "30℃",
+                "zh-TW": "30℃"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "40℃",
+                "zh-CN": "40℃",
+                "zh-TW": "40℃"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "50℃",
+                "zh-CN": "50℃",
+                "zh-TW": "50℃"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "60℃",
+                "zh-CN": "60℃",
+                "zh-TW": "60℃"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "70℃",
+                "zh-CN": "70℃",
+                "zh-TW": "70℃"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "90℃",
+                "zh-CN": "90℃",
+                "zh-TW": "90℃"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "95℃",
+                "zh-CN": "95℃",
+                "zh-TW": "95℃"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:rinse-times:00001711:gb:washing-machine:1",
+          "description": {
+            "en-US": "Rinse count",
+            "zh-CN": "漂洗次数",
+            "zh-TW": "漂洗次數"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            10,
+            1
+          ]
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:spin-speed:00001712:gb:washing-machine:1",
+          "description": {
+            "en-US": "Spin speed",
+            "zh-CN": "脱水转速",
+            "zh-TW": "脫水轉速"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "400",
+                "zh-CN": "400",
+                "zh-TW": "400"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "500",
+                "zh-CN": "500",
+                "zh-TW": "500"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "600",
+                "zh-CN": "600",
+                "zh-TW": "600"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "700",
+                "zh-CN": "700",
+                "zh-TW": "700"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "800",
+                "zh-CN": "800",
+                "zh-TW": "800"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "900",
+                "zh-CN": "900",
+                "zh-TW": "900"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "1000",
+                "zh-CN": "1000",
+                "zh-TW": "1000"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "1200",
+                "zh-CN": "1200",
+                "zh-TW": "1200"
+              }
+            },
+            {
+              "value": 9,
+              "description": {
+                "en-US": "1400",
+                "zh-CN": "1400",
+                "zh-TW": "1400"
+              }
+            },
+            {
+              "value": 10,
+              "description": {
+                "en-US": "1600",
+                "zh-CN": "1600",
+                "zh-TW": "1600"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:door-status:00001713:gb:washing-machine:1",
+          "description": {
+            "en-US": "Door status",
+            "zh-CN": "门状态",
+            "zh-TW": "門狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 9,
+          "type": "urn:gb-t-46456:property:door-lock-status:00001714:gb:washing-machine:1",
+          "description": {
+            "en-US": "Door lock status",
+            "zh-CN": "门锁状态",
+            "zh-TW": "門鎖狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Locked",
+                "zh-CN": "上锁",
+                "zh-TW": "上鎖"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:start:00000065:gb:washing-machine:1",
+          "description": {
+            "en-US": "Start",
+            "zh-CN": "启动",
+            "zh-TW": "啟動"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:pause:00000066:gb:washing-machine:1",
+          "description": {
+            "en-US": "Pause",
+            "zh-CN": "暂停",
+            "zh-TW": "暫停"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:action:stop:00000067:gb:washing-machine:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:wash-finished:0000170d:gb:washing-machine:1",
+          "description": {
+            "en-US": "Wash complete",
+            "zh-CN": "洗涤完成",
+            "zh-TW": "洗滌完成"
+          },
+          "x-required": true,
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:detergent-exhausted-alarm:0000170e:gb:washing-machine:1",
+          "description": {
+            "en-US": "Insufficient detergent",
+            "zh-CN": "洗涤剂不足",
+            "zh-TW": "洗滌劑不足"
+          },
+          "x-required": true,
+          "arguments": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:event:softener-exhausted-alarm:0000170f:gb:washing-machine:1",
+          "description": {
+            "en-US": "Insufficient softener",
+            "zh-CN": "柔顺剂不足",
+            "zh-TW": "柔順劑不足"
+          },
+          "x-required": true,
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "x-required": true,
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:gb:washing-machine:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:gb:washing-machine:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:remote-control:00000003:gb:washing-machine:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Remote control authorization",
+        "zh-CN": "远程控制授权",
+        "zh-TW": "遠端控制授權"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:remote-control:00000066:gb:washing-machine:1",
+          "description": {
+            "en-US": "Remote control authorization",
+            "zh-CN": "远程控制授权",
+            "zh-TW": "遠端控制授權"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:fault-alert:0000000d:gb:washing-machine:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:00001715:gb:washing-machine:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Water inlet abnormal",
+                "zh-CN": "进水异常",
+                "zh-TW": "進水異常"
+              }
+            },
+            {
+              "bit": 1,
+              "description": {
+                "en-US": "Drainage fault",
+                "zh-CN": "排水异常",
+                "zh-TW": "排水異常"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

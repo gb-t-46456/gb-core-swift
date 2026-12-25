@@ -1,0 +1,327 @@
+{
+  "type": "urn:gb-t-46456:device:coffee-machine:00003438:gctkvi:pxl9:1",
+  "description": {
+    "en-US": "Coffee machine",
+    "zh-CN": "咖啡机",
+    "zh-TW": "咖啡機"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gctkvi:pxl9:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gctkvi:pxl9:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:gctkvi:pxl9:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gctkvi:pxl9:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:coffee-machine:00000406:gctkvi:pxl9:1",
+      "description": {
+        "en-US": "Coffee machine",
+        "zh-CN": "咖啡机",
+        "zh-TW": "咖啡機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:00002db5:gctkvi:pxl9:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Espresso",
+                "zh-CN": "意式浓缩",
+                "zh-TW": "意式濃縮"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Americano",
+                "zh-CN": "美式",
+                "zh-TW": "美式"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Latte",
+                "zh-CN": "拿铁",
+                "zh-TW": "拿鐵"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Milk foam",
+                "zh-CN": "奶泡",
+                "zh-TW": "奶泡"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Cappuccino",
+                "zh-CN": "卡布奇诺",
+                "zh-TW": "卡布奇諾"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Latte macchiato",
+                "zh-CN": "拿铁玛奇朵",
+                "zh-TW": "拿鐵瑪奇朵"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Hot water",
+                "zh-CN": "热水",
+                "zh-TW": "熱水"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:work-status:00002db6:gctkvi:pxl9:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Working",
+                "zh-CN": "工作中",
+                "zh-TW": "工作中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Paused",
+                "zh-CN": "暂停中",
+                "zh-TW": "暫停中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Preparation complete",
+                "zh-CN": "制作完成",
+                "zh-TW": "製作完成"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Cleaning",
+                "zh-CN": "清洗中",
+                "zh-TW": "清洗中"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Fault",
+                "zh-CN": "故障中",
+                "zh-TW": "故障中"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:start-brewing:00002db5:gctkvi:pxl9:1",
+          "description": {
+            "en-US": "Start making",
+            "zh-CN": "开始制作",
+            "zh-TW": "開始製作"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:operation-mode:00002db5:gctkvi:pxl9:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:stop:00000067:gctkvi:pxl9:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:coffee-finished:00002db5:gctkvi:pxl9:1",
+          "description": {
+            "en-US": "Coffee brewing complete",
+            "zh-CN": "咖啡制作完成",
+            "zh-TW": "咖啡製作完成"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:remote-control:00000003:gctkvi:pxl9:1",
+      "description": {
+        "en-US": "Remote control authorization",
+        "zh-CN": "远程控制授权",
+        "zh-TW": "遠端控制授權"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:remote-control:00000066:gctkvi:pxl9:1",
+          "description": {
+            "en-US": "Remote control authorization",
+            "zh-CN": "远程控制授权",
+            "zh-TW": "遠端控制授權"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

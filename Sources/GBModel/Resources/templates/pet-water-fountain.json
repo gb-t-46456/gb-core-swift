@@ -1,0 +1,366 @@
+{
+  "type": "urn:gb-t-46456:device:pet-water-fountain:00003930:gb:pet-water-fountain:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Pet water dispenser",
+    "zh-CN": "宠物饮水机",
+    "zh-TW": "寵物飲水機"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:pet-water-fountain:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:pet-water-fountain:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:gb:pet-water-fountain:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gb:pet-water-fountain:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:pet-water-dispenser:00000800:gb:pet-water-fountain:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Pet water dispenser",
+        "zh-CN": "宠物饮水机",
+        "zh-TW": "寵物飲水機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:out-water-mode:00003b61:gb:pet-water-fountain:1",
+          "description": {
+            "en-US": "Water dispense mode",
+            "zh-CN": "出水模式",
+            "zh-TW": "出水模式"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Continuous water flow",
+                "zh-CN": "持续出水",
+                "zh-TW": "持續出水"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Intermittent water outlet",
+                "zh-CN": "间歇出水",
+                "zh-TW": "間歇出水"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Sensor-activated water flow",
+                "zh-CN": "感应出水",
+                "zh-TW": "感應出水"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:out-water-switch:00003b62:gb:pet-water-fountain:1",
+          "description": {
+            "en-US": "Water dispense switch",
+            "zh-CN": "出水开关",
+            "zh-TW": "出水開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:water-lack-status:00003b63:gb:pet-water-fountain:1",
+          "description": {
+            "en-US": "Water shortage status",
+            "zh-CN": "缺水状态",
+            "zh-TW": "缺水狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Normal",
+                "zh-CN": "正常",
+                "zh-TW": "正常"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Water shortage",
+                "zh-CN": "缺水",
+                "zh-TW": "缺水"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:out-water-interval:00003b64:gb:pet-water-fountain:1",
+          "description": {
+            "en-US": "Water dispense interval",
+            "zh-CN": "出水间隔",
+            "zh-TW": "出水間隔"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            90,
+            1
+          ],
+          "unit": "min"
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:water-lack-alarm:00001e79:gb:pet-water-fountain:1",
+          "description": {
+            "en-US": "Water shortage alarm",
+            "zh-CN": "缺水告警",
+            "zh-TW": "缺水告警"
+          },
+          "x-required": true,
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:pump-dry-alarm:00003b61:gb:pet-water-fountain:1",
+          "description": {
+            "en-US": "Water pump dry-burn alarm",
+            "zh-CN": "水泵干烧告警",
+            "zh-TW": "水泵乾燒告警"
+          },
+          "x-required": true,
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "x-required": true,
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:indicator-light:00000009:gb:pet-water-fountain:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Indicator light",
+        "zh-CN": "指示灯",
+        "zh-TW": "指示燈"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:indicator-light-on-off:00000071:gb:pet-water-fountain:1",
+          "description": {
+            "en-US": "Indicator light switch",
+            "zh-CN": "指示灯开关",
+            "zh-TW": "指示燈開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:filter:0000000b:gb:pet-water-fountain:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Filter/filter cartridge",
+        "zh-CN": "滤网/滤芯",
+        "zh-TW": "濾網/濾芯"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:filter-life-remained:0000183e:gb:pet-water-fountain:1",
+          "description": {
+            "en-US": "Filter/filter cartridge remaining life",
+            "zh-CN": "滤网/滤芯剩余寿命",
+            "zh-TW": "濾網/濾芯剩餘壽命"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:filter-replace-reset:00001e15:gb:pet-water-fountain:1",
+          "description": {
+            "en-US": "Filter/filter cartridge replacement reset",
+            "zh-CN": "滤网/滤芯更换复位",
+            "zh-TW": "濾網/濾芯更換復位"
+          },
+          "x-required": false,
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "type": "urn:gb-t-46456:device:massage-device:00003730:shbw:ixmbj8:1",
+  "description": {
+    "en-US": "Massage appliance",
+    "zh-CN": "按摩器具",
+    "zh-TW": "按摩器具"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:shbw:ixmbj8:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:shbw:ixmbj8:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:massager:00001300:shbw:ixmbj8:1",
+      "description": {
+        "en-US": "Massager",
+        "zh-CN": "按摩器",
+        "zh-TW": "按摩器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:target-water-temperature:00003779:shbw:ixmbj8:1",
+          "description": {
+            "en-US": "Set water temperature",
+            "zh-CN": "设置水温",
+            "zh-TW": "設定水溫"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            35,
+            50,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:water-temperature:00002070:shbw:ixmbj8:1",
+          "description": {
+            "en-US": "Current water temperature",
+            "zh-CN": "当前水温",
+            "zh-TW": "當前水溫"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:target-time:0000377d:shbw:ixmbj8:1",
+          "description": {
+            "en-US": "Set time",
+            "zh-CN": "设置时间",
+            "zh-TW": "設定時間"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            180,
+            5
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:remaining-time:0000377e:shbw:ixmbj8:1",
+          "description": {
+            "en-US": "Remaining run time",
+            "zh-CN": "剩余运行时间",
+            "zh-TW": "剩餘執行時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            180,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:massage-status:0000377b:shbw:ixmbj8:1",
+          "description": {
+            "en-US": "Massage function",
+            "zh-CN": "按摩功能",
+            "zh-TW": "按摩功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:massage-strength:0000377c:shbw:ixmbj8:1",
+          "description": {
+            "en-US": "Massage intensity",
+            "zh-CN": "按摩强度",
+            "zh-TW": "按摩強度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            6,
+            1
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

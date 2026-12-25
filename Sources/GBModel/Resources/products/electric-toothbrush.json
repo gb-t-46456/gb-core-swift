@@ -1,0 +1,154 @@
+{
+  "type": "urn:gb-t-46456:device:electric-toothbrush:00003630:egfhqm:ftq2d:1",
+  "description": {
+    "en-US": "Electric toothbrush",
+    "zh-CN": "电动牙刷",
+    "zh-TW": "電動牙刷"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:egfhqm:ftq2d:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:egfhqm:ftq2d:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:battery:00000005:egfhqm:ftq2d:1",
+      "description": {
+        "en-US": "Battery",
+        "zh-CN": "电池",
+        "zh-TW": "電池"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:battery:0000006a:egfhqm:ftq2d:1",
+          "description": {
+            "en-US": "Battery level",
+            "zh-CN": "电池电量",
+            "zh-TW": "電池電量"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:charging-status:0000006b:egfhqm:ftq2d:1",
+          "description": {
+            "en-US": "Battery charging status",
+            "zh-CN": "电池充电状态",
+            "zh-TW": "電池充電狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Not charging",
+                "zh-CN": "未充电",
+                "zh-TW": "未充電"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Charging",
+                "zh-CN": "充电中",
+                "zh-TW": "充電中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Charging complete",
+                "zh-CN": "充电完成",
+                "zh-TW": "充電完成"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:low-battery-alarm:00000065:egfhqm:ftq2d:1",
+          "description": {
+            "en-US": "Low battery alarm",
+            "zh-CN": "低电量告警",
+            "zh-TW": "低電量告警"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:tooth-brush:00000600:egfhqm:ftq2d:1",
+      "description": {
+        "en-US": "Toothbrush",
+        "zh-CN": "牙刷",
+        "zh-TW": "牙刷"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:brush-duration:000034bd:egfhqm:ftq2d:1",
+          "description": {
+            "en-US": "Brushing duration",
+            "zh-CN": "刷牙时长",
+            "zh-TW": "刷牙時長"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            300,
+            1
+          ],
+          "unit": "s"
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

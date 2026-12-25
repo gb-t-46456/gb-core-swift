@@ -1,0 +1,160 @@
+{
+  "type": "urn:gb-t-46456:device:floor-heating:00003534:jzvgrk:rmu8:1",
+  "description": {
+    "en-US": "Floor heating",
+    "zh-CN": "地暖",
+    "zh-TW": "地暖"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:jzvgrk:rmu8:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:jzvgrk:rmu8:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:jzvgrk:rmu8:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:jzvgrk:rmu8:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:floor-heating:00000502:jzvgrk:rmu8:1",
+      "description": {
+        "en-US": "Floor heating",
+        "zh-CN": "地暖",
+        "zh-TW": "地暖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:target-temperature:00003265:jzvgrk:rmu8:1",
+          "description": {
+            "en-US": "Set temperature",
+            "zh-CN": "设置温度",
+            "zh-TW": "設定溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            40,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:current-temperature:00000068:jzvgrk:rmu8:1",
+          "description": {
+            "en-US": "Current temperature",
+            "zh-CN": "当前温度",
+            "zh-TW": "當前溫度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -40,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:target-water-temperature:00003266:jzvgrk:rmu8:1",
+          "description": {
+            "en-US": "Set water temperature",
+            "zh-CN": "设置水温",
+            "zh-TW": "設定水溫"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            20,
+            60,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

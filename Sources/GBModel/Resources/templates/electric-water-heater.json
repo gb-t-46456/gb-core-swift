@@ -1,0 +1,204 @@
+{
+  "type": "urn:gb-t-46456:device:electric-water-heater:00003430:gb:electric-water-heater:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Electric water heater",
+    "zh-CN": "电热水器",
+    "zh-TW": "電熱水器"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:electric-water-heater:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:electric-water-heater:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:gb:electric-water-heater:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gb:electric-water-heater:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:water-heater:00000400:gb:electric-water-heater:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Electric water heater",
+        "zh-CN": "电热水器",
+        "zh-TW": "電熱水器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:00002bc2:gb:electric-water-heater:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Keeping warm",
+                "zh-CN": "保温中",
+                "zh-TW": "保溫中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Heating",
+                "zh-CN": "加热中",
+                "zh-TW": "加熱中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Sterilizing",
+                "zh-CN": "杀菌中",
+                "zh-TW": "殺菌中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:target-water-temperature:00002bc1:gb:electric-water-heater:1",
+          "description": {
+            "en-US": "Set water temperature",
+            "zh-CN": "设置水温",
+            "zh-TW": "設定水溫"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            35,
+            85,
+            5
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:water-temperature:00002070:gb:electric-water-heater:1",
+          "description": {
+            "en-US": "Current water temperature",
+            "zh-CN": "当前水温",
+            "zh-TW": "當前水溫"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

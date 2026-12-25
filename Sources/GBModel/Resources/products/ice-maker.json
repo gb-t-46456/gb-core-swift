@@ -1,0 +1,154 @@
+{
+  "type": "urn:gb-t-46456:device:ice-maker:00003041:kjrar:lqkxuy:1",
+  "description": {
+    "en-US": "Ice maker",
+    "zh-CN": "制冰机",
+    "zh-TW": "製冰機"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:kjrar:lqkxuy:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:kjrar:lqkxuy:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:ice-maker:0000040c:kjrar:lqkxuy:1",
+      "description": {
+        "en-US": "Ice maker",
+        "zh-CN": "制冰机",
+        "zh-TW": "製冰機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:ice-size:00001451:kjrar:lqkxuy:1",
+          "description": {
+            "en-US": "Ice cube size",
+            "zh-CN": "制冰尺寸",
+            "zh-TW": "製冰尺寸"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Small ice cube",
+                "zh-CN": "小冰块",
+                "zh-TW": "小冰塊"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Large ice cube",
+                "zh-CN": "大冰块",
+                "zh-TW": "大冰塊"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:work-status:00001452:kjrar:lqkxuy:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Standby",
+                "zh-CN": "待机",
+                "zh-TW": "待機"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Working",
+                "zh-CN": "工作中",
+                "zh-TW": "工作中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:ice-maker-status:00001453:kjrar:lqkxuy:1",
+          "description": {
+            "en-US": "Ice maker status",
+            "zh-CN": "制冰机状态",
+            "zh-TW": "製冰機狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Normal",
+                "zh-CN": "正常",
+                "zh-TW": "正常"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Ice full",
+                "zh-CN": "满冰",
+                "zh-TW": "滿冰"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Fault",
+                "zh-CN": "故障",
+                "zh-TW": "故障"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

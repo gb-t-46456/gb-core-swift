@@ -1,0 +1,452 @@
+{
+  "type": "urn:gb-t-46456:device:clothes-drying-rack:00003832:wtyd:l3ud:1",
+  "description": {
+    "en-US": "Smart drying rack",
+    "zh-CN": "智能晾衣架",
+    "zh-TW": "智慧晾衣架"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:wtyd:l3ud:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:drying-rack:00000701:wtyd:l3ud:1",
+      "description": {
+        "en-US": "Drying rack",
+        "zh-CN": "晾衣架",
+        "zh-TW": "晾衣架"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:00003a35:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Rising in progress",
+                "zh-CN": "上升中",
+                "zh-TW": "上升中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Falling in progress",
+                "zh-CN": "下降中",
+                "zh-TW": "下降中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:motor-control:00003a36:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Motor control",
+            "zh-CN": "电机控制",
+            "zh-TW": "電機控制"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Rising",
+                "zh-CN": "上升",
+                "zh-TW": "上升"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Falling",
+                "zh-CN": "下降",
+                "zh-TW": "下降"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:current-position:00003a37:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Current position",
+            "zh-CN": "当前位置",
+            "zh-TW": "當前位置"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Top",
+                "zh-CN": "最上",
+                "zh-TW": "最上"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Middle",
+                "zh-CN": "中间",
+                "zh-TW": "中間"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Bottom",
+                "zh-CN": "最下",
+                "zh-TW": "最下"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:current-height:00003a38:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Current height<br>(Note: 0 means topmost, 100 means bottommost)",
+            "zh-CN": "当前高度<br>(注:0对应最上，100对应最下)",
+            "zh-TW": "當前高度<br>(注:0對應最上，100對應最下)"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:target-height:00003a39:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Set height<br>(Note: 0 means highest, 100 means lowest)",
+            "zh-CN": "设置高度<br>(注:0对应最上，100对应最下)",
+            "zh-TW": "設定高度<br>(注:0對應最上，100對應最下)"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:sterilization-status:00003a3a:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Sterilization function",
+            "zh-CN": "杀菌功能",
+            "zh-TW": "殺菌功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:dry-mode:00003a3b:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Drying mode",
+            "zh-CN": "干衣模式",
+            "zh-TW": "乾衣模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Close",
+                "zh-CN": "关闭",
+                "zh-TW": "關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Air dry",
+                "zh-CN": "风干",
+                "zh-TW": "風乾"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Dry",
+                "zh-CN": "烘干",
+                "zh-TW": "烘乾"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:remaining-dry-time:00003a3c:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Remaining drying time",
+            "zh-CN": "剩余烘干时间",
+            "zh-TW": "剩餘烘乾時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            360,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 9,
+          "type": "urn:gb-t-46456:property:remaining-air-dry-time:00003a3d:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Remaining air-dry time",
+            "zh-CN": "剩余风干时间",
+            "zh-TW": "剩餘風乾時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            180,
+            1
+          ],
+          "unit": "min"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:rack-control:00003a35:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Lift control",
+            "zh-CN": "升降控制",
+            "zh-TW": "升降控制"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:motor-control:00003a36:wtyd:l3ud:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:obstruction-alarm:00003a35:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Drying rod obstruction",
+            "zh-CN": "晾杆遇阻",
+            "zh-TW": "晾杆遇阻"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:overweight-alarm:00003a36:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Overweight reminder",
+            "zh-CN": "超重提醒",
+            "zh-TW": "超重提醒"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:lighting:00000004:wtyd:l3ud:1",
+      "description": {
+        "en-US": "Lighting",
+        "zh-CN": "照明",
+        "zh-TW": "照明"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:light-on-off:0000006e:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Lighting switch",
+            "zh-CN": "照明开关",
+            "zh-TW": "照明開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:brightness:0000006f:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Lighting brightness",
+            "zh-CN": "照明亮度",
+            "zh-TW": "照明亮度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            1,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:color-temperature:00003a3e:wtyd:l3ud:1",
+          "description": {
+            "en-US": "Color temperature",
+            "zh-CN": "色温",
+            "zh-TW": "色溫"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            2700,
+            5700,
+            1
+          ],
+          "unit": "K"
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

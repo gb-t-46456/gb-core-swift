@@ -1,0 +1,647 @@
+{
+  "type": "urn:gb-t-46456:device:dishwasher:00003138:gb:dishwasher:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Dishwasher",
+    "zh-CN": "洗碗机",
+    "zh-TW": "洗碗機"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:dishwasher:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:dishwasher:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:gb:dishwasher:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gb:dishwasher:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:dishwasher:00000107:gb:dishwasher:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Dishwasher",
+        "zh-CN": "洗碗机",
+        "zh-TW": "洗碗機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:wash-prog:000017d5:gb:dishwasher:1",
+          "description": {
+            "en-US": "Wash program",
+            "zh-CN": "洗涤程序",
+            "zh-TW": "洗滌程式"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Smart wash",
+                "zh-CN": "智能洗",
+                "zh-TW": "智慧洗"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Fast wash",
+                "zh-CN": "快速洗",
+                "zh-TW": "快速洗"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Daily wash",
+                "zh-CN": "日常洗",
+                "zh-TW": "日常洗"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Intensive wash",
+                "zh-CN": "强力洗",
+                "zh-TW": "強力洗"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Energy-saving wash",
+                "zh-CN": "节能洗",
+                "zh-TW": "節能洗"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Self-clean",
+                "zh-CN": "自清洁",
+                "zh-TW": "自清潔"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Standard wash",
+                "zh-CN": "标准洗",
+                "zh-TW": "標準洗"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "Glass wash",
+                "zh-CN": "玻璃洗",
+                "zh-TW": "玻璃洗"
+              }
+            },
+            {
+              "value": 9,
+              "description": {
+                "en-US": "Fruit and vegetable wash",
+                "zh-CN": "果蔬洗",
+                "zh-TW": "果蔬洗"
+              }
+            },
+            {
+              "value": 10,
+              "description": {
+                "en-US": "Pre-rinse",
+                "zh-CN": "预冲洗",
+                "zh-TW": "預沖洗"
+              }
+            },
+            {
+              "value": 11,
+              "description": {
+                "en-US": "Sterilizing wash",
+                "zh-CN": "除菌洗",
+                "zh-TW": "除菌洗"
+              }
+            },
+            {
+              "value": 12,
+              "description": {
+                "en-US": "Sterilize wash",
+                "zh-CN": "消毒洗",
+                "zh-TW": "消毒洗"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:work-status:000017d6:gb:dishwasher:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Running",
+                "zh-CN": "运行中",
+                "zh-TW": "執行中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Paused",
+                "zh-CN": "暂停中",
+                "zh-TW": "暫停中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Scheduled",
+                "zh-CN": "预约中",
+                "zh-TW": "預約中"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Run complete",
+                "zh-CN": "运行完成",
+                "zh-TW": "執行完成"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Fault",
+                "zh-CN": "故障中",
+                "zh-TW": "故障中"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Storing",
+                "zh-CN": "存储中",
+                "zh-TW": "儲存中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:remaining-time:000017d7:gb:dishwasher:1",
+          "description": {
+            "en-US": "Remaining run time",
+            "zh-CN": "剩余运行时间",
+            "zh-TW": "剩餘執行時間"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1440,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:storage-time:000017db:gb:dishwasher:1",
+          "description": {
+            "en-US": "Set storage time",
+            "zh-CN": "设置存储时间",
+            "zh-TW": "設定儲存時間"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            720,
+            1
+          ],
+          "unit": "h"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:door-lock-status:00001714:gb:dishwasher:1",
+          "description": {
+            "en-US": "Door lock status",
+            "zh-CN": "门锁状态",
+            "zh-TW": "門鎖狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Locked",
+                "zh-CN": "上锁",
+                "zh-TW": "上鎖"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:start:00000065:gb:dishwasher:1",
+          "description": {
+            "en-US": "Start",
+            "zh-CN": "启动",
+            "zh-TW": "啟動"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:pause:00000066:gb:dishwasher:1",
+          "description": {
+            "en-US": "Pause",
+            "zh-CN": "暂停",
+            "zh-TW": "暫停"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:action:stop:00000067:gb:dishwasher:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:wash-finished:0000170d:gb:dishwasher:1",
+          "description": {
+            "en-US": "Wash complete",
+            "zh-CN": "洗涤完成",
+            "zh-TW": "洗滌完成"
+          },
+          "x-required": true,
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "x-required": true,
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:consumables:00000108:gb:dishwasher:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Consumable management",
+        "zh-CN": "耗材管理",
+        "zh-TW": "耗材管理"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:salt-lack-flag:000017d8:gb:dishwasher:1",
+          "description": {
+            "en-US": "Water softener salt status",
+            "zh-CN": "软水盐状态",
+            "zh-TW": "軟水鹽狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Sufficient",
+                "zh-CN": "充足",
+                "zh-TW": "充足"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Insufficient",
+                "zh-CN": "不足",
+                "zh-TW": "不足"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:brightener-lack-flag:000017d9:gb:dishwasher:1",
+          "description": {
+            "en-US": "Rinse aid status",
+            "zh-CN": "漂洗剂状态",
+            "zh-TW": "漂洗劑狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Sufficient",
+                "zh-CN": "充足",
+                "zh-TW": "充足"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Insufficient",
+                "zh-CN": "不足",
+                "zh-TW": "不足"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:detergent-lack-flag:000017da:gb:dishwasher:1",
+          "description": {
+            "en-US": "Dishwasher detergent status",
+            "zh-CN": "洗碗液状态",
+            "zh-TW": "洗碗液狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Sufficient",
+                "zh-CN": "充足",
+                "zh-TW": "充足"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Insufficient",
+                "zh-CN": "不足",
+                "zh-TW": "不足"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:gb:dishwasher:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:gb:dishwasher:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:remote-control:00000003:gb:dishwasher:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Remote control authorization",
+        "zh-CN": "远程控制授权",
+        "zh-TW": "遠端控制授權"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:remote-control:00000066:gb:dishwasher:1",
+          "description": {
+            "en-US": "Remote control authorization",
+            "zh-CN": "远程控制授权",
+            "zh-TW": "遠端控制授權"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

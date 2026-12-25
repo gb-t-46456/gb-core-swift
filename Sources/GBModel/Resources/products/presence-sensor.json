@@ -1,0 +1,222 @@
+{
+  "type": "urn:gb-t-46456:device:presence-sensor:00005336:mryj:dgm3:1",
+  "description": {
+    "en-US": "Human presence sensor, microwave intrusion detector",
+    "zh-CN": "人体存在传感器、微波入侵探测器",
+    "zh-TW": "人體存在感測器、微波入侵探測器"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:mryj:dgm3:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:mryj:dgm3:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:presence-sensor:00000e03:mryj:dgm3:1",
+      "description": {
+        "en-US": "Human presence sensor",
+        "zh-CN": "人体存在传感器",
+        "zh-TW": "人體存在感測器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:presence-status:000062d5:mryj:dgm3:1",
+          "description": {
+            "en-US": "Human presence status",
+            "zh-CN": "人体存在状态",
+            "zh-TW": "人體存在狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "No occupant",
+                "zh-CN": "无人",
+                "zh-TW": "無人"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Occupied",
+                "zh-CN": "有人",
+                "zh-TW": "有人"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:unoccupied-duration:000062d6:mryj:dgm3:1",
+          "description": {
+            "en-US": "No-occupancy detection duration",
+            "zh-CN": "无人判定时长",
+            "zh-TW": "無人判定時長"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            10,
+            300,
+            5
+          ],
+          "unit": "s"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:detect-distance:000062d7:mryj:dgm3:1",
+          "description": {
+            "en-US": "Detection distance",
+            "zh-CN": "检测距离",
+            "zh-TW": "檢測距離"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            10,
+            1
+          ],
+          "scale": 1,
+          "unit": "m"
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:presence-changed:000062d5:mryj:dgm3:1",
+          "description": {
+            "en-US": "Personnel status change",
+            "zh-CN": "人员状态变化",
+            "zh-TW": "人員狀態變化"
+          },
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:presence-status:000062d5:mryj:dgm3:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:battery:00000005:mryj:dgm3:1",
+      "description": {
+        "en-US": "Battery",
+        "zh-CN": "电池",
+        "zh-TW": "電池"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:battery:0000006a:mryj:dgm3:1",
+          "description": {
+            "en-US": "Battery level",
+            "zh-CN": "电池电量",
+            "zh-TW": "電池電量"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:indicator-light:00000009:mryj:dgm3:1",
+      "description": {
+        "en-US": "Indicator light",
+        "zh-CN": "指示灯",
+        "zh-TW": "指示燈"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:indicator-light-on-off:00000071:mryj:dgm3:1",
+          "description": {
+            "en-US": "Indicator light switch",
+            "zh-CN": "指示灯开关",
+            "zh-TW": "指示燈開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

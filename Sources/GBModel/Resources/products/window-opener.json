@@ -1,0 +1,376 @@
+{
+  "type": "urn:gb-t-46456:device:window-opener:00003834:kcwe:tzbz4:1",
+  "description": {
+    "en-US": "Gate, rolling shutter, and window drive device",
+    "zh-CN": "闸门、卷帘门、窗驱动装置",
+    "zh-TW": "閘門、捲簾門、窗驅動裝置"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:kcwe:tzbz4:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:kcwe:tzbz4:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:kcwe:tzbz4:1",
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:kcwe:tzbz4:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:window-opener:00000702:kcwe:tzbz4:1",
+      "description": {
+        "en-US": "Window opener",
+        "zh-CN": "推窗器",
+        "zh-TW": "推窗器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:current-position:00003973:kcwe:tzbz4:1",
+          "description": {
+            "en-US": "Current position<br>(Note: 0 means fully closed,<br>100 means fully open)",
+            "zh-CN": "当前位置<br>(注:0对应全关闭，<br>100对应全打开)",
+            "zh-TW": "當前位置<br>(注:0對應全關閉，<br>100對應全開啟)"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:target-position:00003974:kcwe:tzbz4:1",
+          "description": {
+            "en-US": "Set position<br>(Note: 0 means fully closed, <br>100 means fully open)",
+            "zh-CN": "设置位置<br>(注:0对应全关闭，<br>100对应全打开)",
+            "zh-TW": "設定位置<br>(注:0對應全關閉，<br>100對應全開啟)"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:work-status:0000396d:kcwe:tzbz4:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Opening",
+                "zh-CN": "打开中",
+                "zh-TW": "開啟中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Closing",
+                "zh-CN": "关闭中",
+                "zh-TW": "關閉中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:move-speed:000039d2:kcwe:tzbz4:1",
+          "description": {
+            "en-US": "Speed level",
+            "zh-CN": "速度档位",
+            "zh-TW": "速度檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Low speed",
+                "zh-CN": "低速",
+                "zh-TW": "低速"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Medium speed",
+                "zh-CN": "中速",
+                "zh-TW": "中速"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "High speed",
+                "zh-CN": "高速",
+                "zh-TW": "高速"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:travel-time:000039d4:kcwe:tzbz4:1",
+          "description": {
+            "en-US": "Total run time",
+            "zh-CN": "全程运行时间",
+            "zh-TW": "全程執行時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            60,
+            1
+          ],
+          "unit": "s"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:open-direction:000039d5:kcwe:tzbz4:1",
+          "description": {
+            "en-US": "Open-window mode",
+            "zh-CN": "开窗模式",
+            "zh-TW": "開窗模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Casement",
+                "zh-CN": "平开",
+                "zh-TW": "平開"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Tilt inward",
+                "zh-CN": "内倒",
+                "zh-TW": "內倒"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:operation-mode:000039d3:kcwe:tzbz4:1",
+          "description": {
+            "en-US": "Operating mode",
+            "zh-CN": "操作模式",
+            "zh-TW": "操作模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Electric",
+                "zh-CN": "电动",
+                "zh-TW": "電動"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Manual",
+                "zh-CN": "手动",
+                "zh-TW": "手動"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:battery:00000005:kcwe:tzbz4:1",
+      "description": {
+        "en-US": "Battery",
+        "zh-CN": "电池",
+        "zh-TW": "電池"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:battery:0000006a:kcwe:tzbz4:1",
+          "description": {
+            "en-US": "Battery level",
+            "zh-CN": "电池电量",
+            "zh-TW": "電池電量"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:charging-status:0000006b:kcwe:tzbz4:1",
+          "description": {
+            "en-US": "Battery charging status",
+            "zh-CN": "电池充电状态",
+            "zh-TW": "電池充電狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Not charging",
+                "zh-CN": "未充电",
+                "zh-TW": "未充電"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Charging",
+                "zh-CN": "充电中",
+                "zh-TW": "充電中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Charging complete",
+                "zh-CN": "充电完成",
+                "zh-TW": "充電完成"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

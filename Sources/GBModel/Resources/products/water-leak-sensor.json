@@ -1,0 +1,167 @@
+{
+  "type": "urn:gb-t-46456:device:water-leak-sensor:00005332:mffos:ciqi:1",
+  "description": {
+    "en-US": "Water leak sensor",
+    "zh-CN": "水浸传感器",
+    "zh-TW": "水浸感測器"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:mffos:ciqi:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:mffos:ciqi:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:water-leak-sensor:00000e01:mffos:ciqi:1",
+      "description": {
+        "en-US": "Water leak sensor",
+        "zh-CN": "水浸传感器",
+        "zh-TW": "水浸感測器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:immersion-alarm-status:0000620d:mffos:ciqi:1",
+          "description": {
+            "en-US": "Water leak alarm status",
+            "zh-CN": "水浸告警状态",
+            "zh-TW": "水浸告警狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Normal",
+                "zh-CN": "正常",
+                "zh-TW": "正常"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Water leak alarm",
+                "zh-CN": "水浸告警",
+                "zh-TW": "水浸告警"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:immersion-alarm:0000620d:mffos:ciqi:1",
+          "description": {
+            "en-US": "Water leak alarm",
+            "zh-CN": "水浸告警",
+            "zh-TW": "水浸告警"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:immersion-alarm-clear:0000620e:mffos:ciqi:1",
+          "description": {
+            "en-US": "Water leak alarm cleared",
+            "zh-CN": "水浸告警解除",
+            "zh-TW": "水浸告警解除"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:battery:00000005:mffos:ciqi:1",
+      "description": {
+        "en-US": "Battery",
+        "zh-CN": "电池",
+        "zh-TW": "電池"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:battery:0000006a:mffos:ciqi:1",
+          "description": {
+            "en-US": "Battery level",
+            "zh-CN": "电池电量",
+            "zh-TW": "電池電量"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:low-battery:000061aa:mffos:ciqi:1",
+          "description": {
+            "en-US": "Low battery status",
+            "zh-CN": "低电量状态",
+            "zh-TW": "低電量狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Normal",
+                "zh-CN": "正常",
+                "zh-TW": "正常"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Low battery",
+                "zh-CN": "低电量",
+                "zh-TW": "低電量"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

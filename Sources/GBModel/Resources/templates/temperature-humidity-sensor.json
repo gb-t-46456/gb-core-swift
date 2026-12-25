@@ -1,0 +1,192 @@
+{
+  "type": "urn:gb-t-46456:device:temperature-humidity-sensor:00005730:gb:temperature-humidity-sensor:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Temperature sensor, humidity sensor, temperature and humidity sensor",
+    "zh-CN": "温度传感器、湿度传感器、温湿度传感器",
+    "zh-TW": "溫度感測器、溼度感測器、溫溼度感測器"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:temperature-humidity-sensor:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:temperature-humidity-sensor:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:environment-data:00000006:gb:temperature-humidity-sensor:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Environmental parameters",
+        "zh-CN": "环境参数",
+        "zh-TW": "環境引數"
+      },
+      "properties": [
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:current-temperature:00000068:gb:temperature-humidity-sensor:1",
+          "description": {
+            "en-US": "Current temperature",
+            "zh-CN": "当前温度",
+            "zh-TW": "當前溫度"
+          },
+          "x-required": false,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -40,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:current-humidity:00000069:gb:temperature-humidity-sensor:1",
+          "description": {
+            "en-US": "Current humidity",
+            "zh-CN": "当前湿度",
+            "zh-TW": "當前溼度"
+          },
+          "x-required": false,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:display-unit:00001000:gb:temperature-humidity-sensor:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product display unit",
+        "zh-CN": "产品显示单位",
+        "zh-TW": "產品顯示單位"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:temperature-unit:0000714a:gb:temperature-humidity-sensor:1",
+          "description": {
+            "en-US": "Temperature display unit",
+            "zh-CN": "温度显示单位",
+            "zh-TW": "溫度顯示單位"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Degrees Celsius",
+                "zh-CN": "摄氏度",
+                "zh-TW": "攝氏度"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "°F",
+                "zh-CN": "华氏度",
+                "zh-TW": "華氏度"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:battery:00000005:gb:temperature-humidity-sensor:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Battery",
+        "zh-CN": "电池",
+        "zh-TW": "電池"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:battery:0000006a:gb:temperature-humidity-sensor:1",
+          "description": {
+            "en-US": "Battery level",
+            "zh-CN": "电池电量",
+            "zh-TW": "電池電量"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

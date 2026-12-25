@@ -1,0 +1,185 @@
+{
+  "type": "urn:gb-t-46456:device:air-quality-sensor:00005736:gmmfkc:z1my0p:1",
+  "description": {
+    "en-US": "Air quality sensor",
+    "zh-CN": "空气质量传感器",
+    "zh-TW": "空氣質量感測器"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gmmfkc:z1my0p:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gmmfkc:z1my0p:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:environment-data:00000006:gmmfkc:z1my0p:1",
+      "description": {
+        "en-US": "Environmental parameters",
+        "zh-CN": "环境参数",
+        "zh-TW": "環境引數"
+      },
+      "properties": [
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:current-temperature:00000068:gmmfkc:z1my0p:1",
+          "description": {
+            "en-US": "Current temperature",
+            "zh-CN": "当前温度",
+            "zh-TW": "當前溫度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -40,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:current-humidity:00000069:gmmfkc:z1my0p:1",
+          "description": {
+            "en-US": "Current humidity",
+            "zh-CN": "当前湿度",
+            "zh-TW": "當前溼度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:air-quality:00001001:gmmfkc:z1my0p:1",
+      "description": {
+        "en-US": "Air quality",
+        "zh-CN": "空气质量",
+        "zh-TW": "空氣質量"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:indoor-pm10-value:00001f45:gmmfkc:z1my0p:1",
+          "description": {
+            "en-US": "Indoor PM10 concentration",
+            "zh-CN": "室内PM10浓度",
+            "zh-TW": "室內PM10濃度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1000,
+            1
+          ],
+          "unit": "µg/m³"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:indoor-pm2p5-value:00001e17:gmmfkc:z1my0p:1",
+          "description": {
+            "en-US": "Indoor PM2.5 concentration",
+            "zh-CN": "室内PM2.5浓度",
+            "zh-TW": "室內PM2.5濃度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1000,
+            1
+          ],
+          "unit": "µg/m³"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:co2-value:00001e18:gmmfkc:z1my0p:1",
+          "description": {
+            "en-US": "Indoor CO2 concentration",
+            "zh-CN": "室内CO2浓度",
+            "zh-TW": "室內CO2濃度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            10000,
+            1
+          ],
+          "unit": "ppm"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:ch2o-value:00001f44:gmmfkc:z1my0p:1",
+          "description": {
+            "en-US": "Formaldehyde concentration",
+            "zh-CN": "甲醛浓度",
+            "zh-TW": "甲醛濃度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled32",
+          "value-range": [
+            0,
+            10000,
+            1
+          ],
+          "scale": 0.001,
+          "unit": "mg/m³"
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

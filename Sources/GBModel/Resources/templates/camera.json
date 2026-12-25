@@ -1,0 +1,272 @@
+{
+  "type": "urn:gb-t-46456:device:camera:00005430:gb:camera:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Camera",
+    "zh-CN": "摄像机",
+    "zh-TW": "攝像機"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:camera:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:camera:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:camera:00000f00:gb:camera:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Camera",
+        "zh-CN": "摄像机",
+        "zh-TW": "攝像機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:standby-status:000068b3:gb:camera:1",
+          "description": {
+            "en-US": "Sleep function",
+            "zh-CN": "休眠功能",
+            "zh-TW": "休眠功能"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Disable sleep",
+                "zh-CN": "关闭休眠",
+                "zh-TW": "關閉休眠"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Enable sleep",
+                "zh-CN": "开启休眠",
+                "zh-TW": "開啟休眠"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:speaker:0000000a:gb:camera:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Speaker",
+        "zh-CN": "扬声器",
+        "zh-TW": "揚聲器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:volume:0000006c:gb:camera:1",
+          "description": {
+            "en-US": "Volume",
+            "zh-CN": "音量",
+            "zh-TW": "音量"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:storage-card:00000f01:gb:camera:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Memory card",
+        "zh-CN": "存储卡",
+        "zh-TW": "儲存卡"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:storage-card-status:000068b1:gb:camera:1",
+          "description": {
+            "en-US": "Memory card status",
+            "zh-CN": "存储卡状态",
+            "zh-TW": "儲存卡狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Not inserted",
+                "zh-CN": "未插入",
+                "zh-TW": "未插入"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Inserted",
+                "zh-CN": "已插入",
+                "zh-TW": "已插入"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Abnormal",
+                "zh-CN": "异常",
+                "zh-TW": "異常"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:capacity:000068b2:gb:camera:1",
+          "description": {
+            "en-US": "Storage capacity",
+            "zh-CN": "存储容量",
+            "zh-TW": "儲存容量"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            65535,
+            1
+          ],
+          "unit": "GB"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:intelligent-detection:00000f02:gb:camera:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Smart detection",
+        "zh-CN": "智能检测",
+        "zh-TW": "智慧檢測"
+      },
+      "properties": [],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:motion-detection-alarm:000068b2:gb:camera:1",
+          "description": {
+            "en-US": "Motion detection alarm",
+            "zh-CN": "移动侦测告警",
+            "zh-TW": "移動偵測告警"
+          },
+          "x-required": true,
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:human-detection-alarm:000068b1:gb:camera:1",
+          "description": {
+            "en-US": "Human shape detection alarm",
+            "zh-CN": "人形侦测告警",
+            "zh-TW": "人形偵測告警"
+          },
+          "x-required": true,
+          "arguments": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:event:abnormal-sound-detection-alarm:000068b3:gb:camera:1",
+          "description": {
+            "en-US": "Abnormal sound detection alarm",
+            "zh-CN": "异常声音检测告警",
+            "zh-TW": "異常聲音檢測告警"
+          },
+          "x-required": true,
+          "arguments": []
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:event:pet-detection-alarm:000068b4:gb:camera:1",
+          "description": {
+            "en-US": "Pet detection alarm",
+            "zh-CN": "宠物检测告警",
+            "zh-TW": "寵物檢測告警"
+          },
+          "x-required": true,
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "type": "urn:gb-t-46456:device:water-dispenser:00003436:gb:water-dispenser:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Water dispenser",
+    "zh-CN": "饮水机",
+    "zh-TW": "飲水機"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:water-dispenser:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:water-dispenser:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:water-dispenser:00000405:gb:water-dispenser:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Water dispenser",
+        "zh-CN": "饮水机",
+        "zh-TW": "飲水機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:target-water-temperature:00002d51:gb:water-dispenser:1",
+          "description": {
+            "en-US": "Set water temperature",
+            "zh-CN": "设置水温",
+            "zh-TW": "設定水溫"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            5
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:water-temperature:00002070:gb:water-dispenser:1",
+          "description": {
+            "en-US": "Current water temperature",
+            "zh-CN": "当前水温",
+            "zh-TW": "當前水溫"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:work-status:00002d52:gb:water-dispenser:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Dispensing water",
+                "zh-CN": "出水中",
+                "zh-TW": "出水中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Heating",
+                "zh-CN": "加热中",
+                "zh-TW": "加熱中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Cooling",
+                "zh-CN": "制冷中",
+                "zh-TW": "製冷中"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Draining",
+                "zh-CN": "排水中",
+                "zh-TW": "排水中"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Water shortage active",
+                "zh-CN": "缺水中",
+                "zh-TW": "缺水中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:boiling-temperature:00002d53:gb:water-dispenser:1",
+          "description": {
+            "en-US": "Boiling point setting",
+            "zh-CN": "沸点设置",
+            "zh-TW": "沸點設定"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            80,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:remote-control:00000003:gb:water-dispenser:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Remote control authorization",
+        "zh-CN": "远程控制授权",
+        "zh-TW": "遠端控制授權"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:remote-control:00000066:gb:water-dispenser:1",
+          "description": {
+            "en-US": "Remote control authorization",
+            "zh-CN": "远程控制授权",
+            "zh-TW": "遠端控制授權"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:gb:water-dispenser:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:gb:water-dispenser:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "type": "urn:gb-t-46456:device:smart-bed:00004330:qcwf:we615:1",
+  "description": {
+    "en-US": "Smart bed",
+    "zh-CN": "智能床",
+    "zh-TW": "智慧床"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:qcwf:we615:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:qcwf:we615:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:smart-bed:00000900:qcwf:we615:1",
+      "description": {
+        "en-US": "Smart bed",
+        "zh-CN": "智能床",
+        "zh-TW": "智慧床"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:00004269:qcwf:we615:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Reclined",
+                "zh-CN": "平躺",
+                "zh-TW": "平躺"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Anti-snore",
+                "zh-CN": "止鼾",
+                "zh-TW": "止鼾"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Zero gravity",
+                "zh-CN": "零重力",
+                "zh-TW": "零重力"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Movie",
+                "zh-CN": "观影",
+                "zh-TW": "觀影"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Reading",
+                "zh-CN": "阅读",
+                "zh-TW": "閱讀"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:back-motor-control:0000426a:qcwf:we615:1",
+          "description": {
+            "en-US": "Back control",
+            "zh-CN": "背部控制",
+            "zh-TW": "背部控制"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Rising",
+                "zh-CN": "上升",
+                "zh-TW": "上升"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Falling",
+                "zh-CN": "下降",
+                "zh-TW": "下降"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:back-angle:0000426b:qcwf:we615:1",
+          "description": {
+            "en-US": "Back angle",
+            "zh-CN": "背部角度",
+            "zh-TW": "背部角度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            90,
+            1
+          ],
+          "unit": "°"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:leg-motor-control:0000426c:qcwf:we615:1",
+          "description": {
+            "en-US": "Leg control",
+            "zh-CN": "腿部控制",
+            "zh-TW": "腿部控制"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Rising",
+                "zh-CN": "上升",
+                "zh-TW": "上升"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Falling",
+                "zh-CN": "下降",
+                "zh-TW": "下降"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:leg-angle:0000426d:qcwf:we615:1",
+          "description": {
+            "en-US": "Leg angle",
+            "zh-CN": "腿部角度",
+            "zh-TW": "腿部角度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            60,
+            1
+          ],
+          "unit": "°"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:waist-height:0000426e:qcwf:we615:1",
+          "description": {
+            "en-US": "Lumbar support height",
+            "zh-CN": "腰部支撑高度",
+            "zh-TW": "腰部支撐高度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:massage-strength:0000426f:qcwf:we615:1",
+          "description": {
+            "en-US": "Massage intensity",
+            "zh-CN": "按摩强度",
+            "zh-TW": "按摩強度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:memory-position-id:00004273:qcwf:we615:1",
+          "description": {
+            "en-US": "Memory position",
+            "zh-CN": "记忆位置",
+            "zh-TW": "記憶位置"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "uint8",
+          "value-range": [
+            1,
+            2,
+            1
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:stop:00000067:qcwf:we615:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:set-memory-position:00004269:qcwf:we615:1",
+          "description": {
+            "en-US": "Save remembered position",
+            "zh-CN": "保存记忆位置",
+            "zh-TW": "儲存記憶位置"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:memory-position-id:00004273:qcwf:we615:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:action:recall-memory-position:0000426a:qcwf:we615:1",
+          "description": {
+            "en-US": "Recall memory position",
+            "zh-CN": "调用记忆位置",
+            "zh-TW": "呼叫記憶位置"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:memory-position-id:00004273:qcwf:we615:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:alarm-clock:00000901:qcwf:we615:1",
+      "description": {
+        "en-US": "Alarm clock",
+        "zh-CN": "闹钟",
+        "zh-TW": "鬧鐘"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:alarm-on-off:00004271:qcwf:we615:1",
+          "description": {
+            "en-US": "Alarm clock switch",
+            "zh-CN": "闹钟开关",
+            "zh-TW": "鬧鐘開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:alarm-time:00004272:qcwf:we615:1",
+          "description": {
+            "en-US": "Alarm time (hour:minute)",
+            "zh-CN": "闹钟时间（时:分）",
+            "zh-TW": "鬧鐘時間（時:分）"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "string",
+          "max-length": 5
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:lighting:00000004:qcwf:we615:1",
+      "description": {
+        "en-US": "Lighting",
+        "zh-CN": "照明",
+        "zh-TW": "照明"
+      },
+      "properties": [
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:night-light-on-off:0000190a:qcwf:we615:1",
+          "description": {
+            "en-US": "Night light function",
+            "zh-CN": "夜灯功能",
+            "zh-TW": "夜燈功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:ambient-light-on-off:00004270:qcwf:we615:1",
+          "description": {
+            "en-US": "Ambient light switch",
+            "zh-CN": "氛围灯开关",
+            "zh-TW": "氛圍燈開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:fault-alert:000008fd:qcwf:we615:1",
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:00004274:qcwf:we615:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Motor fault",
+                "zh-CN": "电机故障",
+                "zh-TW": "電機故障"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

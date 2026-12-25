@@ -1,0 +1,426 @@
+{
+  "type": "urn:gb-t-46456:device:treadmill:00006830:gb:treadmill:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Treadmill",
+    "zh-CN": "跑步机",
+    "zh-TW": "跑步機"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:treadmill:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:treadmill:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:gb:treadmill:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gb:treadmill:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:treadmill:00001302:gb:treadmill:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Treadmill",
+        "zh-CN": "跑步机",
+        "zh-TW": "跑步機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:0000878d:gb:treadmill:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Standby",
+                "zh-CN": "待机",
+                "zh-TW": "待機"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Running",
+                "zh-CN": "运行中",
+                "zh-TW": "執行中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Ended",
+                "zh-CN": "已结束",
+                "zh-TW": "已結束"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:operation-mode:0000878e:gb:treadmill:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Countdown",
+                "zh-CN": "时间倒数",
+                "zh-TW": "時間倒數"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Distance countdown",
+                "zh-CN": "距离倒数",
+                "zh-TW": "距離倒數"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Heat countdown",
+                "zh-CN": "热量倒数",
+                "zh-TW": "熱量倒數"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Free run",
+                "zh-CN": "自由跑",
+                "zh-TW": "自由跑"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:target-time:0000878f:gb:treadmill:1",
+          "description": {
+            "en-US": "Target time",
+            "zh-CN": "目标时间",
+            "zh-TW": "目標時間"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            99,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:target-distance:00008790:gb:treadmill:1",
+          "description": {
+            "en-US": "Target distance",
+            "zh-CN": "目标距离",
+            "zh-TW": "目標距離"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            99999,
+            1
+          ],
+          "unit": "m"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:target-calories:00008791:gb:treadmill:1",
+          "description": {
+            "en-US": "Target calorie consumption",
+            "zh-CN": "目标热量消耗",
+            "zh-TW": "目標熱量消耗"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            990,
+            1
+          ],
+          "unit": "kcal"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:speed:00008792:gb:treadmill:1",
+          "description": {
+            "en-US": "Speed",
+            "zh-CN": "速度",
+            "zh-TW": "速度"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            180,
+            1
+          ],
+          "scale": 0.1,
+          "unit": "km/h"
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:exercise-distance:00008793:gb:treadmill:1",
+          "description": {
+            "en-US": "Exercise distance",
+            "zh-CN": "运动距离",
+            "zh-TW": "運動距離"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            99999,
+            1
+          ],
+          "unit": "m"
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:exercise-duration:00008794:gb:treadmill:1",
+          "description": {
+            "en-US": "Exercise duration",
+            "zh-CN": "运动时长",
+            "zh-TW": "運動時長"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            99,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 9,
+          "type": "urn:gb-t-46456:property:current-calories:00008795:gb:treadmill:1",
+          "description": {
+            "en-US": "Current calorie consumption",
+            "zh-CN": "当前热量消耗",
+            "zh-TW": "當前熱量消耗"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            9999,
+            1
+          ],
+          "unit": "kcal"
+        },
+        {
+          "iid": 10,
+          "type": "urn:gb-t-46456:property:current-steps:00008796:gb:treadmill:1",
+          "description": {
+            "en-US": "Current steps",
+            "zh-CN": "当前步数",
+            "zh-TW": "當前步數"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            9999999,
+            1
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:start:00000065:gb:treadmill:1",
+          "description": {
+            "en-US": "Start",
+            "zh-CN": "启动",
+            "zh-TW": "啟動"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:stop:00000067:gb:treadmill:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:obstruction-alarm:0000878d:gb:treadmill:1",
+          "description": {
+            "en-US": "Obstruction reminder",
+            "zh-CN": "遇阻提醒",
+            "zh-TW": "遇阻提醒"
+          },
+          "x-required": true,
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

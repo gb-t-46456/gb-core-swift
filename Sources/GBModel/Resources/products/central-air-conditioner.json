@@ -1,0 +1,593 @@
+{
+  "type": "urn:gb-t-46456:device:central-air-conditioner:00003232:kikoxb:byu4e1:1",
+  "description": {
+    "en-US": "Household central air conditioner",
+    "zh-CN": "家用中央空调",
+    "zh-TW": "家用中央空調"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:kikoxb:byu4e1:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:kikoxb:byu4e1:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:central-air-conditioner:00000204:kikoxb:byu4e1:1",
+      "description": {
+        "en-US": "Central air conditioner",
+        "zh-CN": "中央空调",
+        "zh-TW": "中央空調"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:00001d4d:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Auto",
+                "zh-CN": "自动",
+                "zh-TW": "自動"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Cooling",
+                "zh-CN": "制冷",
+                "zh-TW": "製冷"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Dehumidification",
+                "zh-CN": "除湿",
+                "zh-TW": "除溼"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Heating",
+                "zh-CN": "制热",
+                "zh-TW": "制熱"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Air supply",
+                "zh-CN": "送风",
+                "zh-TW": "送風"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:target-temperature:00001d4e:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "Set temperature",
+            "zh-CN": "设置温度",
+            "zh-TW": "設定溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            16,
+            32,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:sleep-mode:00001d54:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "Sleep mode",
+            "zh-CN": "睡眠模式",
+            "zh-TW": "睡眠模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:eco-mode:00001d56:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "ECO mode",
+            "zh-CN": "ECO模式",
+            "zh-TW": "ECO模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:rapid-mode:00001db1:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "High-power mode",
+            "zh-CN": "强力模式",
+            "zh-TW": "強力模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:auto-wind-status:00001d58:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "Auto airflow switch",
+            "zh-CN": "自动风开关",
+            "zh-TW": "自動風開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:wind-speed:00000203:kikoxb:byu4e1:1",
+      "description": {
+        "en-US": "Wind speed",
+        "zh-CN": "风速",
+        "zh-TW": "風速"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:wind-speed:00001d4f:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "Wind speed level",
+            "zh-CN": "风速档位",
+            "zh-TW": "風速檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Auto",
+                "zh-CN": "自动",
+                "zh-TW": "自動"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Low fan",
+                "zh-CN": "低风",
+                "zh-TW": "低風"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Medium fan",
+                "zh-CN": "中风",
+                "zh-TW": "中風"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "High fan",
+                "zh-CN": "高风",
+                "zh-TW": "高風"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:wind-speed-value:00001d50:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "Stepless airflow control",
+            "zh-CN": "无级调风",
+            "zh-TW": "無級調風"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:wind-direction:00000202:kikoxb:byu4e1:1",
+      "description": {
+        "en-US": "Wind direction",
+        "zh-CN": "风向",
+        "zh-TW": "風向"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:wind-direction-vertical:00001d51:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "Vertical swing",
+            "zh-CN": "上下摆风",
+            "zh-TW": "上下襬風"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Fixed",
+                "zh-CN": "固定",
+                "zh-TW": "固定"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Auto",
+                "zh-CN": "自动",
+                "zh-TW": "自動"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Position 1",
+                "zh-CN": "位置一",
+                "zh-TW": "位置一"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Position 2",
+                "zh-CN": "位置二",
+                "zh-TW": "位置二"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Position 3",
+                "zh-CN": "位置三",
+                "zh-TW": "位置三"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Position 4",
+                "zh-CN": "位置四",
+                "zh-TW": "位置四"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Position 5",
+                "zh-CN": "位置五",
+                "zh-TW": "位置五"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:wind-direction-horizontal:00001d52:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "Horizontal swing",
+            "zh-CN": "左右摆风",
+            "zh-TW": "左右擺風"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Fixed",
+                "zh-CN": "固定",
+                "zh-TW": "固定"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Auto",
+                "zh-CN": "自动",
+                "zh-TW": "自動"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Position 1",
+                "zh-CN": "位置一",
+                "zh-TW": "位置一"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Position 2",
+                "zh-CN": "位置二",
+                "zh-TW": "位置二"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Position 3",
+                "zh-CN": "位置三",
+                "zh-TW": "位置三"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Position 4",
+                "zh-CN": "位置四",
+                "zh-TW": "位置四"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Position 5",
+                "zh-CN": "位置五",
+                "zh-TW": "位置五"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:fault-alert:00000213:kikoxb:byu4e1:1",
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:00001db2:kikoxb:byu4e1:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Indoor temperature sensor fault",
+                "zh-CN": "室内温度传感器故障",
+                "zh-TW": "室內溫度感測器故障"
+              }
+            },
+            {
+              "bit": 1,
+              "description": {
+                "en-US": "Indoor/outdoor communication fault",
+                "zh-CN": "室内外通信故障",
+                "zh-TW": "室內外通訊故障"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

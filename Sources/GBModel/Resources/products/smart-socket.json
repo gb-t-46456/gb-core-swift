@@ -1,0 +1,313 @@
+{
+  "type": "urn:gb-t-46456:device:smart-socket:00006c30:ymzyx:dzjht:1",
+  "description": {
+    "en-US": "Smart socket",
+    "zh-CN": "智能插座",
+    "zh-TW": "智慧插座"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:ymzyx:dzjht:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:ymzyx:dzjht:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:ymzyx:dzjht:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:ymzyx:dzjht:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:toggle:00000068:ymzyx:dzjht:1",
+          "description": {
+            "en-US": "On-off state toggle",
+            "zh-CN": "开关状态切换",
+            "zh-TW": "開關狀態切換"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:smart-socket:00001401:ymzyx:dzjht:1",
+      "description": {
+        "en-US": "Smart socket",
+        "zh-CN": "智能插座",
+        "zh-TW": "智慧插座"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:default-power-on-status:00004a42:ymzyx:dzjht:1",
+          "description": {
+            "en-US": "Default power-on state",
+            "zh-CN": "默认上电状态",
+            "zh-TW": "預設上電狀態"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off at power-on",
+                "zh-CN": "上电关闭",
+                "zh-TW": "上電關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On at power-on",
+                "zh-CN": "上电打开",
+                "zh-TW": "上電開啟"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Power-off memory",
+                "zh-CN": "断电记忆",
+                "zh-TW": "斷電記憶"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:alarm-type:00008efa:ymzyx:dzjht:1",
+          "description": {
+            "en-US": "Alarm type",
+            "zh-CN": "告警类型",
+            "zh-TW": "告警型別"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Normal",
+                "zh-CN": "正常",
+                "zh-TW": "正常"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Overtemperature",
+                "zh-CN": "过温",
+                "zh-TW": "過溫"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Overload",
+                "zh-CN": "过载",
+                "zh-TW": "過載"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:indicator-light:00000009:ymzyx:dzjht:1",
+      "description": {
+        "en-US": "Indicator light",
+        "zh-CN": "指示灯",
+        "zh-TW": "指示燈"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:indicator-light-on-off:00000071:ymzyx:dzjht:1",
+          "description": {
+            "en-US": "Indicator light switch",
+            "zh-CN": "指示灯开关",
+            "zh-TW": "指示燈開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:power-statistics:00001402:ymzyx:dzjht:1",
+      "description": {
+        "en-US": "Energy statistics",
+        "zh-CN": "电量统计",
+        "zh-TW": "電量統計"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:current-power:00008ef9:ymzyx:dzjht:1",
+          "description": {
+            "en-US": "Current power",
+            "zh-CN": "当前功率",
+            "zh-TW": "當前功率"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            3800,
+            1
+          ],
+          "unit": "W"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:ymzyx:dzjht:1",
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:ymzyx:dzjht:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

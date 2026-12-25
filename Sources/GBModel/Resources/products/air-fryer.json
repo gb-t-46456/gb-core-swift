@@ -1,0 +1,364 @@
+{
+  "type": "urn:gb-t-46456:device:air-fryer:00003338:towq:itqge:1",
+  "description": {
+    "en-US": "Air fryer",
+    "zh-CN": "空气炸锅",
+    "zh-TW": "空氣炸鍋"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:towq:itqge:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:towq:itqge:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:air-fryer:00000302:towq:itqge:1",
+      "description": {
+        "en-US": "Air fryer",
+        "zh-CN": "空气炸锅",
+        "zh-TW": "空氣炸鍋"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:00002455:towq:itqge:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Manual mode",
+                "zh-CN": "手动模式",
+                "zh-TW": "手動模式"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "French fries",
+                "zh-CN": "薯条",
+                "zh-TW": "薯條"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Chicken wings",
+                "zh-CN": "鸡翅",
+                "zh-TW": "雞翅"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Sweet potato",
+                "zh-CN": "红薯",
+                "zh-TW": "紅薯"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Egg tart",
+                "zh-CN": "蛋挞",
+                "zh-TW": "蛋撻"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Steak",
+                "zh-CN": "牛排",
+                "zh-TW": "牛排"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Shrimp",
+                "zh-CN": "虾",
+                "zh-TW": "蝦"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Cake",
+                "zh-CN": "蛋糕",
+                "zh-TW": "蛋糕"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:work-status:00002456:towq:itqge:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Cooking",
+                "zh-CN": "烹饪中",
+                "zh-TW": "烹飪中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Paused",
+                "zh-CN": "暂停中",
+                "zh-TW": "暫停中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Cooking complete",
+                "zh-CN": "烹饪完成",
+                "zh-TW": "烹飪完成"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Keeping warm",
+                "zh-CN": "保温中",
+                "zh-TW": "保溫中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:target-cook-temperature:00002457:towq:itqge:1",
+          "description": {
+            "en-US": "Set cooking temperature",
+            "zh-CN": "设置烹饪温度",
+            "zh-TW": "設定烹飪溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            40,
+            230,
+            10
+          ],
+          "unit": "℃"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:cook-time:00002458:towq:itqge:1",
+          "description": {
+            "en-US": "Set cooking time",
+            "zh-CN": "设置烹饪时间",
+            "zh-TW": "設定烹飪時間"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1440,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:remaining-cook-time:00002459:towq:itqge:1",
+          "description": {
+            "en-US": "Remaining cooking time",
+            "zh-CN": "剩余烹饪时间",
+            "zh-TW": "剩餘烹飪時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1440,
+            1
+          ],
+          "unit": "min"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:start:00000065:towq:itqge:1",
+          "description": {
+            "en-US": "Start",
+            "zh-CN": "启动",
+            "zh-TW": "啟動"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:pause:00000066:towq:itqge:1",
+          "description": {
+            "en-US": "Pause",
+            "zh-CN": "暂停",
+            "zh-TW": "暫停"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:action:stop:00000067:towq:itqge:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:action:start-cooking:00002455:towq:itqge:1",
+          "description": {
+            "en-US": "Start cooking program",
+            "zh-CN": "开始烹饪程序",
+            "zh-TW": "開始烹飪程式"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:cook-time:00002458:towq:itqge:1",
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:target-cook-temperature:00002457:towq:itqge:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:cook-finished:0000238d:towq:itqge:1",
+          "description": {
+            "en-US": "Cooking complete",
+            "zh-CN": "烹饪完成",
+            "zh-TW": "烹飪完成"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:remote-control:00000003:towq:itqge:1",
+      "description": {
+        "en-US": "Remote control authorization",
+        "zh-CN": "远程控制授权",
+        "zh-TW": "遠端控制授權"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:remote-control:00000066:towq:itqge:1",
+          "description": {
+            "en-US": "Remote control authorization",
+            "zh-CN": "远程控制授权",
+            "zh-TW": "遠端控制授權"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,545 @@
+{
+  "type": "urn:gb-t-46456:device:blender:00003347:mdgmg:rv2h7:1",
+  "description": {
+    "en-US": "Food processor",
+    "zh-CN": "料理机",
+    "zh-TW": "料理機"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:mdgmg:rv2h7:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:cooking-machine:0000030a:mdgmg:rv2h7:1",
+      "description": {
+        "en-US": "Food processor",
+        "zh-CN": "料理机",
+        "zh-TW": "料理機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:000026ad:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Quick soy milk",
+                "zh-CN": "快豆浆",
+                "zh-TW": "快豆漿"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Thick soy milk",
+                "zh-CN": "浓豆浆",
+                "zh-TW": "濃豆漿"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Thick soup",
+                "zh-CN": "浓汤",
+                "zh-TW": "濃湯"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Milkshake",
+                "zh-CN": "奶昔",
+                "zh-TW": "奶昔"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Multigrain paste",
+                "zh-CN": "杂粮糊",
+                "zh-TW": "雜糧糊"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Multigrain paste",
+                "zh-CN": "五谷浆",
+                "zh-TW": "五穀漿"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Smooth porridge",
+                "zh-CN": "绵粥",
+                "zh-TW": "綿粥"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "Corn juice",
+                "zh-CN": "玉米汁",
+                "zh-TW": "玉米汁"
+              }
+            },
+            {
+              "value": 9,
+              "description": {
+                "en-US": "Keep warm",
+                "zh-CN": "保温",
+                "zh-TW": "保溫"
+              }
+            },
+            {
+              "value": 10,
+              "description": {
+                "en-US": "Baby puree",
+                "zh-CN": "婴儿糊",
+                "zh-TW": "嬰兒糊"
+              }
+            },
+            {
+              "value": 11,
+              "description": {
+                "en-US": "Fruit and vegetable juice",
+                "zh-CN": "果蔬汁",
+                "zh-TW": "果蔬汁"
+              }
+            },
+            {
+              "value": 12,
+              "description": {
+                "en-US": "Rice paste",
+                "zh-CN": "米糊",
+                "zh-TW": "米糊"
+              }
+            },
+            {
+              "value": 13,
+              "description": {
+                "en-US": "Smoothie",
+                "zh-CN": "冰沙",
+                "zh-TW": "冰沙"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:work-status:000026ae:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Cooking",
+                "zh-CN": "烹饪中",
+                "zh-TW": "烹飪中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Paused",
+                "zh-CN": "暂停中",
+                "zh-TW": "暫停中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Scheduled",
+                "zh-CN": "预约中",
+                "zh-TW": "預約中"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Keeping warm",
+                "zh-CN": "保温中",
+                "zh-TW": "保溫中"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Cleaning",
+                "zh-CN": "清洗中",
+                "zh-TW": "清洗中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:cook-time:000026af:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Set cooking time",
+            "zh-CN": "设置烹饪时间",
+            "zh-TW": "設定烹飪時間"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            2880,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:remaining-cook-time:000026b0:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Remaining cooking time",
+            "zh-CN": "剩余烹饪时间",
+            "zh-TW": "剩餘烹飪時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            2880,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:target-cook-temperature:000026b1:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Set cooking temperature",
+            "zh-CN": "设置烹饪温度",
+            "zh-TW": "設定烹飪溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            150,
+            1
+          ],
+          "unit": "℃"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:current-cook-temperature:000026b2:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Current cooking temperature",
+            "zh-CN": "当前烹饪温度",
+            "zh-TW": "當前烹飪溫度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            150,
+            1
+          ],
+          "unit": "℃"
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:target-heat-keeping-time:000026b3:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Set keep-warm time",
+            "zh-CN": "设置保温时间",
+            "zh-TW": "設定保溫時間"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1440,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:rotate-speed:000026b4:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Speed level",
+            "zh-CN": "转速档位",
+            "zh-TW": "轉速檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            10,
+            1
+          ]
+        },
+        {
+          "iid": 9,
+          "type": "urn:gb-t-46456:property:reservation-time:000026b5:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Reservation time",
+            "zh-CN": "预约时间",
+            "zh-TW": "預約時間"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1440,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 10,
+          "type": "urn:gb-t-46456:property:remaining-reservation-time:000026b6:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Remaining preset time",
+            "zh-CN": "剩余预约时间",
+            "zh-TW": "剩餘預約時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1440,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 11,
+          "type": "urn:gb-t-46456:property:taste:000026b7:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Flavor",
+            "zh-CN": "口感",
+            "zh-TW": "口感"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "High fiber",
+                "zh-CN": "高纤",
+                "zh-TW": "高纖"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Fine",
+                "zh-CN": "细腻",
+                "zh-TW": "細膩"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:pause:00000066:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Pause",
+            "zh-CN": "暂停",
+            "zh-TW": "暫停"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:stop:00000067:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:action:start-cooking:000026ad:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Start cooking program",
+            "zh-CN": "开始烹饪程序",
+            "zh-TW": "開始烹飪程式"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:operation-mode:000026ad:mdgmg:rv2h7:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:cook-finished:0000238d:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Cooking complete",
+            "zh-CN": "烹饪完成",
+            "zh-TW": "烹飪完成"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:remote-control:00000003:mdgmg:rv2h7:1",
+      "description": {
+        "en-US": "Remote control authorization",
+        "zh-CN": "远程控制授权",
+        "zh-TW": "遠端控制授權"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:remote-control:00000066:mdgmg:rv2h7:1",
+          "description": {
+            "en-US": "Remote control authorization",
+            "zh-CN": "远程控制授权",
+            "zh-TW": "遠端控制授權"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

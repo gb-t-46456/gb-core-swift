@@ -1,0 +1,653 @@
+{
+  "type": "urn:gb-t-46456:device:oven-steamer:00003330:gdmyt:zqw0f7:1",
+  "description": {
+    "en-US": "Electric oven, electric steamer, microwave-steam-bake combi oven",
+    "zh-CN": "电烤箱、电蒸箱、微蒸烤一体机",
+    "zh-TW": "電烤箱、電蒸箱、微蒸烤一體機"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gdmyt:zqw0f7:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:gdmyt:zqw0f7:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:cooking:00000300:gdmyt:zqw0f7:1",
+      "description": {
+        "en-US": "Steam and bake cooking",
+        "zh-CN": "蒸烤烹饪",
+        "zh-TW": "蒸烤烹飪"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:0000238d:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Bake",
+                "zh-CN": "烘焙",
+                "zh-TW": "烘焙"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Grill",
+                "zh-CN": "烧烤",
+                "zh-TW": "燒烤"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Top and bottom heating",
+                "zh-CN": "上下烤",
+                "zh-TW": "上下烤"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Hot air bake",
+                "zh-CN": "热风烤",
+                "zh-TW": "熱風烤"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Air fry",
+                "zh-CN": "空气炸",
+                "zh-TW": "空氣炸"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Standard steam",
+                "zh-CN": "普通蒸",
+                "zh-TW": "普通蒸"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Quick steam",
+                "zh-CN": "快速蒸",
+                "zh-TW": "快速蒸"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "High-temperature steam",
+                "zh-CN": "高温蒸",
+                "zh-TW": "高溫蒸"
+              }
+            },
+            {
+              "value": 9,
+              "description": {
+                "en-US": "Microwave",
+                "zh-CN": "微波",
+                "zh-TW": "微波"
+              }
+            },
+            {
+              "value": 10,
+              "description": {
+                "en-US": "Preheat",
+                "zh-CN": "预热",
+                "zh-TW": "預熱"
+              }
+            },
+            {
+              "value": 11,
+              "description": {
+                "en-US": "Keep warm",
+                "zh-CN": "保温",
+                "zh-TW": "保溫"
+              }
+            },
+            {
+              "value": 12,
+              "description": {
+                "en-US": "Reheat",
+                "zh-CN": "复热",
+                "zh-TW": "復熱"
+              }
+            },
+            {
+              "value": 13,
+              "description": {
+                "en-US": "Thaw",
+                "zh-CN": "解冻",
+                "zh-TW": "解凍"
+              }
+            },
+            {
+              "value": 14,
+              "description": {
+                "en-US": "Fermenting",
+                "zh-CN": "发酵",
+                "zh-TW": "發酵"
+              }
+            },
+            {
+              "value": 15,
+              "description": {
+                "en-US": "Self-clean",
+                "zh-CN": "自清洁",
+                "zh-TW": "自清潔"
+              }
+            },
+            {
+              "value": 16,
+              "description": {
+                "en-US": "Dry",
+                "zh-CN": "烘干",
+                "zh-TW": "烘乾"
+              }
+            },
+            {
+              "value": 17,
+              "description": {
+                "en-US": "Descaling",
+                "zh-CN": "除垢",
+                "zh-TW": "除垢"
+              }
+            },
+            {
+              "value": 18,
+              "description": {
+                "en-US": "Sterilize",
+                "zh-CN": "杀菌",
+                "zh-TW": "殺菌"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:work-status:0000238e:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Preheating",
+                "zh-CN": "预热中",
+                "zh-TW": "預熱中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Preheat complete",
+                "zh-CN": "预热完成",
+                "zh-TW": "預熱完成"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Cooking",
+                "zh-CN": "烹饪中",
+                "zh-TW": "烹飪中"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Paused",
+                "zh-CN": "暂停中",
+                "zh-TW": "暫停中"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Scheduled",
+                "zh-CN": "预约中",
+                "zh-TW": "預約中"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Cooking complete",
+                "zh-CN": "烹饪完成",
+                "zh-TW": "烹飪完成"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Keeping warm",
+                "zh-CN": "保温中",
+                "zh-TW": "保溫中"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "Drying",
+                "zh-CN": "烘干中",
+                "zh-TW": "烘乾中"
+              }
+            },
+            {
+              "value": 9,
+              "description": {
+                "en-US": "Fault",
+                "zh-CN": "故障中",
+                "zh-TW": "故障中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:target-cook-temperature:0000238f:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Set cooking temperature",
+            "zh-CN": "设置烹饪温度",
+            "zh-TW": "設定烹飪溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            350,
+            1
+          ],
+          "unit": "℃"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:current-cook-temperature:00002390:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Current cooking temperature",
+            "zh-CN": "当前烹饪温度",
+            "zh-TW": "當前烹飪溫度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            350,
+            1
+          ],
+          "unit": "℃"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:cook-time:00002391:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Set cooking time",
+            "zh-CN": "设置烹饪时间",
+            "zh-TW": "設定烹飪時間"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            259200,
+            5
+          ],
+          "unit": "s"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:remaining-cook-time:00002392:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Remaining cooking time",
+            "zh-CN": "剩余烹饪时间",
+            "zh-TW": "剩餘烹飪時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            259200,
+            1
+          ],
+          "unit": "s"
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:door-status:00001713:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Door status",
+            "zh-CN": "门状态",
+            "zh-TW": "門狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:start:00000065:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Start",
+            "zh-CN": "启动",
+            "zh-TW": "啟動"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:pause:00000066:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Pause",
+            "zh-CN": "暂停",
+            "zh-TW": "暫停"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:action:stop:00000067:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:action:start-cooking:0000238d:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Start cooking program",
+            "zh-CN": "开始烹饪程序",
+            "zh-TW": "開始烹飪程式"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:operation-mode:0000238d:gdmyt:zqw0f7:1",
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:target-cook-temperature:0000238f:gdmyt:zqw0f7:1",
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:cook-time:00002391:gdmyt:zqw0f7:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:cook-finished:0000238d:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Cooking complete",
+            "zh-CN": "烹饪完成",
+            "zh-TW": "烹飪完成"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:water-lack-alarm:00001e79:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Water shortage alarm",
+            "zh-CN": "缺水告警",
+            "zh-TW": "缺水告警"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:remote-control:00000003:gdmyt:zqw0f7:1",
+      "description": {
+        "en-US": "Remote control authorization",
+        "zh-CN": "远程控制授权",
+        "zh-TW": "遠端控制授權"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:remote-control:00000066:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Remote control authorization",
+            "zh-CN": "远程控制授权",
+            "zh-TW": "遠端控制授權"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:lighting:00000004:gdmyt:zqw0f7:1",
+      "description": {
+        "en-US": "Lighting",
+        "zh-CN": "照明",
+        "zh-TW": "照明"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:light-on-off:0000006e:gdmyt:zqw0f7:1",
+          "description": {
+            "en-US": "Lighting switch",
+            "zh-CN": "照明开关",
+            "zh-TW": "照明開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,626 @@
+{
+  "type": "urn:gb-t-46456:device:electric-fan:00003243:gb:electric-fan:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Electric fan",
+    "zh-CN": "电风扇",
+    "zh-TW": "電風扇"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:electric-fan:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:electric-fan:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:fan:0000020b:gb:electric-fan:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Fan",
+        "zh-CN": "风扇",
+        "zh-TW": "風扇"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gb:electric-fan:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:fan-mode:00001fa5:gb:electric-fan:1",
+          "description": {
+            "en-US": "Fan mode",
+            "zh-CN": "风扇模式",
+            "zh-TW": "風扇模式"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Direct airflow",
+                "zh-CN": "直吹风",
+                "zh-TW": "直吹風"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Natural breeze",
+                "zh-CN": "自然风",
+                "zh-TW": "自然風"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Sleep breeze",
+                "zh-CN": "睡眠风",
+                "zh-TW": "睡眠風"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Smart airflow",
+                "zh-CN": "智能风",
+                "zh-TW": "智慧風"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Circulating air",
+                "zh-CN": "循环风",
+                "zh-TW": "迴圈風"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:wind-direction-vertical:00001fa7:gb:electric-fan:1",
+          "description": {
+            "en-US": "Vertical swing",
+            "zh-CN": "上下摆风",
+            "zh-TW": "上下襬風"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Fixed",
+                "zh-CN": "固定",
+                "zh-TW": "固定"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Auto",
+                "zh-CN": "自动",
+                "zh-TW": "自動"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:wind-direction-horizontal:00001fa8:gb:electric-fan:1",
+          "description": {
+            "en-US": "Horizontal swing",
+            "zh-CN": "左右摆风",
+            "zh-TW": "左右擺風"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Fixed",
+                "zh-CN": "固定",
+                "zh-TW": "固定"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Auto",
+                "zh-CN": "自动",
+                "zh-TW": "自動"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:swing-angle-vertical:00001faa:gb:electric-fan:1",
+          "description": {
+            "en-US": "Vertical swing angle",
+            "zh-CN": "上下摆风角度",
+            "zh-TW": "上下襬風角度"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            135,
+            1
+          ],
+          "unit": "°"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:swing-angle-horizontal:00001fa9:gb:electric-fan:1",
+          "description": {
+            "en-US": "Horizontal swing angle",
+            "zh-CN": "左右摆风角度",
+            "zh-TW": "左右擺風角度"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            180,
+            1
+          ],
+          "unit": "°"
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:wind-speed-value:00001d50:gb:electric-fan:1",
+          "description": {
+            "en-US": "Stepless airflow control",
+            "zh-CN": "无级调风",
+            "zh-TW": "無級調風"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:wind-speed-level:00001fa6:gb:electric-fan:1",
+          "description": {
+            "en-US": "Wind speed level",
+            "zh-CN": "风速档位",
+            "zh-TW": "風速檔位"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Level 1",
+                "zh-CN": "1档",
+                "zh-TW": "1檔"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Level 2",
+                "zh-CN": "2档",
+                "zh-TW": "2檔"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Level 3",
+                "zh-CN": "3档",
+                "zh-TW": "3檔"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Level 4",
+                "zh-CN": "4档",
+                "zh-TW": "4檔"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 9,
+          "type": "urn:gb-t-46456:property:current-temperature:00000068:gb:electric-fan:1",
+          "description": {
+            "en-US": "Current temperature",
+            "zh-CN": "当前温度",
+            "zh-TW": "當前溫度"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -40,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 10,
+          "type": "urn:gb-t-46456:property:rotate-direction:00001fab:gb:electric-fan:1",
+          "description": {
+            "en-US": "Rotation direction",
+            "zh-CN": "转动方向",
+            "zh-TW": "轉動方向"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Reverse",
+                "zh-CN": "反向",
+                "zh-TW": "反向"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Forward",
+                "zh-CN": "正向",
+                "zh-TW": "正向"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:gb:electric-fan:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:gb:electric-fan:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:notification:00000008:gb:electric-fan:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Notification sound",
+        "zh-CN": "提示音",
+        "zh-TW": "提示音"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:warn-on-off:00000072:gb:electric-fan:1",
+          "description": {
+            "en-US": "Notification sound switch",
+            "zh-CN": "提示音开关",
+            "zh-TW": "提示音開關"
+          },
+          "x-required": false,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:indicator-light:00000009:gb:electric-fan:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Indicator light",
+        "zh-CN": "指示灯",
+        "zh-TW": "指示燈"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:indicator-light-on-off:00000071:gb:electric-fan:1",
+          "description": {
+            "en-US": "Indicator light switch",
+            "zh-CN": "指示灯开关",
+            "zh-TW": "指示燈開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 7,
+      "type": "urn:gb-t-46456:service:fault-alert:00000211:gb:electric-fan:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:00001fac:gb:electric-fan:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "x-required": false,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Motor stall",
+                "zh-CN": "电机堵转",
+                "zh-TW": "電機堵轉"
+              }
+            },
+            {
+              "bit": 1,
+              "description": {
+                "en-US": "Short circuit",
+                "zh-CN": "短路",
+                "zh-TW": "短路"
+              }
+            },
+            {
+              "bit": 2,
+              "description": {
+                "en-US": "Overvoltage",
+                "zh-CN": "过压",
+                "zh-TW": "過壓"
+              }
+            },
+            {
+              "bit": 3,
+              "description": {
+                "en-US": "Undervoltage",
+                "zh-CN": "欠压",
+                "zh-TW": "欠壓"
+              }
+            },
+            {
+              "bit": 4,
+              "description": {
+                "en-US": "Motor phase loss",
+                "zh-CN": "电机缺相",
+                "zh-TW": "電機缺相"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

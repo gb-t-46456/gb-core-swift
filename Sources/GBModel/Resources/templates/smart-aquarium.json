@@ -1,0 +1,819 @@
+{
+  "type": "urn:gb-t-46456:device:smart-aquarium:00003938:gb:smart-aquarium:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Smart fish tank",
+    "zh-CN": "智能鱼缸",
+    "zh-TW": "智慧魚缸"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:smart-aquarium:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:gb:smart-aquarium:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:aquarium-water:00000805:gb:smart-aquarium:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Water body",
+        "zh-CN": "水体",
+        "zh-TW": "水體"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:water-temperature:00002070:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Current water temperature",
+            "zh-CN": "当前水温",
+            "zh-TW": "當前水溫"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:water-pump:00000806:gb:smart-aquarium:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Water pump",
+        "zh-CN": "水泵",
+        "zh-TW": "水泵"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:pump-switch:00003cf2:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Water pump switch",
+            "zh-CN": "水泵开关",
+            "zh-TW": "水泵開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:pump-status:00003cf3:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Water pump running status",
+            "zh-CN": "水泵运行状态",
+            "zh-TW": "水泵執行狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Not connected",
+                "zh-CN": "未连接",
+                "zh-TW": "未連線"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Close",
+                "zh-CN": "关闭",
+                "zh-TW": "關閉"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Turn on",
+                "zh-CN": "开启",
+                "zh-TW": "開啟"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Low water level",
+                "zh-CN": "低水位",
+                "zh-TW": "低水位"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Stall",
+                "zh-CN": "堵转",
+                "zh-TW": "堵轉"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Loss of control fault",
+                "zh-CN": "失控故障",
+                "zh-TW": "失控故障"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:lighting:00000004:gb:smart-aquarium:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Lighting",
+        "zh-CN": "照明",
+        "zh-TW": "照明"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:light-on-off:0000006e:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Lighting switch",
+            "zh-CN": "照明开关",
+            "zh-TW": "照明開關"
+          },
+          "x-required": false,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:brightness:0000006f:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Lighting brightness",
+            "zh-CN": "照明亮度",
+            "zh-TW": "照明亮度"
+          },
+          "x-required": false,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            1,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:light-mode:00003cf1:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Light mode",
+            "zh-CN": "灯光模式",
+            "zh-TW": "燈光模式"
+          },
+          "x-required": false,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Daylight",
+                "zh-CN": "日光",
+                "zh-TW": "日光"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Flowing light",
+                "zh-CN": "流光",
+                "zh-TW": "流光"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Aquatic plant light",
+                "zh-CN": "水草灯",
+                "zh-TW": "水草燈"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Night light",
+                "zh-CN": "夜灯",
+                "zh-TW": "夜燈"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Spotlight",
+                "zh-CN": "射灯",
+                "zh-TW": "射燈"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "White light",
+                "zh-CN": "白光",
+                "zh-TW": "白光"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:light-mode-switch:00003cf1:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Switch light mode",
+            "zh-CN": "切换灯光模式",
+            "zh-TW": "切換燈光模式"
+          },
+          "x-required": false,
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:feeding:00000807:gb:smart-aquarium:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Feeding",
+        "zh-CN": "喂食",
+        "zh-TW": "餵食"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:feed-source:00003cf5:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Feeding command source",
+            "zh-CN": "喂食指令来源",
+            "zh-TW": "餵食指令來源"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Unknown",
+                "zh-CN": "未知",
+                "zh-TW": "未知"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Button",
+                "zh-CN": "按键",
+                "zh-TW": "按鍵"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Remote",
+                "zh-CN": "远程",
+                "zh-TW": "遠端"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Timer",
+                "zh-CN": "定时",
+                "zh-TW": "定時"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:feed-portions:00003cf6:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Feeding portions",
+            "zh-CN": "喂食份数",
+            "zh-TW": "餵食份數"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            1,
+            10,
+            1
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:feeder-status:00003cf7:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Feeder status",
+            "zh-CN": "喂食器状态",
+            "zh-TW": "餵食器狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Idle",
+                "zh-CN": "空闲",
+                "zh-TW": "空閒"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Feeding",
+                "zh-CN": "喂食中",
+                "zh-TW": "餵食中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Abnormal",
+                "zh-CN": "异常",
+                "zh-TW": "異常"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Blockage",
+                "zh-CN": "阻塞",
+                "zh-TW": "阻塞"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:feed-success-portions:00003cf8:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Successful feeding portions",
+            "zh-CN": "成功喂食份数",
+            "zh-TW": "成功餵食份數"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            255,
+            1
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:total-feed-portions:00003cf9:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Cumulative feeding portions",
+            "zh-CN": "累计喂食份数",
+            "zh-TW": "累計餵食份數"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            255,
+            1
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:feed-timestamp:00003cfa:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Feeding timestamp",
+            "zh-CN": "喂食时间戳",
+            "zh-TW": "餵食時間戳"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            4294967295,
+            1
+          ]
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:feed-error-code:00003cfb:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Feeding error code",
+            "zh-CN": "喂食错误码",
+            "zh-TW": "餵食錯誤碼"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Success",
+                "zh-CN": "成功",
+                "zh-TW": "成功"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Timeout",
+                "zh-CN": "超时",
+                "zh-TW": "超時"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Power off",
+                "zh-CN": "关机",
+                "zh-TW": "關機"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Feeder busy",
+                "zh-CN": "喂食器繁忙",
+                "zh-TW": "餵食器繁忙"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Top cover lifted",
+                "zh-CN": "上盖被翻起",
+                "zh-TW": "上蓋被翻起"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:light-mode:00003cf1:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Light mode",
+            "zh-CN": "灯光模式",
+            "zh-TW": "燈光模式"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Daylight",
+                "zh-CN": "日光",
+                "zh-TW": "日光"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Flowing light",
+                "zh-CN": "流光",
+                "zh-TW": "流光"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Aquatic plant light",
+                "zh-CN": "水草灯",
+                "zh-TW": "水草燈"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Night light",
+                "zh-CN": "夜灯",
+                "zh-TW": "夜燈"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Spotlight",
+                "zh-CN": "射灯",
+                "zh-TW": "射燈"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "White light",
+                "zh-CN": "白光",
+                "zh-TW": "白光"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:feed-now:00003cf2:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Feed now",
+            "zh-CN": "立即喂食",
+            "zh-TW": "立即餵食"
+          },
+          "x-required": true,
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:feed-source:00003cf5:gb:smart-aquarium:1",
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:feed-portions:00003cf6:gb:smart-aquarium:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:feed-record:00003cf1:gb:smart-aquarium:1",
+          "description": {
+            "en-US": "Feeding record",
+            "zh-CN": "喂食记录",
+            "zh-TW": "餵食記錄"
+          },
+          "x-required": true,
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:feed-error-code:00003cfb:gb:smart-aquarium:1",
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:light-mode:00003cf1:gb:smart-aquarium:1",
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:feed-source:00003cf5:gb:smart-aquarium:1",
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:feed-portions:00003cf6:gb:smart-aquarium:1",
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:feed-success-portions:00003cf8:gb:smart-aquarium:1",
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:total-feed-portions:00003cf9:gb:smart-aquarium:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

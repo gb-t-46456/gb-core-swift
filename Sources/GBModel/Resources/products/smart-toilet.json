@@ -1,0 +1,805 @@
+{
+  "type": "urn:gb-t-46456:device:smart-toilet:00003149:uidhnl:w45n:1",
+  "description": {
+    "en-US": "Smart toilet",
+    "zh-CN": "智能马桶",
+    "zh-TW": "智慧馬桶"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:uidhnl:w45n:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:toilet:0000010b:uidhnl:w45n:1",
+      "description": {
+        "en-US": "Smart toilet",
+        "zh-CN": "智能马桶",
+        "zh-TW": "智慧馬桶"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-mode:00001901:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Work mode",
+            "zh-CN": "工作模式",
+            "zh-TW": "工作模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Child wash",
+                "zh-CN": "童洗",
+                "zh-TW": "童洗"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Feminine wash",
+                "zh-CN": "妇洗",
+                "zh-TW": "婦洗"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Rear wash",
+                "zh-CN": "臀洗",
+                "zh-TW": "臀洗"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Warm air",
+                "zh-CN": "暖风",
+                "zh-TW": "暖風"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:work-status:00001902:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Nozzle cleaning",
+                "zh-CN": "喷嘴清洁中",
+                "zh-TW": "噴嘴清潔中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Warm air on",
+                "zh-CN": "暖风中",
+                "zh-TW": "暖風中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Rear wash in progress",
+                "zh-CN": "臀洗中",
+                "zh-TW": "臀洗中"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Feminine wash in progress",
+                "zh-CN": "妇洗中",
+                "zh-TW": "婦洗中"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Lid opening in progress",
+                "zh-CN": "开盖中",
+                "zh-TW": "開蓋中"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Closing lid",
+                "zh-CN": "关盖中",
+                "zh-TW": "關蓋中"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Opening seat ring",
+                "zh-CN": "开圈中",
+                "zh-TW": "開圈中"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "Closing seat ring",
+                "zh-CN": "关圈中",
+                "zh-TW": "關圈中"
+              }
+            },
+            {
+              "value": 9,
+              "description": {
+                "en-US": "Lid and seat ring opening in progress",
+                "zh-CN": "开盖开圈中",
+                "zh-TW": "開蓋開圈中"
+              }
+            },
+            {
+              "value": 10,
+              "description": {
+                "en-US": "Closing lid and seat ring",
+                "zh-CN": "关盖关圈中",
+                "zh-TW": "關蓋關圈中"
+              }
+            },
+            {
+              "value": 11,
+              "description": {
+                "en-US": "Foaming",
+                "zh-CN": "发泡中",
+                "zh-TW": "發泡中"
+              }
+            },
+            {
+              "value": 12,
+              "description": {
+                "en-US": "Large flush in progress",
+                "zh-CN": "大冲中",
+                "zh-TW": "大沖中"
+              }
+            },
+            {
+              "value": 13,
+              "description": {
+                "en-US": "Small flush in progress",
+                "zh-CN": "小冲中",
+                "zh-TW": "小衝中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:water-temp-level:00001903:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Water temperature level",
+            "zh-CN": "水温档位",
+            "zh-TW": "水溫檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Level 0",
+                "zh-CN": "0档",
+                "zh-TW": "0檔"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Level 1",
+                "zh-CN": "1档",
+                "zh-TW": "1檔"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Level 2",
+                "zh-CN": "2档",
+                "zh-TW": "2檔"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Level 3",
+                "zh-CN": "3档",
+                "zh-TW": "3檔"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Level 4",
+                "zh-CN": "4档",
+                "zh-TW": "4檔"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Level 5",
+                "zh-CN": "5档",
+                "zh-TW": "5檔"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:seat-temp-level:00001904:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Seat temperature level",
+            "zh-CN": "座温档位",
+            "zh-TW": "座溫檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Level 0",
+                "zh-CN": "0档",
+                "zh-TW": "0檔"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Level 1",
+                "zh-CN": "1档",
+                "zh-TW": "1檔"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Level 2",
+                "zh-CN": "2档",
+                "zh-TW": "2檔"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Level 3",
+                "zh-CN": "3档",
+                "zh-TW": "3檔"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Level 4",
+                "zh-CN": "4档",
+                "zh-TW": "4檔"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Level 5",
+                "zh-CN": "5档",
+                "zh-TW": "5檔"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:water-pressure-level:00001905:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Nozzle water pressure level",
+            "zh-CN": "喷嘴水压档位",
+            "zh-TW": "噴嘴水壓檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Level 0",
+                "zh-CN": "0档",
+                "zh-TW": "0檔"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Level 1",
+                "zh-CN": "1档",
+                "zh-TW": "1檔"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Level 2",
+                "zh-CN": "2档",
+                "zh-TW": "2檔"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Level 3",
+                "zh-CN": "3档",
+                "zh-TW": "3檔"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Level 4",
+                "zh-CN": "4档",
+                "zh-TW": "4檔"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Level 5",
+                "zh-CN": "5档",
+                "zh-TW": "5檔"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Level 6",
+                "zh-CN": "6档",
+                "zh-TW": "6檔"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Level 7",
+                "zh-CN": "7档",
+                "zh-TW": "7檔"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:nozzle-position:00001906:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Nozzle position",
+            "zh-CN": "喷嘴位置",
+            "zh-TW": "噴嘴位置"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Position 1",
+                "zh-CN": "位置1",
+                "zh-TW": "位置1"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Position 2",
+                "zh-CN": "位置2",
+                "zh-TW": "位置2"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Position 3",
+                "zh-CN": "位置3",
+                "zh-TW": "位置3"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Position 4",
+                "zh-CN": "位置4",
+                "zh-TW": "位置4"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Position 5",
+                "zh-CN": "位置5",
+                "zh-TW": "位置5"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:deodorization:00001907:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Deodorization function",
+            "zh-CN": "除臭功能",
+            "zh-TW": "除臭功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:moving-wash-status:00001908:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Moving wash function",
+            "zh-CN": "移动清洗功能",
+            "zh-TW": "移動清洗功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 9,
+          "type": "urn:gb-t-46456:property:seated-status:00001909:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Seated status",
+            "zh-CN": "着座状态",
+            "zh-TW": "著座狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Not seated",
+                "zh-CN": "未着座",
+                "zh-TW": "未著座"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Seated",
+                "zh-CN": "着座",
+                "zh-TW": "著座"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 10,
+          "type": "urn:gb-t-46456:property:night-light-on-off:0000190a:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Night light function",
+            "zh-CN": "夜灯功能",
+            "zh-TW": "夜燈功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 11,
+          "type": "urn:gb-t-46456:property:foot-sensing-status:0000190b:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Auto foot sensing function",
+            "zh-CN": "自动脚感功能",
+            "zh-TW": "自動腳感功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 12,
+          "type": "urn:gb-t-46456:property:lid-off-flush-status:0000190c:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Closed-lid flush function",
+            "zh-CN": "闭盖冲水功能",
+            "zh-TW": "閉蓋沖水功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 13,
+          "type": "urn:gb-t-46456:property:dry-level:0000190d:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Air temperature level",
+            "zh-CN": "风温档位",
+            "zh-TW": "風溫檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Level 0",
+                "zh-CN": "0档",
+                "zh-TW": "0檔"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Level 1",
+                "zh-CN": "1档",
+                "zh-TW": "1檔"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Level 2",
+                "zh-CN": "2档",
+                "zh-TW": "2檔"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Level 3",
+                "zh-CN": "3档",
+                "zh-TW": "3檔"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Level 4",
+                "zh-CN": "4档",
+                "zh-TW": "4檔"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Level 5",
+                "zh-CN": "5档",
+                "zh-TW": "5檔"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:seat-overheat-alarm:00001901:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Seat ring overheating",
+            "zh-CN": "座圈超温",
+            "zh-TW": "座圈超溫"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:out-water-overheat-alarm:00001902:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Outlet water over-temperature",
+            "zh-CN": "出水超温",
+            "zh-TW": "出水超溫"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:event:in-water-overheat-alarm:00001903:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Inlet water overtemperature",
+            "zh-CN": "进水超温",
+            "zh-TW": "進水超溫"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:event:overheating-alarm:00001904:uidhnl:w45n:1",
+          "description": {
+            "en-US": "Water heating over-temperature",
+            "zh-CN": "水加热超温",
+            "zh-TW": "水加熱超溫"
+          },
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "type": "urn:gb-t-46456:device:illuminance-sensor:00005830:gb:illuminance-sensor:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Illuminance sensor",
+    "zh-CN": "照度传感器",
+    "zh-TW": "照度感測器"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:illuminance-sensor:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:illuminance-sensor:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:illuminance-sensor:00001100:gb:illuminance-sensor:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Illuminance sensor",
+        "zh-CN": "照度传感器",
+        "zh-TW": "照度感測器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:illuminance-value:000076c1:gb:illuminance-sensor:1",
+          "description": {
+            "en-US": "Current illuminance",
+            "zh-CN": "当前照度",
+            "zh-TW": "當前照度"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            65535,
+            1
+          ],
+          "unit": "lx"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:illuminance-threshold:000076c2:gb:illuminance-sensor:1",
+          "description": {
+            "en-US": "Illuminance threshold",
+            "zh-CN": "照度阈值",
+            "zh-TW": "照度閾值"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            65535,
+            1
+          ],
+          "unit": "lx"
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:illuminance-alarm:000076c1:gb:illuminance-sensor:1",
+          "description": {
+            "en-US": "Illuminance limit alarm",
+            "zh-CN": "照度越限告警",
+            "zh-TW": "照度越限告警"
+          },
+          "x-required": true,
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:illuminance-value:000076c1:gb:illuminance-sensor:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

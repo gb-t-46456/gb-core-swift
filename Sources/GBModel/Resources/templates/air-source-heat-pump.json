@@ -1,0 +1,284 @@
+{
+  "type": "urn:gb-t-46456:device:air-source-heat-pump:00003249:gb:air-source-heat-pump:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Air-source heat pump",
+    "zh-CN": "空气能热泵",
+    "zh-TW": "空氣能熱泵"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:air-source-heat-pump:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:air-source-heat-pump:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:gb:air-source-heat-pump:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gb:air-source-heat-pump:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:air-source-heat-pump:0000020f:gb:air-source-heat-pump:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Air-source heat pump",
+        "zh-CN": "空气能热泵",
+        "zh-TW": "空氣能熱泵"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:current-temperature:00000068:gb:air-source-heat-pump:1",
+          "description": {
+            "en-US": "Current temperature",
+            "zh-CN": "当前温度",
+            "zh-TW": "當前溫度"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -40,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:work-mode:0000206d:gb:air-source-heat-pump:1",
+          "description": {
+            "en-US": "Work mode",
+            "zh-CN": "工作模式",
+            "zh-TW": "工作模式"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Heating",
+                "zh-CN": "制热",
+                "zh-TW": "制熱"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Cooling",
+                "zh-CN": "制冷",
+                "zh-TW": "製冷"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:function-mode:0000206e:gb:air-source-heat-pump:1",
+          "description": {
+            "en-US": "Function",
+            "zh-CN": "功能",
+            "zh-TW": "功能"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Energy saving",
+                "zh-CN": "节能",
+                "zh-TW": "節能"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Mute",
+                "zh-CN": "静音",
+                "zh-TW": "靜音"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "High power",
+                "zh-CN": "强力",
+                "zh-TW": "強力"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:target-water-temperature:0000206f:gb:air-source-heat-pump:1",
+          "description": {
+            "en-US": "Set water temperature",
+            "zh-CN": "设置水温",
+            "zh-TW": "設定水溫"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            90,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:water-temperature:00002070:gb:air-source-heat-pump:1",
+          "description": {
+            "en-US": "Current water temperature",
+            "zh-CN": "当前水温",
+            "zh-TW": "當前水溫"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:target-temperature:00002071:gb:air-source-heat-pump:1",
+          "description": {
+            "en-US": "Set temperature",
+            "zh-CN": "设置温度",
+            "zh-TW": "設定溫度"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            35,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

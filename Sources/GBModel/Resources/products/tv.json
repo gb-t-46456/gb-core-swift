@@ -1,0 +1,271 @@
+{
+  "type": "urn:gb-t-46456:device:tv:00006230:tryhge:q902:1",
+  "description": {
+    "en-US": "TV",
+    "zh-CN": "电视",
+    "zh-TW": "電視"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:tryhge:q902:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:tryhge:q902:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:speaker:0000000a:tryhge:q902:1",
+      "description": {
+        "en-US": "Speaker",
+        "zh-CN": "扬声器",
+        "zh-TW": "揚聲器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:volume:0000006c:tryhge:q902:1",
+          "description": {
+            "en-US": "Volume",
+            "zh-CN": "音量",
+            "zh-TW": "音量"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:tv-control:00001203:tryhge:q902:1",
+      "description": {
+        "en-US": "TV control",
+        "zh-CN": "电视控制",
+        "zh-TW": "電視控制"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:keyboard-operation:00007b0e:tryhge:q902:1",
+          "description": {
+            "en-US": "Keypad operation",
+            "zh-CN": "键盘操作",
+            "zh-TW": "鍵盤操作"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Return",
+                "zh-CN": "返回",
+                "zh-TW": "返回"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Home page",
+                "zh-CN": "主页",
+                "zh-TW": "主頁"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Right",
+                "zh-CN": "右",
+                "zh-TW": "右"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Left",
+                "zh-CN": "左",
+                "zh-TW": "左"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Down",
+                "zh-CN": "下",
+                "zh-TW": "下"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Up",
+                "zh-CN": "上",
+                "zh-TW": "上"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Confirm",
+                "zh-CN": "确认",
+                "zh-TW": "確認"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "TV/source",
+                "zh-CN": "TV/信源",
+                "zh-TW": "TV/信源"
+              }
+            },
+            {
+              "value": 9,
+              "description": {
+                "en-US": "Menu",
+                "zh-CN": "菜单",
+                "zh-TW": "選單"
+              }
+            },
+            {
+              "value": 10,
+              "description": {
+                "en-US": "Mute",
+                "zh-CN": "静音",
+                "zh-TW": "靜音"
+              }
+            },
+            {
+              "value": 11,
+              "description": {
+                "en-US": "Volume+",
+                "zh-CN": "音量+",
+                "zh-TW": "音量+"
+              }
+            },
+            {
+              "value": 12,
+              "description": {
+                "en-US": "Volume-",
+                "zh-CN": "音量-",
+                "zh-TW": "音量-"
+              }
+            },
+            {
+              "value": 13,
+              "description": {
+                "en-US": "Channel+",
+                "zh-CN": "频道+",
+                "zh-TW": "頻道+"
+              }
+            },
+            {
+              "value": 14,
+              "description": {
+                "en-US": "Channel-",
+                "zh-CN": "频道-",
+                "zh-TW": "頻道-"
+              }
+            },
+            {
+              "value": 15,
+              "description": {
+                "en-US": "Settings",
+                "zh-CN": "设置",
+                "zh-TW": "設定"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:screen-on-off:0000006d:tryhge:q902:1",
+          "description": {
+            "en-US": "Screen switch",
+            "zh-CN": "屏幕开关",
+            "zh-TW": "螢幕開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:keyboard-control:00007b0d:tryhge:q902:1",
+          "description": {
+            "en-US": "Button control",
+            "zh-CN": "按键控制",
+            "zh-TW": "按鍵控制"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:keyboard-operation:00007b0e:tryhge:q902:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        }
+      ],
+      "events": []
+    }
+  ]
+}

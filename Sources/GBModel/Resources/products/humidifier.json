@@ -1,0 +1,526 @@
+{
+  "type": "urn:gb-t-46456:device:humidifier:00003236:nczpv:o2c2:1",
+  "description": {
+    "en-US": "Humidifier",
+    "zh-CN": "加湿器",
+    "zh-TW": "加溼器"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:nczpv:o2c2:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:nczpv:o2c2:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:nczpv:o2c2:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:toggle:00000068:nczpv:o2c2:1",
+          "description": {
+            "en-US": "On-off state toggle",
+            "zh-CN": "开关状态切换",
+            "zh-TW": "開關狀態切換"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:humidifier:00000207:nczpv:o2c2:1",
+      "description": {
+        "en-US": "Humidifier",
+        "zh-CN": "加湿器",
+        "zh-TW": "加溼器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:00001e79:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Constant humidity",
+                "zh-CN": "恒湿",
+                "zh-TW": "恆溼"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Manual",
+                "zh-CN": "手动",
+                "zh-TW": "手動"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Sleep",
+                "zh-CN": "睡眠",
+                "zh-TW": "睡眠"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:target-humidity:00001e7a:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Set humidity",
+            "zh-CN": "设置湿度",
+            "zh-TW": "設定溼度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "%"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:work-level:00001e7b:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Humidification level",
+            "zh-CN": "加湿档位",
+            "zh-TW": "加溼檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Gear 0",
+                "zh-CN": "0挡",
+                "zh-TW": "0擋"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Gear 1",
+                "zh-CN": "1挡",
+                "zh-TW": "1擋"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Gear 2",
+                "zh-CN": "2挡",
+                "zh-TW": "2擋"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Gear 3",
+                "zh-CN": "3挡",
+                "zh-TW": "3擋"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Gear 4",
+                "zh-CN": "4挡",
+                "zh-TW": "4擋"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:remaining-air-dry-time:00001e7d:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Remaining air-dry time",
+            "zh-CN": "剩余风干时间",
+            "zh-TW": "剩餘風乾時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            180,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:remaining-water:00001e7c:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Remaining water volume",
+            "zh-CN": "剩余水量",
+            "zh-TW": "剩餘水量"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:filter-replace-reset:00001e15:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Filter/filter cartridge replacement reset",
+            "zh-CN": "滤网/滤芯更换复位",
+            "zh-TW": "濾網/濾芯更換復位"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:water-lack-alarm:00001e79:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Water shortage alarm",
+            "zh-CN": "缺水告警",
+            "zh-TW": "缺水告警"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:water-full-alarm:00001e7a:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Water full alarm",
+            "zh-CN": "水满告警",
+            "zh-TW": "水滿告警"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:environment-data:00000006:nczpv:o2c2:1",
+      "description": {
+        "en-US": "Environmental parameters",
+        "zh-CN": "环境参数",
+        "zh-TW": "環境引數"
+      },
+      "properties": [
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:current-temperature:00000068:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Current temperature",
+            "zh-CN": "当前温度",
+            "zh-TW": "當前溫度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -40,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:current-humidity:00000069:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Current humidity",
+            "zh-CN": "当前湿度",
+            "zh-TW": "當前溼度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:filter:0000000b:nczpv:o2c2:1",
+      "description": {
+        "en-US": "Filter/filter cartridge",
+        "zh-CN": "滤网/滤芯",
+        "zh-TW": "濾網/濾芯"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:filter-life-remained:0000183e:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Filter/filter cartridge remaining life",
+            "zh-CN": "滤网/滤芯剩余寿命",
+            "zh-TW": "濾網/濾芯剩餘壽命"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:screen-display:00000007:nczpv:o2c2:1",
+      "description": {
+        "en-US": "Display screen",
+        "zh-CN": "显示屏",
+        "zh-TW": "顯示屏"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:screen-display-status:00001d53:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Screen display function",
+            "zh-CN": "屏显功能",
+            "zh-TW": "屏顯功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 7,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:nczpv:o2c2:1",
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 8,
+      "type": "urn:gb-t-46456:service:notification:00000008:nczpv:o2c2:1",
+      "description": {
+        "en-US": "Notification sound",
+        "zh-CN": "提示音",
+        "zh-TW": "提示音"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:warn-on-off:00000072:nczpv:o2c2:1",
+          "description": {
+            "en-US": "Notification sound switch",
+            "zh-CN": "提示音开关",
+            "zh-TW": "提示音開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

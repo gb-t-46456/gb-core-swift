@@ -1,0 +1,411 @@
+{
+  "type": "urn:gb-t-46456:device:pet-feeder:00003932:gb:pet-feeder:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Pet feeder",
+    "zh-CN": "宠物喂食器",
+    "zh-TW": "寵物餵食器"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:pet-feeder:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:gb:pet-feeder:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:pet-feeder:00000801:gb:pet-feeder:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Pet feeding machine",
+        "zh-CN": "宠物喂食机",
+        "zh-TW": "寵物餵食機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:00003bc5:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Standby",
+                "zh-CN": "待机",
+                "zh-TW": "待機"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Dispensing food",
+                "zh-CN": "出粮中",
+                "zh-TW": "出糧中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:bucket-remaining:00003bc6:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Remaining food level in hopper",
+            "zh-CN": "储粮桶余量",
+            "zh-TW": "儲糧桶餘量"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:food-portion:00003bc7:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Food dispense amount",
+            "zh-CN": "出粮量",
+            "zh-TW": "出糧量"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            1,
+            10,
+            1
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:consumed-weight:00003bc8:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Intake weight",
+            "zh-CN": "进食重量",
+            "zh-TW": "進食重量"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            65535,
+            1
+          ],
+          "unit": "g"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:manual-food-supply:00003bc5:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Manual food dispensing",
+            "zh-CN": "手动出粮",
+            "zh-TW": "手動出糧"
+          },
+          "x-required": true,
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:food-portion:00003bc7:gb:pet-feeder:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:stop-food-supply:00003bc6:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Stop food dispensing",
+            "zh-CN": "停止出粮",
+            "zh-TW": "停止出糧"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:food-lack-alarm:00003bc5:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Food shortage alarm",
+            "zh-CN": "缺粮告警",
+            "zh-TW": "缺糧告警"
+          },
+          "x-required": true,
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:bucket-remaining:00003bc6:gb:pet-feeder:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:food-blocked-alarm:00003bc6:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Food dispense blockage",
+            "zh-CN": "出粮堵塞",
+            "zh-TW": "出糧堵塞"
+          },
+          "x-required": true,
+          "arguments": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:event:food-supply-finished:00003bc7:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Food dispense complete",
+            "zh-CN": "出粮完成",
+            "zh-TW": "出糧完成"
+          },
+          "x-required": true,
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:food-portion:00003bc7:gb:pet-feeder:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "x-required": true,
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:indicator-light:00000009:gb:pet-feeder:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Indicator light",
+        "zh-CN": "指示灯",
+        "zh-TW": "指示燈"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:indicator-light-on-off:00000071:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Indicator light switch",
+            "zh-CN": "指示灯开关",
+            "zh-TW": "指示燈開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:desiccant:00000802:gb:pet-feeder:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Desiccant",
+        "zh-CN": "干燥剂",
+        "zh-TW": "乾燥劑"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:desiccant-status:00003bc9:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Desiccant status",
+            "zh-CN": "干燥剂状态",
+            "zh-TW": "乾燥劑狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Normal",
+                "zh-CN": "正常",
+                "zh-TW": "正常"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Replacement required",
+                "zh-CN": "需更换",
+                "zh-TW": "需更換"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:desiccant-life-remained:00003bca:gb:pet-feeder:1",
+          "description": {
+            "en-US": "Desiccant remaining life",
+            "zh-CN": "干燥剂剩余寿命",
+            "zh-TW": "乾燥劑剩餘壽命"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

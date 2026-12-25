@@ -1,0 +1,308 @@
+{
+  "type": "urn:gb-t-46456:device:gas-water-heater:00004f36:oruik:knkr16:1",
+  "description": {
+    "en-US": "Gas water heater",
+    "zh-CN": "燃气热水器",
+    "zh-TW": "燃氣熱水器"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:oruik:knkr16:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:oruik:knkr16:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:oruik:knkr16:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:oruik:knkr16:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:gas-water-heater:00000401:oruik:knkr16:1",
+      "description": {
+        "en-US": "Gas water heater",
+        "zh-CN": "燃气热水器",
+        "zh-TW": "燃氣熱水器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:target-water-temperature:00005aa1:oruik:knkr16:1",
+          "description": {
+            "en-US": "Set water temperature",
+            "zh-CN": "设置水温",
+            "zh-TW": "設定水溫"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            30,
+            70,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:flame-status:0000200f:oruik:knkr16:1",
+          "description": {
+            "en-US": "Flame presence",
+            "zh-CN": "火焰有无",
+            "zh-TW": "火焰有無"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Yes",
+                "zh-CN": "有",
+                "zh-TW": "有"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:zero-cold-water-status:00005aa2:oruik:knkr16:1",
+          "description": {
+            "en-US": "Zero-cold-water switch",
+            "zh-CN": "零冷水开关",
+            "zh-TW": "零冷水開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:work-status:00005aa3:oruik:knkr16:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Using water",
+                "zh-CN": "用水中",
+                "zh-TW": "用水中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Preheating",
+                "zh-CN": "预热中",
+                "zh-TW": "預熱中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:pressurize-mode:00005aa4:oruik:knkr16:1",
+          "description": {
+            "en-US": "Boost function",
+            "zh-CN": "增压功能",
+            "zh-TW": "增壓功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:fault-alert:00000408:oruik:knkr16:1",
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:00005aa5:oruik:knkr16:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Ignition failed",
+                "zh-CN": "点火失败",
+                "zh-TW": "點火失敗"
+              }
+            },
+            {
+              "bit": 1,
+              "description": {
+                "en-US": "Over-temperature protection",
+                "zh-CN": "超温保护",
+                "zh-TW": "超溫保護"
+              }
+            },
+            {
+              "bit": 2,
+              "description": {
+                "en-US": "Fan fault",
+                "zh-CN": "风机故障",
+                "zh-TW": "風機故障"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "type": "urn:gb-t-46456:device:emergency-button:00005341:gb:emergency-button:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Emergency button switch",
+    "zh-CN": "紧急按钮开关",
+    "zh-TW": "緊急按鈕開關"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:emergency-button:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:emergency-button:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:emergency-button:00000e04:gb:emergency-button:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Emergency button switch",
+        "zh-CN": "紧急按钮开关",
+        "zh-TW": "緊急按鈕開關"
+      },
+      "properties": [],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:sos-alarm:00006339:gb:emergency-button:1",
+          "description": {
+            "en-US": "Emergency button event",
+            "zh-CN": "紧急按钮事件",
+            "zh-TW": "緊急按鈕事件"
+          },
+          "x-required": true,
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

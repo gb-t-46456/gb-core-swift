@@ -1,0 +1,482 @@
+{
+  "type": "urn:gb-t-46456:device:air-purifier:00003241:ckaizw:ak60:1",
+  "description": {
+    "en-US": "Air purifier",
+    "zh-CN": "空气净化器",
+    "zh-TW": "空氣清淨機"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:ckaizw:ak60:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:ckaizw:ak60:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:ckaizw:ak60:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:air-purifier:00000209:ckaizw:ak60:1",
+      "description": {
+        "en-US": "Air purification",
+        "zh-CN": "空气净化",
+        "zh-TW": "空氣淨化"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:00001f41:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Auto",
+                "zh-CN": "自动",
+                "zh-TW": "自動"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Manual",
+                "zh-CN": "手动",
+                "zh-TW": "手動"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Sleep",
+                "zh-CN": "睡眠",
+                "zh-TW": "睡眠"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:anion-status:00001f43:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Negative ion function",
+            "zh-CN": "负离子功能",
+            "zh-TW": "負離子功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:door-open-alarm:00001f41:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Door/lid opened",
+            "zh-CN": "门盖被打开",
+            "zh-TW": "門蓋被開啟"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:fan-control:0000020a:ckaizw:ak60:1",
+      "description": {
+        "en-US": "Fan control",
+        "zh-CN": "风机控制",
+        "zh-TW": "風機控制"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:wind-speed:00001f46:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Wind speed level",
+            "zh-CN": "风速档位",
+            "zh-TW": "風速檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Auto",
+                "zh-CN": "自动",
+                "zh-TW": "自動"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Low fan",
+                "zh-CN": "低风",
+                "zh-TW": "低風"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Medium fan",
+                "zh-CN": "中风",
+                "zh-TW": "中風"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "High fan",
+                "zh-CN": "高风",
+                "zh-TW": "高風"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:environment-data:00000006:ckaizw:ak60:1",
+      "description": {
+        "en-US": "Environmental parameters",
+        "zh-CN": "环境参数",
+        "zh-TW": "環境引數"
+      },
+      "properties": [
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:air-quality:00001f42:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Air quality level",
+            "zh-CN": "空气质量等级",
+            "zh-TW": "空氣質量等級"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Excellent",
+                "zh-CN": "优",
+                "zh-TW": "優"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Good",
+                "zh-CN": "良",
+                "zh-TW": "良"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Light pollution",
+                "zh-CN": "轻度污染",
+                "zh-TW": "輕度汙染"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Moderate pollution",
+                "zh-CN": "中度污染",
+                "zh-TW": "中度汙染"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Heavy pollution",
+                "zh-CN": "重度污染",
+                "zh-TW": "重度汙染"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Severe pollution",
+                "zh-CN": "严重污染",
+                "zh-TW": "嚴重汙染"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:indoor-pm2p5-value:00001e17:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Indoor PM2.5 concentration",
+            "zh-CN": "室内PM2.5浓度",
+            "zh-TW": "室內PM2.5濃度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1000,
+            1
+          ],
+          "unit": "µg/m³"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:indoor-pm10-value:00001f45:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Indoor PM10 concentration",
+            "zh-CN": "室内PM10浓度",
+            "zh-TW": "室內PM10濃度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1000,
+            1
+          ],
+          "unit": "µg/m³"
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:ch2o-value:00001f44:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Formaldehyde concentration",
+            "zh-CN": "甲醛浓度",
+            "zh-TW": "甲醛濃度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled32",
+          "value-range": [
+            0,
+            10000,
+            1
+          ],
+          "scale": 0.001,
+          "unit": "mg/m³"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:filter:0000000b:ckaizw:ak60:1",
+      "description": {
+        "en-US": "Filter/filter cartridge",
+        "zh-CN": "滤网/滤芯",
+        "zh-TW": "濾網/濾芯"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:filter-life-remained:0000183e:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Filter/filter cartridge remaining life",
+            "zh-CN": "滤网/滤芯剩余寿命",
+            "zh-TW": "濾網/濾芯剩餘壽命"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:filter-replace-reset:00001e15:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Filter/filter cartridge replacement reset",
+            "zh-CN": "滤网/滤芯更换复位",
+            "zh-TW": "濾網/濾芯更換復位"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:filter-replace-reminder:00001e15:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Filter/filter cartridge replacement reminder",
+            "zh-CN": "滤网/滤芯更换提醒",
+            "zh-TW": "濾網/濾芯更換提醒"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 7,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:ckaizw:ak60:1",
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:ckaizw:ak60:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

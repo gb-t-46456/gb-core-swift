@@ -1,0 +1,530 @@
+{
+  "type": "urn:gb-t-46456:device:robot-vacuum:00003141:nfww:od25:1",
+  "description": {
+    "en-US": "Robot vacuum, floor washer",
+    "zh-CN": "扫地机器人、洗地机",
+    "zh-TW": "掃地機器人、洗地機"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:nfww:od25:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:nfww:od25:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:robot-vacuum:00000109:nfww:od25:1",
+      "description": {
+        "en-US": "Robot vacuum",
+        "zh-CN": "扫地机",
+        "zh-TW": "掃地機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:00001839:nfww:od25:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Sleep",
+                "zh-CN": "休眠",
+                "zh-TW": "休眠"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Standby",
+                "zh-CN": "待机",
+                "zh-TW": "待機"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Working",
+                "zh-CN": "工作中",
+                "zh-TW": "工作中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Paused",
+                "zh-CN": "暂停中",
+                "zh-TW": "暫停中"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Returning to charge",
+                "zh-CN": "回充中",
+                "zh-TW": "回充中"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Charging",
+                "zh-CN": "充电中",
+                "zh-TW": "充電中"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Charging complete",
+                "zh-CN": "充电完成",
+                "zh-TW": "充電完成"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Remote control active",
+                "zh-CN": "遥控中",
+                "zh-TW": "遙控中"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "Map building in progress",
+                "zh-CN": "建图中",
+                "zh-TW": "建圖中"
+              }
+            },
+            {
+              "value": 9,
+              "description": {
+                "en-US": "Updating",
+                "zh-CN": "升级中",
+                "zh-TW": "升級中"
+              }
+            },
+            {
+              "value": 10,
+              "description": {
+                "en-US": "Abnormal",
+                "zh-CN": "异常",
+                "zh-TW": "異常"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:task:0000183a:nfww:od25:1",
+          "description": {
+            "en-US": "Task",
+            "zh-CN": "任务",
+            "zh-TW": "任務"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Start cleaning",
+                "zh-CN": "开始清洁",
+                "zh-TW": "開始清潔"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Pause cleaning",
+                "zh-CN": "暂停清洁",
+                "zh-TW": "暫停清潔"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Continue cleaning",
+                "zh-CN": "继续清洁",
+                "zh-TW": "繼續清潔"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Stop cleaning",
+                "zh-CN": "停止清洁",
+                "zh-TW": "停止清潔"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Return to charge",
+                "zh-CN": "回充",
+                "zh-TW": "回充"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Recharge paused",
+                "zh-CN": "回充暂停",
+                "zh-TW": "回充暫停"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:work-mode:0000183b:nfww:od25:1",
+          "description": {
+            "en-US": "Work mode",
+            "zh-CN": "工作模式",
+            "zh-TW": "工作模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Sweep only",
+                "zh-CN": "仅扫地",
+                "zh-TW": "僅掃地"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Mop only",
+                "zh-CN": "仅拖地",
+                "zh-TW": "僅拖地"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Simultaneous sweep and mop",
+                "zh-CN": "扫拖同步",
+                "zh-TW": "掃拖同步"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Vacuum then mop",
+                "zh-CN": "先扫后拖",
+                "zh-TW": "先掃後拖"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:power-level:0000183c:nfww:od25:1",
+          "description": {
+            "en-US": "Suction level",
+            "zh-CN": "吸力档位",
+            "zh-TW": "吸力檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Level 1",
+                "zh-CN": "1档",
+                "zh-TW": "1檔"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Level 2",
+                "zh-CN": "2档",
+                "zh-TW": "2檔"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Level 3",
+                "zh-CN": "3档",
+                "zh-TW": "3檔"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Level 4",
+                "zh-CN": "4档",
+                "zh-TW": "4檔"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:clean-area:0000183d:nfww:od25:1",
+          "description": {
+            "en-US": "Cleaning area",
+            "zh-CN": "清扫面积",
+            "zh-TW": "清掃面積"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled32",
+          "value-range": [
+            0,
+            65535,
+            1
+          ],
+          "scale": 1,
+          "unit": "㎡"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:work-command:00001839:nfww:od25:1",
+          "description": {
+            "en-US": "Work command",
+            "zh-CN": "工作指令",
+            "zh-TW": "工作指令"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:task:0000183a:nfww:od25:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:clean-finished:00001839:nfww:od25:1",
+          "description": {
+            "en-US": "Cleaning complete",
+            "zh-CN": "清扫完成",
+            "zh-TW": "清掃完成"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:clear-water-tank-uninstalled:0000183a:nfww:od25:1",
+          "description": {
+            "en-US": "Clean water tank not installed",
+            "zh-CN": "清水箱未安装",
+            "zh-TW": "清水箱未安裝"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:battery:00000005:nfww:od25:1",
+      "description": {
+        "en-US": "Battery",
+        "zh-CN": "电池",
+        "zh-TW": "電池"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:battery:0000006a:nfww:od25:1",
+          "description": {
+            "en-US": "Battery level",
+            "zh-CN": "电池电量",
+            "zh-TW": "電池電量"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:notification:00000008:nfww:od25:1",
+      "description": {
+        "en-US": "Notification sound",
+        "zh-CN": "提示音",
+        "zh-TW": "提示音"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:volume:0000006c:nfww:od25:1",
+          "description": {
+            "en-US": "Volume",
+            "zh-CN": "音量",
+            "zh-TW": "音量"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:filter:0000000b:nfww:od25:1",
+      "description": {
+        "en-US": "Filter/filter cartridge",
+        "zh-CN": "滤网/滤芯",
+        "zh-TW": "濾網/濾芯"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:filter-life-remained:0000183e:nfww:od25:1",
+          "description": {
+            "en-US": "Filter/filter cartridge remaining life",
+            "zh-CN": "滤网/滤芯剩余寿命",
+            "zh-TW": "濾網/濾芯剩餘壽命"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:nfww:od25:1",
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:nfww:od25:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

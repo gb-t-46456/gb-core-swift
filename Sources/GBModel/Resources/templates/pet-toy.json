@@ -1,0 +1,258 @@
+{
+  "type": "urn:gb-t-46456:device:pet-toy:00003936:gb:pet-toy:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Pet toy",
+    "zh-CN": "宠物玩具",
+    "zh-TW": "寵物玩具"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:pet-toy:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:pet-toy:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:pet-patrol-bot:00000804:gb:pet-toy:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Pet cart",
+        "zh-CN": "宠物小车",
+        "zh-TW": "寵物小車"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:move-control:00003c8d:gb:pet-toy:1",
+          "description": {
+            "en-US": "Movement control",
+            "zh-CN": "移动控制",
+            "zh-TW": "移動控制"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Stop",
+                "zh-CN": "停止",
+                "zh-TW": "停止"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Forward",
+                "zh-CN": "前进",
+                "zh-TW": "前進"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Backward",
+                "zh-CN": "后退",
+                "zh-TW": "後退"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Turn left",
+                "zh-CN": "左转",
+                "zh-TW": "左轉"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Turn right",
+                "zh-CN": "右转",
+                "zh-TW": "右轉"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:speed-level:00003c8e:gb:pet-toy:1",
+          "description": {
+            "en-US": "Movement speed",
+            "zh-CN": "移动速度",
+            "zh-TW": "移動速度"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Stationary",
+                "zh-CN": "静止",
+                "zh-TW": "靜止"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Level 1",
+                "zh-CN": "1档",
+                "zh-TW": "1檔"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Level 2",
+                "zh-CN": "2档",
+                "zh-TW": "2檔"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Level 3",
+                "zh-CN": "3档",
+                "zh-TW": "3檔"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:battery:00000005:gb:pet-toy:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Battery",
+        "zh-CN": "电池",
+        "zh-TW": "電池"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:battery:0000006a:gb:pet-toy:1",
+          "description": {
+            "en-US": "Battery level",
+            "zh-CN": "电池电量",
+            "zh-TW": "電池電量"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:charging-status:0000006b:gb:pet-toy:1",
+          "description": {
+            "en-US": "Battery charging status",
+            "zh-CN": "电池充电状态",
+            "zh-TW": "電池充電狀態"
+          },
+          "x-required": false,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Not charging",
+                "zh-CN": "未充电",
+                "zh-TW": "未充電"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Charging",
+                "zh-CN": "充电中",
+                "zh-TW": "充電中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Charging complete",
+                "zh-CN": "充电完成",
+                "zh-TW": "充電完成"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:low-battery-alarm:00000065:gb:pet-toy:1",
+          "description": {
+            "en-US": "Low battery alarm",
+            "zh-CN": "低电量告警",
+            "zh-TW": "低電量告警"
+          },
+          "x-required": false,
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

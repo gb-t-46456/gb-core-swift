@@ -1,0 +1,114 @@
+{
+  "type": "urn:gb-t-46456:device:weight-scale:00006730:ritoql:xyb9gu:1",
+  "description": {
+    "en-US": "Body weight scale",
+    "zh-CN": "体重秤",
+    "zh-TW": "體重秤"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:ritoql:xyb9gu:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:ritoql:xyb9gu:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:weight-scale:00001301:ritoql:xyb9gu:1",
+      "description": {
+        "en-US": "Body weight scale",
+        "zh-CN": "体重秤",
+        "zh-TW": "體重秤"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:weight:00007f59:ritoql:xyb9gu:1",
+          "description": {
+            "en-US": "Weight",
+            "zh-CN": "体重",
+            "zh-TW": "體重"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            3000,
+            1
+          ],
+          "scale": 0.1,
+          "unit": "kg"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:weight-unit:00007f5a:ritoql:xyb9gu:1",
+          "description": {
+            "en-US": "Weight unit",
+            "zh-CN": "体重单位",
+            "zh-TW": "體重單位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "kg",
+                "zh-CN": "千克",
+                "zh-TW": "千克"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Jin (500 g)",
+                "zh-CN": "斤",
+                "zh-TW": "斤"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:low-battery-alarm:00000065:ritoql:xyb9gu:1",
+          "description": {
+            "en-US": "Low battery alarm",
+            "zh-CN": "低电量告警",
+            "zh-TW": "低電量告警"
+          },
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "type": "urn:gb-t-46456:device:refrigerators:00003030:vpvjws:zhsd:1",
+  "description": {
+    "en-US": "Refrigerator, freezer, refrigerator-freezer, chest freezer",
+    "zh-CN": "冷藏箱、冷冻箱、冷藏冷冻箱、冷柜",
+    "zh-TW": "冷藏箱、冷凍箱、冷藏冷凍箱、冷櫃"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:vpvjws:zhsd:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:refrigerator-compartment:00000100:vpvjws:zhsd:1",
+      "description": {
+        "en-US": "Refrigerator compartment",
+        "zh-CN": "冷藏室",
+        "zh-TW": "冷藏室"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:refrigerator-target-temperature:00001389:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Refrigerator set temperature",
+            "zh-CN": "冷藏室设置温度",
+            "zh-TW": "冷藏室設定溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            10,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:refrigerator-current-temperature:0000138c:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Refrigerator current temperature",
+            "zh-CN": "冷藏室当前温度",
+            "zh-TW": "冷藏室當前溫度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -50,
+            64,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:quick-refrigerating-mode:0000138f:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Fast cooling mode",
+            "zh-CN": "速冷模式",
+            "zh-TW": "速冷模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:freezer-compartment:00000101:vpvjws:zhsd:1",
+      "description": {
+        "en-US": "Freezer compartment",
+        "zh-CN": "冷冻室",
+        "zh-TW": "冷凍室"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:freezer-target-temperature:0000138a:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Freezer set temperature",
+            "zh-CN": "冷冻室设置温度",
+            "zh-TW": "冷凍室設定溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -45,
+            -14,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:freezer-current-temperature:0000138d:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Freezer current temperature",
+            "zh-CN": "冷冻室当前温度",
+            "zh-TW": "冷凍室當前溫度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -50,
+            64,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:quick-freezing-mode:00001390:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Fast freezing mode",
+            "zh-CN": "速冻模式",
+            "zh-TW": "速凍模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:variable-temp-compartment:00000102:vpvjws:zhsd:1",
+      "description": {
+        "en-US": "Variable temperature compartment",
+        "zh-CN": "变温室",
+        "zh-TW": "變溫室"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:flex-zone-target-temperature:0000138b:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Set temperature of variable temperature compartment",
+            "zh-CN": "变温室设置温度",
+            "zh-TW": "變溫室設定溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -33,
+            7,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:flex-zone-current-temperature:0000138e:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Current temperature of variable temperature compartment",
+            "zh-CN": "变温室当前温度",
+            "zh-TW": "變溫室當前溫度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -50,
+            64,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:fault-alert:00000103:vpvjws:zhsd:1",
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:00001392:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Refrigerator temperature sensor fault",
+                "zh-CN": "冷藏室温度传感器故障",
+                "zh-TW": "冷藏室溫度感測器故障"
+              }
+            },
+            {
+              "bit": 1,
+              "description": {
+                "en-US": "Freezer temperature sensor fault",
+                "zh-CN": "冷冻室温度传感器故障",
+                "zh-TW": "冷凍室溫度感測器故障"
+              }
+            },
+            {
+              "bit": 2,
+              "description": {
+                "en-US": "Variable temperature compartment temperature sensor fault",
+                "zh-CN": "变温室温度传感器故障",
+                "zh-TW": "變溫室溫度感測器故障"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:chamber-type:00001391:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Compartment type",
+            "zh-CN": "舱室类型",
+            "zh-TW": "艙室型別"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Not distinguished",
+                "zh-CN": "不区分",
+                "zh-TW": "不區分"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Refrigerator compartment",
+                "zh-CN": "冷藏室",
+                "zh-TW": "冷藏室"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Freezer compartment",
+                "zh-CN": "冷冻室",
+                "zh-TW": "冷凍室"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Variable temperature compartment",
+                "zh-CN": "变温室",
+                "zh-TW": "變溫室"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:door-open-overtime:00001389:vpvjws:zhsd:1",
+          "description": {
+            "en-US": "Door-open timeout reminder",
+            "zh-CN": "开门超时提醒",
+            "zh-TW": "開門超時提醒"
+          },
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:chamber-type:00001391:vpvjws:zhsd:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

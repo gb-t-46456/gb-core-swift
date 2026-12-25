@@ -1,0 +1,158 @@
+{
+  "type": "urn:gb-t-46456:device:gas-stove:00004f38:kdksbj:iyz62:1",
+  "description": {
+    "en-US": "Gas stove",
+    "zh-CN": "燃气灶",
+    "zh-TW": "燃氣灶"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:kdksbj:iyz62:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:kdksbj:iyz62:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:gas-stove:00000308:kdksbj:iyz62:1",
+      "description": {
+        "en-US": "Gas stove",
+        "zh-CN": "燃气灶",
+        "zh-TW": "燃氣灶"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:ignition-status:00005a3d:kdksbj:iyz62:1",
+          "description": {
+            "en-US": "Burner operating status",
+            "zh-CN": "灶头工作状态",
+            "zh-TW": "灶頭工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:timing-duration:00005a3e:kdksbj:iyz62:1",
+          "description": {
+            "en-US": "Burner timer time",
+            "zh-CN": "灶头定时时间",
+            "zh-TW": "灶頭定時時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            180,
+            1
+          ],
+          "unit": "min"
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:dry-heating-alarm:00005a3d:kdksbj:iyz62:1",
+          "description": {
+            "en-US": "Dry-boil alarm",
+            "zh-CN": "干烧告警",
+            "zh-TW": "乾燒告警"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:kdksbj:iyz62:1",
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:kdksbj:iyz62:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "type": "urn:gb-t-46456:device:smart-lock:00004f30:yurj:cb9y5o:1",
+  "description": {
+    "en-US": "Smart lock",
+    "zh-CN": "智能锁",
+    "zh-TW": "智慧鎖"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:yurj:cb9y5o:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:yurj:cb9y5o:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:door:00000c00:yurj:cb9y5o:1",
+      "description": {
+        "en-US": "Door",
+        "zh-CN": "门",
+        "zh-TW": "門"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:entry-lock-status:000059d9:yurj:cb9y5o:1",
+          "description": {
+            "en-US": "Entry door lock status",
+            "zh-CN": "入户门锁状态",
+            "zh-TW": "入戶門鎖狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Unknown",
+                "zh-CN": "未知",
+                "zh-TW": "未知"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Locked",
+                "zh-CN": "已上锁",
+                "zh-TW": "已上鎖"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Door not closed",
+                "zh-CN": "门未关",
+                "zh-TW": "門未關"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Door ajar",
+                "zh-CN": "门未关好/门虚掩",
+                "zh-TW": "門未關好/門虛掩"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Unlocked",
+                "zh-CN": "已开锁",
+                "zh-TW": "已開鎖"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Deadlocked",
+                "zh-CN": "已反锁",
+                "zh-TW": "已反鎖"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Abnormal door close",
+                "zh-CN": "关门异常",
+                "zh-TW": "關門異常"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:battery:00000005:yurj:cb9y5o:1",
+      "description": {
+        "en-US": "Battery",
+        "zh-CN": "电池",
+        "zh-TW": "電池"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:battery:0000006a:yurj:cb9y5o:1",
+          "description": {
+            "en-US": "Battery level",
+            "zh-CN": "电池电量",
+            "zh-TW": "電池電量"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:door-lock:00000c01:yurj:cb9y5o:1",
+      "description": {
+        "en-US": "Door lock",
+        "zh-CN": "门锁",
+        "zh-TW": "門鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:open-way:000059da:yurj:cb9y5o:1",
+          "description": {
+            "en-US": "Unlock type",
+            "zh-CN": "开锁类型",
+            "zh-TW": "開鎖型別"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Fingerprint",
+                "zh-CN": "指纹",
+                "zh-TW": "指紋"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Password",
+                "zh-CN": "密码",
+                "zh-TW": "密碼"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "cal",
+                "zh-CN": "卡",
+                "zh-TW": "卡"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Key",
+                "zh-CN": "钥匙",
+                "zh-TW": "鑰匙"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Mobile phone",
+                "zh-CN": "手机",
+                "zh-TW": "手機"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Face",
+                "zh-CN": "人脸",
+                "zh-TW": "人臉"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Palm print",
+                "zh-CN": "掌纹",
+                "zh-TW": "掌紋"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "Finger vein",
+                "zh-CN": "指静脉",
+                "zh-TW": "指靜脈"
+              }
+            },
+            {
+              "value": 9,
+              "description": {
+                "en-US": "Palm vein",
+                "zh-CN": "掌静脉",
+                "zh-TW": "掌靜脈"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:alarm-type:000059db:yurj:cb9y5o:1",
+          "description": {
+            "en-US": "Alarm type",
+            "zh-CN": "告警类型",
+            "zh-TW": "告警型別"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Low battery",
+                "zh-CN": "电量不足",
+                "zh-TW": "電量不足"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Door not closed",
+                "zh-CN": "门未关",
+                "zh-TW": "門未關"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Stranger loitering",
+                "zh-CN": "陌生人逗留",
+                "zh-TW": "陌生人逗留"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Tamper",
+                "zh-CN": "暴力破坏",
+                "zh-TW": "暴力破壞"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Multiple consecutive failed attempts",
+                "zh-CN": "连续多次试错",
+                "zh-TW": "連續多次試錯"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Door ajar",
+                "zh-CN": "门未关好/门虚掩",
+                "zh-TW": "門未關好/門虛掩"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Not closed after timeout",
+                "zh-CN": "超时未关",
+                "zh-TW": "超時未關"
+              }
+            },
+            {
+              "value": 8,
+              "description": {
+                "en-US": "Duress unlock",
+                "zh-CN": "胁迫开锁",
+                "zh-TW": "脅迫開鎖"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:cert-id:000059dc:yurj:cb9y5o:1",
+          "description": {
+            "en-US": "Credential number",
+            "zh-CN": "凭证编号",
+            "zh-TW": "憑證編號"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "string",
+          "max-length": 36
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:doorbell-ring:000059d9:yurj:cb9y5o:1",
+          "description": {
+            "en-US": "Doorbell call",
+            "zh-CN": "门铃呼叫",
+            "zh-TW": "門鈴呼叫"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:unlock-notice:000059da:yurj:cb9y5o:1",
+          "description": {
+            "en-US": "Unlock notification",
+            "zh-CN": "开锁通知",
+            "zh-TW": "開鎖通知"
+          },
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:open-way:000059da:yurj:cb9y5o:1",
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:cert-id:000059dc:yurj:cb9y5o:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:event:door-lock-alarm:000059db:yurj:cb9y5o:1",
+          "description": {
+            "en-US": "Door lock alarm",
+            "zh-CN": "门锁报警",
+            "zh-TW": "門鎖報警"
+          },
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:alarm-type:000059db:yurj:cb9y5o:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

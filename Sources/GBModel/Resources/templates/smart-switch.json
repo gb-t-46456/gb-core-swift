@@ -1,0 +1,233 @@
+{
+  "type": "urn:gb-t-46456:device:smart-switch:00006b30:gb:smart-switch:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Smart switch",
+    "zh-CN": "智能开关",
+    "zh-TW": "智慧開關"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:smart-switch:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:smart-switch:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:gb:smart-switch:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gb:smart-switch:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:toggle:00000068:gb:smart-switch:1",
+          "description": {
+            "en-US": "On-off state toggle",
+            "zh-CN": "开关状态切换",
+            "zh-TW": "開關狀態切換"
+          },
+          "x-required": false,
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:smart-switch:00001400:gb:smart-switch:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Smart switch",
+        "zh-CN": "智能开关",
+        "zh-TW": "智慧開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:switch-type:00008e95:gb:smart-switch:1",
+          "description": {
+            "en-US": "On-off mode",
+            "zh-CN": "开关模式",
+            "zh-TW": "開關模式"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Relay switch",
+                "zh-CN": "继电器开关",
+                "zh-TW": "繼電器開關"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Scene switch",
+                "zh-CN": "场景开关",
+                "zh-TW": "場景開關"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:default-power-on-status:00004a42:gb:smart-switch:1",
+          "description": {
+            "en-US": "Default power-on state",
+            "zh-CN": "默认上电状态",
+            "zh-TW": "預設上電狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off at power-on",
+                "zh-CN": "上电关闭",
+                "zh-TW": "上電關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On at power-on",
+                "zh-CN": "上电打开",
+                "zh-TW": "上電開啟"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Power-off memory",
+                "zh-CN": "断电记忆",
+                "zh-TW": "斷電記憶"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:click:00008e95:gb:smart-switch:1",
+          "description": {
+            "en-US": "Single-click event",
+            "zh-CN": "单击事件",
+            "zh-TW": "單擊事件"
+          },
+          "x-required": true,
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:double-click:00008e96:gb:smart-switch:1",
+          "description": {
+            "en-US": "Double-click event",
+            "zh-CN": "双击事件",
+            "zh-TW": "雙擊事件"
+          },
+          "x-required": true,
+          "arguments": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:event:long-press:00008e97:gb:smart-switch:1",
+          "description": {
+            "en-US": "Long press event",
+            "zh-CN": "长按事件",
+            "zh-TW": "長按事件"
+          },
+          "x-required": true,
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

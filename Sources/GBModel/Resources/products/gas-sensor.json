@@ -1,0 +1,150 @@
+{
+  "type": "urn:gb-t-46456:device:gas-sensor:00005334:dlsz:e7y6z:1",
+  "description": {
+    "en-US": "Gas sensor",
+    "zh-CN": "燃气传感器",
+    "zh-TW": "燃氣感測器"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:dlsz:e7y6z:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:dlsz:e7y6z:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:gas-sensor:00000e02:dlsz:e7y6z:1",
+      "description": {
+        "en-US": "Gas sensor",
+        "zh-CN": "燃气传感器",
+        "zh-TW": "燃氣感測器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:gas-alarm-status:00006271:dlsz:e7y6z:1",
+          "description": {
+            "en-US": "Gas alarm status",
+            "zh-CN": "燃气告警状态",
+            "zh-TW": "燃氣告警狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Normal",
+                "zh-CN": "正常",
+                "zh-TW": "正常"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Gas alarm",
+                "zh-CN": "燃气告警",
+                "zh-TW": "燃氣告警"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Device fault",
+                "zh-CN": "设备故障",
+                "zh-TW": "裝置故障"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Preheating",
+                "zh-CN": "预热中",
+                "zh-TW": "預熱中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:device-life-remained:00006272:dlsz:e7y6z:1",
+          "description": {
+            "en-US": "Remaining device life",
+            "zh-CN": "设备剩余寿命",
+            "zh-TW": "裝置剩餘壽命"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            4294967295,
+            1
+          ],
+          "unit": "s"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:cancel-alarm-sound:00006271:dlsz:e7y6z:1",
+          "description": {
+            "en-US": "Alarm mute",
+            "zh-CN": "告警消音",
+            "zh-TW": "告警消音"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:gas-leakage-alarm:00006271:dlsz:e7y6z:1",
+          "description": {
+            "en-US": "Gas leak alarm",
+            "zh-CN": "燃气泄漏告警",
+            "zh-TW": "燃氣洩漏告警"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:gas-leakage-alarm-clear:00006272:dlsz:e7y6z:1",
+          "description": {
+            "en-US": "Gas leak alarm cleared",
+            "zh-CN": "燃气泄漏告警解除",
+            "zh-TW": "燃氣洩漏告警解除"
+          },
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

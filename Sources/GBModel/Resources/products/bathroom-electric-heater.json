@@ -1,0 +1,488 @@
+{
+  "type": "urn:gb-t-46456:device:bathroom-electric-heater:00003532:kdbrlc:geal:1",
+  "description": {
+    "en-US": "Household bathroom electric heater",
+    "zh-CN": "家用浴室电加热器",
+    "zh-TW": "家用浴室電加熱器"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:kdbrlc:geal:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:bathroom-heater:00000501:kdbrlc:geal:1",
+      "description": {
+        "en-US": "Bathroom heater fan heat",
+        "zh-CN": "浴霸风暖",
+        "zh-TW": "浴霸風暖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:kdbrlc:geal:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:warm-wind-status:00003201:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Warm air function",
+            "zh-CN": "暖风功能",
+            "zh-TW": "暖風功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:heating-level:00003202:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Heating level",
+            "zh-CN": "取暖档位",
+            "zh-TW": "取暖檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Low heat",
+                "zh-CN": "弱暖",
+                "zh-TW": "弱暖"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "High heat",
+                "zh-CN": "强暖",
+                "zh-TW": "強暖"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:target-temperature:00003203:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Set temperature",
+            "zh-CN": "设置温度",
+            "zh-TW": "設定溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            15,
+            48,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:wind-status:00002135:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Blowing function",
+            "zh-CN": "吹风功能",
+            "zh-TW": "吹風功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:wind-level:00003204:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Blowing level",
+            "zh-CN": "吹风档位",
+            "zh-TW": "吹風檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            1,
+            5,
+            1
+          ]
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:ventilation-status:00002137:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Ventilation function",
+            "zh-CN": "换气功能",
+            "zh-TW": "換氣功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:ventilation-level:00003205:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Ventilation level",
+            "zh-CN": "换气档位",
+            "zh-TW": "換氣檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            1,
+            5,
+            1
+          ]
+        },
+        {
+          "iid": 9,
+          "type": "urn:gb-t-46456:property:swing-status:00002136:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Swing function",
+            "zh-CN": "摆风功能",
+            "zh-TW": "擺風功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:lighting:00000004:kdbrlc:geal:1",
+      "description": {
+        "en-US": "Lighting",
+        "zh-CN": "照明",
+        "zh-TW": "照明"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:light-on-off:0000006e:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Lighting switch",
+            "zh-CN": "照明开关",
+            "zh-TW": "照明開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:brightness:0000006f:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Lighting brightness",
+            "zh-CN": "照明亮度",
+            "zh-TW": "照明亮度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            1,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:night-light-on-off:0000190a:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Night light function",
+            "zh-CN": "夜灯功能",
+            "zh-TW": "夜燈功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:environment-data:00000006:kdbrlc:geal:1",
+      "description": {
+        "en-US": "Environmental parameters",
+        "zh-CN": "环境参数",
+        "zh-TW": "環境引數"
+      },
+      "properties": [
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:current-temperature:00000068:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Current temperature",
+            "zh-CN": "当前温度",
+            "zh-TW": "當前溫度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -40,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:fault-alert:00000505:kdbrlc:geal:1",
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:00003206:kdbrlc:geal:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Temperature sensor fault",
+                "zh-CN": "温度传感器故障",
+                "zh-TW": "溫度感測器故障"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "type": "urn:gb-t-46456:device:dehumidifier:00003238:bfti:crezdu:1",
+  "description": {
+    "en-US": "Dehumidifier",
+    "zh-CN": "除湿机",
+    "zh-TW": "除溼機"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:bfti:crezdu:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:bfti:crezdu:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:bfti:crezdu:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:bfti:crezdu:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:dehumidifier:00000208:bfti:crezdu:1",
+      "description": {
+        "en-US": "Dehumidification",
+        "zh-CN": "除湿",
+        "zh-TW": "除溼"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:00001edd:bfti:crezdu:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Auto",
+                "zh-CN": "自动",
+                "zh-TW": "自動"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Intelligent",
+                "zh-CN": "智能",
+                "zh-TW": "智慧"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Air supply",
+                "zh-CN": "送风",
+                "zh-TW": "送風"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Sleep",
+                "zh-CN": "睡眠",
+                "zh-TW": "睡眠"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Drying",
+                "zh-CN": "干衣",
+                "zh-TW": "乾衣"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Continuous dehumidification",
+                "zh-CN": "连续除湿",
+                "zh-TW": "連續除溼"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:target-humidity:00001edf:bfti:crezdu:1",
+          "description": {
+            "en-US": "Set humidity",
+            "zh-CN": "设置湿度",
+            "zh-TW": "設定溼度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            15,
+            95,
+            5
+          ],
+          "scale": 1,
+          "unit": "%"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:wind-speed:00001ede:bfti:crezdu:1",
+          "description": {
+            "en-US": "Wind speed level",
+            "zh-CN": "风速档位",
+            "zh-TW": "風速檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Low fan",
+                "zh-CN": "低风",
+                "zh-TW": "低風"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "High fan",
+                "zh-CN": "高风",
+                "zh-TW": "高風"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:water-full-alarm:00001e7a:bfti:crezdu:1",
+          "description": {
+            "en-US": "Water full alarm",
+            "zh-CN": "水满告警",
+            "zh-TW": "水滿告警"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:environment-data:00000006:bfti:crezdu:1",
+      "description": {
+        "en-US": "Environmental parameters",
+        "zh-CN": "环境参数",
+        "zh-TW": "環境引數"
+      },
+      "properties": [
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:current-humidity:00000069:bfti:crezdu:1",
+          "description": {
+            "en-US": "Current humidity",
+            "zh-CN": "当前湿度",
+            "zh-TW": "當前溼度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "scale": 1,
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:bfti:crezdu:1",
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:bfti:crezdu:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

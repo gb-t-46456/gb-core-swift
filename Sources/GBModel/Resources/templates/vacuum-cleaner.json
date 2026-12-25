@@ -1,0 +1,171 @@
+{
+  "type": "urn:gb-t-46456:device:vacuum-cleaner:00003143:gb:vacuum-cleaner:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Vacuum cleaner",
+    "zh-CN": "吸尘器",
+    "zh-TW": "吸塵器"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:vacuum-cleaner:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:vacuum-cleaner:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:battery:00000005:gb:vacuum-cleaner:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Battery",
+        "zh-CN": "电池",
+        "zh-TW": "電池"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:battery:0000006a:gb:vacuum-cleaner:1",
+          "description": {
+            "en-US": "Battery level",
+            "zh-CN": "电池电量",
+            "zh-TW": "電池電量"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:vacuum-cleaner:0000010a:gb:vacuum-cleaner:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Vacuum cleaner",
+        "zh-CN": "吸尘器",
+        "zh-TW": "吸塵器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:0000189d:gb:vacuum-cleaner:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Standby",
+                "zh-CN": "待机",
+                "zh-TW": "待機"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Charging",
+                "zh-CN": "充电中",
+                "zh-TW": "充電中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Charging complete",
+                "zh-CN": "充电完成",
+                "zh-TW": "充電完成"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:base-station-status:0000189e:gb:vacuum-cleaner:1",
+          "description": {
+            "en-US": "Base station separation status",
+            "zh-CN": "基站分离状态",
+            "zh-TW": "基站分離狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Not left",
+                "zh-CN": "未离开",
+                "zh-TW": "未離開"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Leave",
+                "zh-CN": "离开",
+                "zh-TW": "離開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

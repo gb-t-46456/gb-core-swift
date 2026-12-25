@@ -1,0 +1,567 @@
+{
+  "type": "urn:gb-t-46456:device:dryer:00003134:ssia:h0kxzu:1",
+  "description": {
+    "en-US": "Dryer",
+    "zh-CN": "干衣机",
+    "zh-TW": "乾衣機"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:ssia:h0kxzu:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:ssia:h0kxzu:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:dryer:00000106:ssia:h0kxzu:1",
+      "description": {
+        "en-US": "Dryer",
+        "zh-CN": "干衣机",
+        "zh-TW": "乾衣機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:dry-cycle:00001771:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Drying program",
+            "zh-CN": "烘干程序",
+            "zh-TW": "烘乾程式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Mix",
+                "zh-CN": "混合",
+                "zh-TW": "混合"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Quick dry",
+                "zh-CN": "快烘",
+                "zh-TW": "快烘"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Wool",
+                "zh-CN": "羊毛",
+                "zh-TW": "羊毛"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Down",
+                "zh-CN": "羽绒",
+                "zh-TW": "羽絨"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Large item",
+                "zh-CN": "大物",
+                "zh-TW": "大物"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "en-US": "Denim",
+                "zh-CN": "牛仔",
+                "zh-TW": "牛仔"
+              }
+            },
+            {
+              "value": 7,
+              "description": {
+                "en-US": "Outdoor/shell jacket",
+                "zh-CN": "户外/冲锋衣",
+                "zh-TW": "戶外/衝鋒衣"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:work-status:00001772:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Running",
+                "zh-CN": "运行中",
+                "zh-TW": "執行中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Paused",
+                "zh-CN": "暂停中",
+                "zh-TW": "暫停中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Scheduled",
+                "zh-CN": "预约中",
+                "zh-TW": "預約中"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Run complete",
+                "zh-CN": "运行完成",
+                "zh-TW": "執行完成"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Fault",
+                "zh-CN": "故障中",
+                "zh-TW": "故障中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:remaining-time:00001773:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Remaining run time",
+            "zh-CN": "剩余运行时间",
+            "zh-TW": "剩餘執行時間"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1440,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:dry-level:00001774:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Dryness level",
+            "zh-CN": "干燥程度",
+            "zh-TW": "乾燥程度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Iron ready",
+                "zh-CN": "即熨",
+                "zh-TW": "即熨"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Ready to wear",
+                "zh-CN": "即穿",
+                "zh-TW": "即穿"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Quick store",
+                "zh-CN": "即存",
+                "zh-TW": "即存"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:door-status:00001713:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Door status",
+            "zh-CN": "门状态",
+            "zh-TW": "門狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:door-lock-status:00001714:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Door lock status",
+            "zh-CN": "门锁状态",
+            "zh-TW": "門鎖狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Locked",
+                "zh-CN": "上锁",
+                "zh-TW": "上鎖"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:dry-time:00001775:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Drying time",
+            "zh-CN": "烘干时间",
+            "zh-TW": "烘乾時間"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1440,
+            1
+          ],
+          "unit": "min"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:start:00000065:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Start",
+            "zh-CN": "启动",
+            "zh-TW": "啟動"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:pause:00000066:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Pause",
+            "zh-CN": "暂停",
+            "zh-TW": "暫停"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:action:stop:00000067:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:dry-finished:00001771:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Drying complete",
+            "zh-CN": "烘干完成",
+            "zh-TW": "烘乾完成"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:ssia:h0kxzu:1",
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:remote-control:00000003:ssia:h0kxzu:1",
+      "description": {
+        "en-US": "Remote control authorization",
+        "zh-CN": "远程控制授权",
+        "zh-TW": "遠端控制授權"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:remote-control:00000066:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Remote control authorization",
+            "zh-CN": "远程控制授权",
+            "zh-TW": "遠端控制授權"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:fault-alert:0000010d:ssia:h0kxzu:1",
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:00001778:ssia:h0kxzu:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Water tank full",
+                "zh-CN": "水盒满",
+                "zh-TW": "水盒滿"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

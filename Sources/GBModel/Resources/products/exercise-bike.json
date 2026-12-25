@@ -1,0 +1,231 @@
+{
+  "type": "urn:gb-t-46456:device:exercise-bike:00006832:lcrva:hypkd6:1",
+  "description": {
+    "en-US": "Exercise bike",
+    "zh-CN": "健身车",
+    "zh-TW": "健身車"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:lcrva:hypkd6:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:lcrva:hypkd6:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:spin-bike:00001303:lcrva:hypkd6:1",
+      "description": {
+        "en-US": "Exercise bike",
+        "zh-CN": "健身车",
+        "zh-TW": "健身車"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:0000878d:lcrva:hypkd6:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Standby",
+                "zh-CN": "待机",
+                "zh-TW": "待機"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Running",
+                "zh-CN": "运行中",
+                "zh-TW": "執行中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Ended",
+                "zh-CN": "已结束",
+                "zh-TW": "已結束"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:exercise-distance:000087f4:lcrva:hypkd6:1",
+          "description": {
+            "en-US": "Exercise distance",
+            "zh-CN": "运动距离",
+            "zh-TW": "運動距離"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            10000000,
+            1
+          ],
+          "unit": "m"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:exercise-duration:000087f3:lcrva:hypkd6:1",
+          "description": {
+            "en-US": "Exercise duration",
+            "zh-CN": "运动时长",
+            "zh-TW": "運動時長"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            99999,
+            1
+          ],
+          "unit": "min"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:current-calories:000087f2:lcrva:hypkd6:1",
+          "description": {
+            "en-US": "Current calorie consumption",
+            "zh-CN": "当前热量消耗",
+            "zh-TW": "當前熱量消耗"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            1000000,
+            1
+          ],
+          "unit": "kcal"
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:pedal-speed:000087f5:lcrva:hypkd6:1",
+          "description": {
+            "en-US": "Cadence",
+            "zh-CN": "踏频",
+            "zh-TW": "踏頻"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1000,
+            1
+          ],
+          "unit": "rpm"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:resistance-level:000087f6:lcrva:hypkd6:1",
+          "description": {
+            "en-US": "Resistance level",
+            "zh-CN": "阻力档位",
+            "zh-TW": "阻力檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            1,
+            16,
+            1
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:start:00000065:lcrva:hypkd6:1",
+          "description": {
+            "en-US": "Start",
+            "zh-CN": "启动",
+            "zh-TW": "啟動"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:stop:00000067:lcrva:hypkd6:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:exercise-finished:000087f1:lcrva:hypkd6:1",
+          "description": {
+            "en-US": "Exercise ended",
+            "zh-CN": "运动结束",
+            "zh-TW": "運動結束"
+          },
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

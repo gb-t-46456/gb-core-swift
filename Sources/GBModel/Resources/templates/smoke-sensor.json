@@ -1,0 +1,202 @@
+{
+  "type": "urn:gb-t-46456:device:smoke-sensor:00005330:gb:smoke-sensor:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Smoke sensor",
+    "zh-CN": "烟雾传感器",
+    "zh-TW": "煙霧感測器"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:smoke-sensor:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:smoke-sensor:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:smoke-sensor:00000e00:gb:smoke-sensor:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Smoke sensor",
+        "zh-CN": "烟雾传感器",
+        "zh-TW": "煙霧感測器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:smoke-alarm-status:000061a9:gb:smoke-sensor:1",
+          "description": {
+            "en-US": "Smoke alarm status",
+            "zh-CN": "烟雾告警状态",
+            "zh-TW": "煙霧告警狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Normal",
+                "zh-CN": "正常",
+                "zh-TW": "正常"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Smoke alarm",
+                "zh-CN": "烟雾告警",
+                "zh-TW": "煙霧告警"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Device fault",
+                "zh-CN": "设备故障",
+                "zh-TW": "裝置故障"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Smoke chamber dust accumulation",
+                "zh-CN": "烟室积灰",
+                "zh-TW": "煙室積灰"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:smoke-alarm:000061a9:gb:smoke-sensor:1",
+          "description": {
+            "en-US": "Smoke alarm",
+            "zh-CN": "烟雾告警",
+            "zh-TW": "煙霧告警"
+          },
+          "x-required": true,
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:smoke-alarm-clear:000061aa:gb:smoke-sensor:1",
+          "description": {
+            "en-US": "Smoke alarm cleared",
+            "zh-CN": "烟雾告警解除",
+            "zh-TW": "煙霧告警解除"
+          },
+          "x-required": true,
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:battery:00000005:gb:smoke-sensor:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Battery",
+        "zh-CN": "电池",
+        "zh-TW": "電池"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:battery:0000006a:gb:smoke-sensor:1",
+          "description": {
+            "en-US": "Battery level",
+            "zh-CN": "电池电量",
+            "zh-TW": "電池電量"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:low-battery:000061aa:gb:smoke-sensor:1",
+          "description": {
+            "en-US": "Low battery status",
+            "zh-CN": "低电量状态",
+            "zh-TW": "低電量狀態"
+          },
+          "x-required": false,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Normal",
+                "zh-CN": "正常",
+                "zh-TW": "正常"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Low battery",
+                "zh-CN": "低电量",
+                "zh-TW": "低電量"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

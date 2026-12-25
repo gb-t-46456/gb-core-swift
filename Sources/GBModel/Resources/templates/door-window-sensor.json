@@ -1,0 +1,112 @@
+{
+  "type": "urn:gb-t-46456:device:door-window-sensor:00005343:gb:door-window-sensor:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Door/window magnetic contact switch",
+    "zh-CN": "门窗磁开关",
+    "zh-TW": "門窗磁開關"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:door-window-sensor:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:door-window-sensor:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:door-window-magnetic-switch:00000e05:gb:door-window-sensor:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Door/window magnetic contact switch",
+        "zh-CN": "门窗磁开关",
+        "zh-TW": "門窗磁開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:magnetic-contact-status:0000639d:gb:door-window-sensor:1",
+          "description": {
+            "en-US": "Door/window magnetic switch status",
+            "zh-CN": "门窗磁开关状态",
+            "zh-TW": "門窗磁開關狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:magnetic-contact-alarm:0000639d:gb:door-window-sensor:1",
+          "description": {
+            "en-US": "Door/window magnetic alarm",
+            "zh-CN": "门窗磁告警",
+            "zh-TW": "門窗磁告警"
+          },
+          "x-required": true,
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:magnetic-contact-status:0000639d:gb:door-window-sensor:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

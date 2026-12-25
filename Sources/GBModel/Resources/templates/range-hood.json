@@ -1,0 +1,459 @@
+{
+  "type": "urn:gb-t-46456:device:range-hood:00003343:gb:range-hood:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Range hood",
+    "zh-CN": "吸油烟机",
+    "zh-TW": "吸油煙機"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:range-hood:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:range-hood:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:gb:range-hood:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:gb:range-hood:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:range-hood:00000305:gb:range-hood:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Range hood",
+        "zh-CN": "油烟机",
+        "zh-TW": "油煙機"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:00002581:gb:range-hood:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Working",
+                "zh-CN": "工作中",
+                "zh-TW": "工作中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Delayed power-off in progress",
+                "zh-CN": "延时关机中",
+                "zh-TW": "延時關機中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Fault",
+                "zh-CN": "故障中",
+                "zh-TW": "故障中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:gesture-ctr-status:00002583:gb:range-hood:1",
+          "description": {
+            "en-US": "Gesture control function",
+            "zh-CN": "手势控制功能",
+            "zh-TW": "手勢控制功能"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:delay-status:00002584:gb:range-hood:1",
+          "description": {
+            "en-US": "Delayed power-off function",
+            "zh-CN": "延时关机功能",
+            "zh-TW": "延時關機功能"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:delay-time:00002585:gb:range-hood:1",
+          "description": {
+            "en-US": "Delayed power-off time",
+            "zh-CN": "延时关机时间",
+            "zh-TW": "延時關機時間"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            30,
+            1
+          ],
+          "unit": "min"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:wind-speed:00000306:gb:range-hood:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Wind speed",
+        "zh-CN": "风速",
+        "zh-TW": "風速"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:wind-speed:00002582:gb:range-hood:1",
+          "description": {
+            "en-US": "Wind speed level",
+            "zh-CN": "风速档位",
+            "zh-TW": "風速檔位"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Low speed",
+                "zh-CN": "低速",
+                "zh-TW": "低速"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "High speed",
+                "zh-CN": "高速",
+                "zh-TW": "高速"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Stir-fry",
+                "zh-CN": "爆炒",
+                "zh-TW": "爆炒"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:lighting:00000004:gb:range-hood:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Lighting",
+        "zh-CN": "照明",
+        "zh-TW": "照明"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:light-on-off:0000006e:gb:range-hood:1",
+          "description": {
+            "en-US": "Lighting switch",
+            "zh-CN": "照明开关",
+            "zh-TW": "照明開關"
+          },
+          "x-required": false,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:range-hood-stove-linkage:00000307:gb:range-hood:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Cooker hood-stove linkage",
+        "zh-CN": "烟灶联动",
+        "zh-TW": "煙灶聯動"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:rs-linkage-switch:00002586:gb:range-hood:1",
+          "description": {
+            "en-US": "Cooker hood-stove linkage function switch",
+            "zh-CN": "烟灶联动功能开关",
+            "zh-TW": "煙灶聯動功能開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:rs-linkage-status:00002587:gb:range-hood:1",
+          "description": {
+            "en-US": "Cooker hood-stove linkage binding status",
+            "zh-CN": "烟灶联动绑定状态",
+            "zh-TW": "煙灶聯動繫結狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Not paired",
+                "zh-CN": "未配对",
+                "zh-TW": "未配對"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Paired but not connected",
+                "zh-CN": "已配对未连接",
+                "zh-TW": "已配對未連線"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Paired and connected",
+                "zh-CN": "已配对已连接",
+                "zh-TW": "已配對已連線"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

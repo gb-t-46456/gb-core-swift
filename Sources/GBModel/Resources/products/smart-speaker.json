@@ -1,0 +1,193 @@
+{
+  "type": "urn:gb-t-46456:device:smart-speaker:00006430:zhmbdd:rf17:1",
+  "description": {
+    "en-US": "Smart speaker",
+    "zh-CN": "智能音箱",
+    "zh-TW": "智慧音箱"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:zhmbdd:rf17:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:zhmbdd:rf17:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:playback-control:00001202:zhmbdd:rf17:1",
+      "description": {
+        "en-US": "Playback control",
+        "zh-CN": "播放控制",
+        "zh-TW": "播放控制"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:play-status:00007b0d:zhmbdd:rf17:1",
+          "description": {
+            "en-US": "Playback status",
+            "zh-CN": "播放状态",
+            "zh-TW": "播放狀態"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Play",
+                "zh-CN": "播放",
+                "zh-TW": "播放"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Stop",
+                "zh-CN": "停止",
+                "zh-TW": "停止"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:previous:00007c39:zhmbdd:rf17:1",
+          "description": {
+            "en-US": "Previous track",
+            "zh-CN": "上一首",
+            "zh-TW": "上一首"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:next:00007c3a:zhmbdd:rf17:1",
+          "description": {
+            "en-US": "Next track",
+            "zh-CN": "下一首",
+            "zh-TW": "下一首"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:microphone:00001205:zhmbdd:rf17:1",
+      "description": {
+        "en-US": "Microphone",
+        "zh-CN": "麦克风",
+        "zh-TW": "麥克風"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:microphone-status:00007c39:zhmbdd:rf17:1",
+          "description": {
+            "en-US": "Microphone switch",
+            "zh-CN": "麦克风开关",
+            "zh-TW": "麥克風開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:speaker:0000000a:zhmbdd:rf17:1",
+      "description": {
+        "en-US": "Speaker",
+        "zh-CN": "扬声器",
+        "zh-TW": "揚聲器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:volume:0000006c:zhmbdd:rf17:1",
+          "description": {
+            "en-US": "Volume",
+            "zh-CN": "音量",
+            "zh-TW": "音量"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

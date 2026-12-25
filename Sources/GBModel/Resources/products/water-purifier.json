@@ -1,0 +1,244 @@
+{
+  "type": "urn:gb-t-46456:device:water-purifier:00003434:ospbi:i1sbk9:1",
+  "description": {
+    "en-US": "Water purifier product",
+    "zh-CN": "净水产品",
+    "zh-TW": "淨水產品"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:ospbi:i1sbk9:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:ospbi:i1sbk9:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:water-purifier:00000403:ospbi:i1sbk9:1",
+      "description": {
+        "en-US": "Water purifier product",
+        "zh-CN": "净水产品",
+        "zh-TW": "淨水產品"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:00002ced:ospbi:i1sbk9:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Dispensing water",
+                "zh-CN": "出水中",
+                "zh-TW": "出水中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Producing water",
+                "zh-CN": "制水中",
+                "zh-TW": "制水中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Heating",
+                "zh-CN": "加热中",
+                "zh-TW": "加熱中"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Rinsing",
+                "zh-CN": "冲洗中",
+                "zh-TW": "沖洗中"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Water shortage active",
+                "zh-CN": "缺水中",
+                "zh-TW": "缺水中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:flush-status:00002cf0:ospbi:i1sbk9:1",
+          "description": {
+            "en-US": "Filter cartridge rinse",
+            "zh-CN": "滤芯冲洗",
+            "zh-TW": "濾芯沖洗"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:filter:0000000b:ospbi:i1sbk9:1",
+      "description": {
+        "en-US": "Filter/filter cartridge",
+        "zh-CN": "滤网/滤芯",
+        "zh-TW": "濾網/濾芯"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:filter-life-remained:0000183e:ospbi:i1sbk9:1",
+          "description": {
+            "en-US": "Filter/filter cartridge remaining life",
+            "zh-CN": "滤网/滤芯剩余寿命",
+            "zh-TW": "濾網/濾芯剩餘壽命"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:filter-replace-reset:00001e15:ospbi:i1sbk9:1",
+          "description": {
+            "en-US": "Filter/filter cartridge replacement reset",
+            "zh-CN": "滤网/滤芯更换复位",
+            "zh-TW": "濾網/濾芯更換復位"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:tds-detection:00000404:ospbi:i1sbk9:1",
+      "description": {
+        "en-US": "TDS detection",
+        "zh-CN": "TDS检测",
+        "zh-TW": "TDS檢測"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:purified-tds:00002cee:ospbi:i1sbk9:1",
+          "description": {
+            "en-US": "Outlet water TDS",
+            "zh-CN": "出水TDS",
+            "zh-TW": "出水TDS"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            1000,
+            1
+          ],
+          "unit": "ppm"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:raw-tds:00002cef:ospbi:i1sbk9:1",
+          "description": {
+            "en-US": "Inlet water TDS",
+            "zh-CN": "入水TDS",
+            "zh-TW": "入水TDS"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            3000,
+            1
+          ],
+          "unit": "ppm"
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "type": "urn:gb-t-46456:device:wine-cooler:00003038:grbrg:swvf:1",
+  "description": {
+    "en-US": "Wine cooler",
+    "zh-CN": "葡萄酒冷藏柜",
+    "zh-TW": "葡萄酒冷藏櫃"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:grbrg:swvf:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:grbrg:swvf:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:wine-storage-compartment:00000104:grbrg:swvf:1",
+      "description": {
+        "en-US": "Wine storage compartment",
+        "zh-CN": "储酒间室",
+        "zh-TW": "儲酒間室"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:target-temperature:000013ed:grbrg:swvf:1",
+          "description": {
+            "en-US": "Wine compartment set temperature",
+            "zh-CN": "储酒间室设置温度",
+            "zh-TW": "儲酒間室設定溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            20,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:current-temperature:000013ee:grbrg:swvf:1",
+          "description": {
+            "en-US": "Wine compartment current temperature",
+            "zh-CN": "储酒间室当前温度",
+            "zh-TW": "儲酒間室當前溫度"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            -50,
+            50,
+            1
+          ],
+          "scale": 1,
+          "unit": "℃"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:fault-alert:0000010c:grbrg:swvf:1",
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:000013f0:grbrg:swvf:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Temperature sensor fault",
+                "zh-CN": "温度传感器故障",
+                "zh-TW": "溫度感測器故障"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:chamber-type:000013ef:grbrg:swvf:1",
+          "description": {
+            "en-US": "Wine compartment type",
+            "zh-CN": "储酒间室类型",
+            "zh-TW": "儲酒間室型別"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Not distinguished",
+                "zh-CN": "不区分",
+                "zh-TW": "不區分"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Upper warming zone",
+                "zh-CN": "上温室",
+                "zh-TW": "上溫室"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Middle warming zone",
+                "zh-CN": "中温室",
+                "zh-TW": "中溫室"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Lower warming zone",
+                "zh-CN": "下温室",
+                "zh-TW": "下溫室"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:door-open-overtime:000013ed:grbrg:swvf:1",
+          "description": {
+            "en-US": "Door-open timeout reminder",
+            "zh-CN": "开门超时提醒",
+            "zh-TW": "開門超時提醒"
+          },
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:chamber-type:000013ef:grbrg:swvf:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

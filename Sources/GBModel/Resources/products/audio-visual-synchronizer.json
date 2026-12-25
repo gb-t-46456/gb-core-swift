@@ -1,0 +1,737 @@
+{
+  "type": "urn:gb-t-46456:device:audio-visual-synchronizer:00004c34:jwcu:mabet:1",
+  "description": {
+    "en-US": "Sound, light, and shadow synchronizer product",
+    "zh-CN": "声光影同步器产品",
+    "zh-TW": "聲光影同步器產品"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:jwcu:mabet:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:jwcu:mabet:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:color-cct-light:000007d3:jwcu:mabet:1",
+      "description": {
+        "en-US": "Color light fixture, extended color light",
+        "zh-CN": "彩光灯具 扩展色灯",
+        "zh-TW": "彩光燈具 擴充套件色燈"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:light-on-off:0000006e:jwcu:mabet:1",
+          "description": {
+            "en-US": "Lighting switch",
+            "zh-CN": "照明开关",
+            "zh-TW": "照明開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:brightness:0000006f:jwcu:mabet:1",
+          "description": {
+            "en-US": "Lighting brightness",
+            "zh-CN": "照明亮度",
+            "zh-TW": "照明亮度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            1,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:color-temperature:00003a3e:jwcu:mabet:1",
+          "description": {
+            "en-US": "Color temperature",
+            "zh-CN": "色温",
+            "zh-TW": "色溫"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            2700,
+            5700,
+            1
+          ],
+          "unit": "K"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:color-mode:00004a39:jwcu:mabet:1",
+          "description": {
+            "en-US": "Color mode",
+            "zh-CN": "颜色模式",
+            "zh-TW": "顏色模式"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Hue/Saturation",
+                "zh-CN": "色相/饱和度",
+                "zh-TW": "色相/飽和度"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "X/Y",
+                "zh-CN": "X/Y",
+                "zh-TW": "X/Y"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "RGB",
+                "zh-CN": "RGB",
+                "zh-TW": "RGB"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Color temperature",
+                "zh-CN": "色温",
+                "zh-TW": "色溫"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:light-on-gradient-time:00004a3a:jwcu:mabet:1",
+          "description": {
+            "en-US": "Light-on fade-in duration",
+            "zh-CN": "开灯渐亮时长",
+            "zh-TW": "開燈漸亮時長"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            60000,
+            1
+          ],
+          "scale": 0.1,
+          "unit": "s"
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:light-off-gradient-time:00004a3b:jwcu:mabet:1",
+          "description": {
+            "en-US": "Light fade-out duration",
+            "zh-CN": "关灯渐灭时长",
+            "zh-TW": "關燈漸滅時長"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            60000,
+            1
+          ],
+          "scale": 0.1,
+          "unit": "s"
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:color-xy:00004a3c:jwcu:mabet:1",
+          "description": {
+            "en-US": "Current color XY coordinates",
+            "zh-CN": "当前颜色XY坐标",
+            "zh-TW": "當前顏色XY座標"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            655370000,
+            1
+          ],
+          "unit": "‱"
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:color-rgb:00004a3e:jwcu:mabet:1",
+          "description": {
+            "en-US": "RGB color",
+            "zh-CN": "RGB色彩",
+            "zh-TW": "RGB色彩"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint32",
+          "value-range": [
+            0,
+            16777215,
+            1
+          ]
+        },
+        {
+          "iid": 9,
+          "type": "urn:gb-t-46456:property:hue:00004a3f:jwcu:mabet:1",
+          "description": {
+            "en-US": "Hue",
+            "zh-CN": "色相",
+            "zh-TW": "色相"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            65535,
+            1
+          ]
+        },
+        {
+          "iid": 10,
+          "type": "urn:gb-t-46456:property:saturation:00004a40:jwcu:mabet:1",
+          "description": {
+            "en-US": "Saturation",
+            "zh-CN": "饱和度",
+            "zh-TW": "飽和度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 11,
+          "type": "urn:gb-t-46456:property:trans-time:00000070:jwcu:mabet:1",
+          "description": {
+            "en-US": "Fade duration",
+            "zh-CN": "渐变时长",
+            "zh-TW": "漸變時長"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "scaled16",
+          "value-range": [
+            0,
+            60000,
+            1
+          ],
+          "scale": 0.1,
+          "unit": "s"
+        },
+        {
+          "iid": 12,
+          "type": "urn:gb-t-46456:property:default-power-on-status:00004a42:jwcu:mabet:1",
+          "description": {
+            "en-US": "Default power-on state",
+            "zh-CN": "默认上电状态",
+            "zh-TW": "預設上電狀態"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off at power-on",
+                "zh-CN": "上电关闭",
+                "zh-TW": "上電關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On at power-on",
+                "zh-CN": "上电打开",
+                "zh-TW": "上電開啟"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Power-off memory",
+                "zh-CN": "断电记忆",
+                "zh-TW": "斷電記憶"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 13,
+          "type": "urn:gb-t-46456:property:wall-switch-enabled:00004a43:jwcu:mabet:1",
+          "description": {
+            "en-US": "Wall switch toggle mode enable",
+            "zh-CN": "墙壁开关切换模式使能",
+            "zh-TW": "牆壁開關切換模式使能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:toggle:00000068:jwcu:mabet:1",
+          "description": {
+            "en-US": "On-off state toggle",
+            "zh-CN": "开关状态切换",
+            "zh-TW": "開關狀態切換"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:dev-identify:00004a39:jwcu:mabet:1",
+          "description": {
+            "en-US": "Device identification",
+            "zh-CN": "设备识别",
+            "zh-TW": "裝置識別"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:sound-sync:000007d6:jwcu:mabet:1",
+      "description": {
+        "en-US": "Sound and light synchronizer",
+        "zh-CN": "声光同步器",
+        "zh-TW": "聲光同步器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:sound-sync-status:00004bc9:jwcu:mabet:1",
+          "description": {
+            "en-US": "Sound and light sync function",
+            "zh-CN": "声光同步功能",
+            "zh-TW": "聲光同步功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Close",
+                "zh-CN": "关闭",
+                "zh-TW": "關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Start",
+                "zh-CN": "启动",
+                "zh-TW": "啟動"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:image-sync:000007d8:jwcu:mabet:1",
+      "description": {
+        "en-US": "Light sync device",
+        "zh-CN": "光影同步器",
+        "zh-TW": "光影同步器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:image-sync-status:00004bca:jwcu:mabet:1",
+          "description": {
+            "en-US": "Light sync function",
+            "zh-CN": "光影同步功能",
+            "zh-TW": "光影同步功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Close",
+                "zh-CN": "关闭",
+                "zh-TW": "關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Start",
+                "zh-CN": "启动",
+                "zh-TW": "啟動"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 5,
+      "type": "urn:gb-t-46456:service:sound-image-sync:000007d9:jwcu:mabet:1",
+      "description": {
+        "en-US": "Sound, light, and shadow synchronizer",
+        "zh-CN": "声光影同步器",
+        "zh-TW": "聲光影同步器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:sound-sync-status:00004bc9:jwcu:mabet:1",
+          "description": {
+            "en-US": "Sound and light sync function",
+            "zh-CN": "声光同步功能",
+            "zh-TW": "聲光同步功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Close",
+                "zh-CN": "关闭",
+                "zh-TW": "關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Start",
+                "zh-CN": "启动",
+                "zh-TW": "啟動"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:image-sync-status:00004bca:jwcu:mabet:1",
+          "description": {
+            "en-US": "Light sync function",
+            "zh-CN": "光影同步功能",
+            "zh-TW": "光影同步功能"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Close",
+                "zh-CN": "关闭",
+                "zh-TW": "關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Start",
+                "zh-CN": "启动",
+                "zh-TW": "啟動"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 6,
+      "type": "urn:gb-t-46456:service:fault-alert:000007d7:jwcu:mabet:1",
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:00004a46:jwcu:mabet:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Overvoltage",
+                "zh-CN": "过压",
+                "zh-TW": "過壓"
+              }
+            },
+            {
+              "bit": 1,
+              "description": {
+                "en-US": "Overcurrent",
+                "zh-CN": "过流",
+                "zh-TW": "過流"
+              }
+            },
+            {
+              "bit": 2,
+              "description": {
+                "en-US": "Undervoltage",
+                "zh-CN": "欠压",
+                "zh-TW": "欠壓"
+              }
+            },
+            {
+              "bit": 3,
+              "description": {
+                "en-US": "Undercurrent",
+                "zh-CN": "欠流",
+                "zh-TW": "欠流"
+              }
+            },
+            {
+              "bit": 4,
+              "description": {
+                "en-US": "Overload",
+                "zh-CN": "过载",
+                "zh-TW": "過載"
+              }
+            },
+            {
+              "bit": 5,
+              "description": {
+                "en-US": "Light source open circuit",
+                "zh-CN": "光源开路",
+                "zh-TW": "光源開路"
+              }
+            },
+            {
+              "bit": 6,
+              "description": {
+                "en-US": "Light source short circuit",
+                "zh-CN": "光源短路",
+                "zh-TW": "光源短路"
+              }
+            },
+            {
+              "bit": 7,
+              "description": {
+                "en-US": "Overtemperature",
+                "zh-CN": "过温",
+                "zh-TW": "過溫"
+              }
+            },
+            {
+              "bit": 8,
+              "description": {
+                "en-US": "Internal communication fault",
+                "zh-CN": "内部通信故障",
+                "zh-TW": "內部通訊故障"
+              }
+            },
+            {
+              "bit": 15,
+              "description": {
+                "en-US": "Other fault",
+                "zh-CN": "其他故障",
+                "zh-TW": "其他故障"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

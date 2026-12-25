@@ -1,0 +1,274 @@
+{
+  "type": "urn:gb-t-46456:device:switch-lighting:00000000:gb:switch-lighting:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "On-off lighting product",
+    "zh-CN": "开关照明产品",
+    "zh-TW": "開關照明產品"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:switch-lighting:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:switch-lighting:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off-light:000007d0:gb:switch-lighting:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "On-off light fixture",
+        "zh-CN": "开关灯具",
+        "zh-TW": "開關燈具"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:light-on-off:0000006e:gb:switch-lighting:1",
+          "description": {
+            "en-US": "Lighting switch",
+            "zh-CN": "照明开关",
+            "zh-TW": "照明開關"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:default-power-on-status:00004a42:gb:switch-lighting:1",
+          "description": {
+            "en-US": "Default power-on state",
+            "zh-CN": "默认上电状态",
+            "zh-TW": "預設上電狀態"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off at power-on",
+                "zh-CN": "上电关闭",
+                "zh-TW": "上電關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On at power-on",
+                "zh-CN": "上电打开",
+                "zh-TW": "上電開啟"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Power-off memory",
+                "zh-CN": "断电记忆",
+                "zh-TW": "斷電記憶"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:toggle:00000068:gb:switch-lighting:1",
+          "description": {
+            "en-US": "On-off state toggle",
+            "zh-CN": "开关状态切换",
+            "zh-TW": "開關狀態切換"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:dev-identify:00004a39:gb:switch-lighting:1",
+          "description": {
+            "en-US": "Device identification",
+            "zh-CN": "设备识别",
+            "zh-TW": "裝置識別"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:fault-alert:000007d7:gb:switch-lighting:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:00004a46:gb:switch-lighting:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Overvoltage",
+                "zh-CN": "过压",
+                "zh-TW": "過壓"
+              }
+            },
+            {
+              "bit": 1,
+              "description": {
+                "en-US": "Overcurrent",
+                "zh-CN": "过流",
+                "zh-TW": "過流"
+              }
+            },
+            {
+              "bit": 2,
+              "description": {
+                "en-US": "Undervoltage",
+                "zh-CN": "欠压",
+                "zh-TW": "欠壓"
+              }
+            },
+            {
+              "bit": 3,
+              "description": {
+                "en-US": "Undercurrent",
+                "zh-CN": "欠流",
+                "zh-TW": "欠流"
+              }
+            },
+            {
+              "bit": 4,
+              "description": {
+                "en-US": "Overload",
+                "zh-CN": "过载",
+                "zh-TW": "過載"
+              }
+            },
+            {
+              "bit": 5,
+              "description": {
+                "en-US": "Light source open circuit",
+                "zh-CN": "光源开路",
+                "zh-TW": "光源開路"
+              }
+            },
+            {
+              "bit": 6,
+              "description": {
+                "en-US": "Light source short circuit",
+                "zh-CN": "光源短路",
+                "zh-TW": "光源短路"
+              }
+            },
+            {
+              "bit": 7,
+              "description": {
+                "en-US": "Overtemperature",
+                "zh-CN": "过温",
+                "zh-TW": "過溫"
+              }
+            },
+            {
+              "bit": 8,
+              "description": {
+                "en-US": "Internal communication fault",
+                "zh-CN": "内部通信故障",
+                "zh-TW": "內部通訊故障"
+              }
+            },
+            {
+              "bit": 15,
+              "description": {
+                "en-US": "Other fault",
+                "zh-CN": "其他故障",
+                "zh-TW": "其他故障"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

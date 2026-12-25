@@ -1,0 +1,513 @@
+{
+  "type": "urn:gb-t-46456:device:smart-sofa:00004430:gb:smart-sofa:1",
+  "lifecycle": "released",
+  "description": {
+    "en-US": "Smart sofa",
+    "zh-CN": "智能沙发",
+    "zh-TW": "智慧沙發"
+  },
+  "services": [
+    {
+      "x-required": true,
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:gb:smart-sofa:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "x-required": true,
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:smart-sofa:00000902:gb:smart-sofa:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Smart sofa",
+        "zh-CN": "智能沙发",
+        "zh-TW": "智慧沙發"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:operation-mode:00004395:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Function mode",
+            "zh-CN": "功能模式",
+            "zh-TW": "功能模式"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Close",
+                "zh-CN": "关闭",
+                "zh-TW": "關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Sleep",
+                "zh-CN": "睡眠",
+                "zh-TW": "睡眠"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Zero gravity",
+                "zh-CN": "零重力",
+                "zh-TW": "零重力"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Movie",
+                "zh-CN": "观影",
+                "zh-TW": "觀影"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Reading",
+                "zh-CN": "阅读",
+                "zh-TW": "閱讀"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:back-motor-control:0000426a:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Back control",
+            "zh-CN": "背部控制",
+            "zh-TW": "背部控制"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Rising",
+                "zh-CN": "上升",
+                "zh-TW": "上升"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Falling",
+                "zh-CN": "下降",
+                "zh-TW": "下降"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:back-angle:00004396:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Back angle",
+            "zh-CN": "背部角度",
+            "zh-TW": "背部角度"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:massage-part:00004397:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Massage area",
+            "zh-CN": "按摩部位",
+            "zh-TW": "按摩部位"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Full body",
+                "zh-CN": "全身",
+                "zh-TW": "全身"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Back",
+                "zh-CN": "背部",
+                "zh-TW": "背部"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:massage-strength:0000426f:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Massage intensity",
+            "zh-CN": "按摩强度",
+            "zh-TW": "按摩強度"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:heating-level:00004398:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Heating level",
+            "zh-CN": "加热档位",
+            "zh-TW": "加熱檔位"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Close",
+                "zh-CN": "关闭",
+                "zh-TW": "關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Low",
+                "zh-CN": "低档",
+                "zh-TW": "低檔"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Medium",
+                "zh-CN": "中档",
+                "zh-TW": "中檔"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "High",
+                "zh-CN": "高档",
+                "zh-TW": "高檔"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:wind-level:00004399:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Ventilation level",
+            "zh-CN": "通风档位",
+            "zh-TW": "通風檔位"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Close",
+                "zh-CN": "关闭",
+                "zh-TW": "關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Low",
+                "zh-CN": "低档",
+                "zh-TW": "低檔"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Medium",
+                "zh-CN": "中档",
+                "zh-TW": "中檔"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "High",
+                "zh-CN": "高档",
+                "zh-TW": "高檔"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:wind-mode:0000439a:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Ventilation mode",
+            "zh-CN": "通风模式",
+            "zh-TW": "通風模式"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Blowing",
+                "zh-CN": "吹风",
+                "zh-TW": "吹風"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Air intake",
+                "zh-CN": "吸风",
+                "zh-TW": "吸風"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 9,
+          "type": "urn:gb-t-46456:property:air-bag-ctrl:0000439b:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Airbag control",
+            "zh-CN": "气囊控制",
+            "zh-TW": "氣囊控制"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Stop",
+                "zh-CN": "停止",
+                "zh-TW": "停止"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Inflate",
+                "zh-CN": "充气",
+                "zh-TW": "充氣"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Deflate",
+                "zh-CN": "放气",
+                "zh-TW": "放氣"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 10,
+          "type": "urn:gb-t-46456:property:auto-lumbar-status:0000439d:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Adaptive lumbar support function",
+            "zh-CN": "腰托自适应功能",
+            "zh-TW": "腰託自適應功能"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:return-home-position:00004395:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Return to home position",
+            "zh-CN": "回到初始位置",
+            "zh-TW": "回到初始位置"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:one-touch-deflate:00004396:gb:smart-sofa:1",
+          "description": {
+            "en-US": "One-touch venting",
+            "zh-CN": "一键放气",
+            "zh-TW": "一鍵放氣"
+          },
+          "x-required": true,
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "x-required": true,
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:fault-alert:000008fe:gb:smart-sofa:1",
+      "x-action-addable": false,
+      "x-event-addable": false,
+      "x-property-addable": false,
+      "description": {
+        "en-US": "Faults and alerts",
+        "zh-CN": "故障与提醒",
+        "zh-TW": "故障與提醒"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:err-list:0000439c:gb:smart-sofa:1",
+          "description": {
+            "en-US": "Fault list",
+            "zh-CN": "故障列表",
+            "zh-TW": "故障列表"
+          },
+          "x-required": true,
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bitmask16",
+          "value-list": [
+            {
+              "bit": 0,
+              "description": {
+                "en-US": "Motor fault",
+                "zh-CN": "电机故障",
+                "zh-TW": "電機故障"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "type": "urn:gb-t-46456:device:smart-switch:00006b30:alrhv:ivtm9f:1",
+  "description": {
+    "en-US": "Smart switch",
+    "zh-CN": "智能开关",
+    "zh-TW": "智慧開關"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:alrhv:ivtm9f:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:alrhv:ivtm9f:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:on-off:00000001:alrhv:ivtm9f:1",
+      "description": {
+        "en-US": "On-off",
+        "zh-CN": "开关",
+        "zh-TW": "開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:on:00000065:alrhv:ivtm9f:1",
+          "description": {
+            "en-US": "On-off",
+            "zh-CN": "开关",
+            "zh-TW": "開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:toggle:00000068:alrhv:ivtm9f:1",
+          "description": {
+            "en-US": "On-off state toggle",
+            "zh-CN": "开关状态切换",
+            "zh-TW": "開關狀態切換"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:smart-switch:00001400:alrhv:ivtm9f:1",
+      "description": {
+        "en-US": "Smart switch",
+        "zh-CN": "智能开关",
+        "zh-TW": "智慧開關"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:switch-type:00008e95:alrhv:ivtm9f:1",
+          "description": {
+            "en-US": "On-off mode",
+            "zh-CN": "开关模式",
+            "zh-TW": "開關模式"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Relay switch",
+                "zh-CN": "继电器开关",
+                "zh-TW": "繼電器開關"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Scene switch",
+                "zh-CN": "场景开关",
+                "zh-TW": "場景開關"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:default-power-on-status:00004a42:alrhv:ivtm9f:1",
+          "description": {
+            "en-US": "Default power-on state",
+            "zh-CN": "默认上电状态",
+            "zh-TW": "預設上電狀態"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off at power-on",
+                "zh-CN": "上电关闭",
+                "zh-TW": "上電關閉"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On at power-on",
+                "zh-CN": "上电打开",
+                "zh-TW": "上電開啟"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Power-off memory",
+                "zh-CN": "断电记忆",
+                "zh-TW": "斷電記憶"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:click:00008e95:alrhv:ivtm9f:1",
+          "description": {
+            "en-US": "Single-click event",
+            "zh-CN": "单击事件",
+            "zh-TW": "單擊事件"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:double-click:00008e96:alrhv:ivtm9f:1",
+          "description": {
+            "en-US": "Double-click event",
+            "zh-CN": "双击事件",
+            "zh-TW": "雙擊事件"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:event:long-press:00008e97:alrhv:ivtm9f:1",
+          "description": {
+            "en-US": "Long press event",
+            "zh-CN": "长按事件",
+            "zh-TW": "長按事件"
+          },
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

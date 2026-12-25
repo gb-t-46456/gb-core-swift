@@ -1,0 +1,327 @@
+{
+  "type": "urn:gb-t-46456:device:microwave-oven:00003334:mnghpb:g6zmm:1",
+  "description": {
+    "en-US": "Microwave oven",
+    "zh-CN": "微波炉",
+    "zh-TW": "微波爐"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:mnghpb:g6zmm:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:mnghpb:g6zmm:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:microwave-oven:00000301:mnghpb:g6zmm:1",
+      "description": {
+        "en-US": "Microwave oven",
+        "zh-CN": "微波炉",
+        "zh-TW": "微波爐"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:000023f3:mnghpb:g6zmm:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "In standby",
+                "zh-CN": "待机中",
+                "zh-TW": "待機中"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Cooking",
+                "zh-CN": "烹饪中",
+                "zh-TW": "烹飪中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Paused",
+                "zh-CN": "暂停中",
+                "zh-TW": "暫停中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Cooking complete",
+                "zh-CN": "烹饪完成",
+                "zh-TW": "烹飪完成"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Fault",
+                "zh-CN": "故障中",
+                "zh-TW": "故障中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:power-level:000023f1:mnghpb:g6zmm:1",
+          "description": {
+            "en-US": "Heat level",
+            "zh-CN": "火力档位",
+            "zh-TW": "火力檔位"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "en-US": "High heat",
+                "zh-CN": "高火",
+                "zh-TW": "高火"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Medium-high",
+                "zh-CN": "中高",
+                "zh-TW": "中高"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Medium heat",
+                "zh-CN": "中火",
+                "zh-TW": "中火"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Medium-low",
+                "zh-CN": "中低",
+                "zh-TW": "中低"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "en-US": "Low heat",
+                "zh-CN": "低火",
+                "zh-TW": "低火"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:target-cook-temperature:000023f2:mnghpb:g6zmm:1",
+          "description": {
+            "en-US": "Set cooking temperature",
+            "zh-CN": "设置烹饪温度",
+            "zh-TW": "設定烹飪溫度"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            10
+          ],
+          "unit": "℃"
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:cook-time:000023f4:mnghpb:g6zmm:1",
+          "description": {
+            "en-US": "Set cooking time",
+            "zh-CN": "设置烹饪时间",
+            "zh-TW": "設定烹飪時間"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            10800,
+            5
+          ],
+          "unit": "s"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:start:00000065:mnghpb:g6zmm:1",
+          "description": {
+            "en-US": "Start",
+            "zh-CN": "启动",
+            "zh-TW": "啟動"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:pause:00000066:mnghpb:g6zmm:1",
+          "description": {
+            "en-US": "Pause",
+            "zh-CN": "暂停",
+            "zh-TW": "暫停"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:action:stop:00000067:mnghpb:g6zmm:1",
+          "description": {
+            "en-US": "Stop",
+            "zh-CN": "停止",
+            "zh-TW": "停止"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:action:start-cooking:000023f1:mnghpb:g6zmm:1",
+          "description": {
+            "en-US": "Start cooking program",
+            "zh-CN": "开始烹饪程序",
+            "zh-TW": "開始烹飪程式"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:power-level:000023f1:mnghpb:g6zmm:1",
+              "repeat": [
+                0,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:target-cook-temperature:000023f2:mnghpb:g6zmm:1",
+              "repeat": [
+                0,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:cook-time:000023f4:mnghpb:g6zmm:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:cook-finished:0000238d:mnghpb:g6zmm:1",
+          "description": {
+            "en-US": "Cooking complete",
+            "zh-CN": "烹饪完成",
+            "zh-TW": "烹飪完成"
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:remote-control:00000003:mnghpb:g6zmm:1",
+      "description": {
+        "en-US": "Remote control authorization",
+        "zh-CN": "远程控制授权",
+        "zh-TW": "遠端控制授權"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:remote-control:00000066:mnghpb:g6zmm:1",
+          "description": {
+            "en-US": "Remote control authorization",
+            "zh-CN": "远程控制授权",
+            "zh-TW": "遠端控制授權"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}

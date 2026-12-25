@@ -1,0 +1,670 @@
+{
+  "type": "urn:gb-t-46456:device:litter-box:00003934:igisyx:yepmsn:1",
+  "description": {
+    "en-US": "Litter box",
+    "zh-CN": "猫砂盆",
+    "zh-TW": "貓砂盆"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:gb-t-46456:service:device-info:00000000:igisyx:yepmsn:1",
+      "description": {
+        "en-US": "Product information",
+        "zh-CN": "产品信息",
+        "zh-TW": "產品資訊"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:firm-version:00000005:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Firmware version",
+            "zh-CN": "固件版本号",
+            "zh-TW": "韌體版本號"
+          },
+          "access": [
+            "read"
+          ],
+          "format": "string"
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 2,
+      "type": "urn:gb-t-46456:service:child-lock:00000002:igisyx:yepmsn:1",
+      "description": {
+        "en-US": "Child lock",
+        "zh-CN": "童锁",
+        "zh-TW": "童鎖"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:child-lock-status:00000067:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Child lock",
+            "zh-CN": "童锁",
+            "zh-TW": "童鎖"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Unlock",
+                "zh-CN": "解锁",
+                "zh-TW": "解鎖"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "Lock",
+                "zh-CN": "锁定",
+                "zh-TW": "鎖定"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [],
+      "events": []
+    },
+    {
+      "iid": 3,
+      "type": "urn:gb-t-46456:service:litter-box:00000803:igisyx:yepmsn:1",
+      "description": {
+        "en-US": "Litter box",
+        "zh-CN": "猫砂盆",
+        "zh-TW": "貓砂盆"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:work-status:00003c29:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Work status",
+            "zh-CN": "工作状态",
+            "zh-TW": "工作狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Standby",
+                "zh-CN": "待机",
+                "zh-TW": "待機"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Clearing",
+                "zh-CN": "清理中",
+                "zh-TW": "清理中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Leveling",
+                "zh-CN": "平整中",
+                "zh-TW": "平整中"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Emptying",
+                "zh-CN": "清仓中",
+                "zh-TW": "清倉中"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Paused",
+                "zh-CN": "暂停中",
+                "zh-TW": "暫停中"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:property:litter-remained:00003c2a:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Cat litter remaining",
+            "zh-CN": "猫砂余量",
+            "zh-TW": "貓砂餘量"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:property:auto-clean-status:00003c2b:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Auto cleaning switch",
+            "zh-CN": "自动清理开关",
+            "zh-TW": "自動清理開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:property:waste-bin-status:00003c2c:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Waste bin status",
+            "zh-CN": "集便仓状态",
+            "zh-TW": "集便倉狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:property:deodorization-module-status:00003c2d:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Deodorization module status",
+            "zh-CN": "除臭模块状态",
+            "zh-TW": "除臭模組狀態"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Standby",
+                "zh-CN": "待机",
+                "zh-TW": "待機"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Working",
+                "zh-CN": "工作中",
+                "zh-TW": "工作中"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Consumables exhausted",
+                "zh-CN": "耗材耗尽",
+                "zh-TW": "耗材耗盡"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:gb-t-46456:property:pet-weight:00003c2e:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Pet weight",
+            "zh-CN": "宠物重量",
+            "zh-TW": "寵物重量"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            30000,
+            1
+          ],
+          "unit": "g"
+        },
+        {
+          "iid": 7,
+          "type": "urn:gb-t-46456:property:radar-trigger-distance:00003c2f:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Safety radar trigger distance",
+            "zh-CN": "安全雷达触发距离",
+            "zh-TW": "安全雷達觸發距離"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            200,
+            1
+          ],
+          "unit": "cm"
+        },
+        {
+          "iid": 8,
+          "type": "urn:gb-t-46456:property:delay-clean-time:00003c30:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Delayed cleaning time",
+            "zh-CN": "延时清理时间",
+            "zh-TW": "延時清理時間"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            1,
+            60,
+            1
+          ]
+        },
+        {
+          "iid": 9,
+          "type": "urn:gb-t-46456:property:auto-deodorize-status:00003c31:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Auto odor removal switch",
+            "zh-CN": "自动净味开关",
+            "zh-TW": "自動淨味開關"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "bool",
+          "value-list": [
+            {
+              "value": false,
+              "description": {
+                "en-US": "Off",
+                "zh-CN": "关",
+                "zh-TW": "關"
+              }
+            },
+            {
+              "value": true,
+              "description": {
+                "en-US": "On",
+                "zh-CN": "开",
+                "zh-TW": "開"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 10,
+          "type": "urn:gb-t-46456:property:delay-deodorize-time:00003c32:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Deodorize delay time",
+            "zh-CN": "净味延时时间",
+            "zh-TW": "淨味延時時間"
+          },
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            30,
+            1
+          ]
+        },
+        {
+          "iid": 11,
+          "type": "urn:gb-t-46456:property:litter-action:00003c33:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Control command",
+            "zh-CN": "控制指令",
+            "zh-TW": "控制指令"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "Start",
+                "zh-CN": "启动",
+                "zh-TW": "啟動"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Pause",
+                "zh-CN": "暂停",
+                "zh-TW": "暫停"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Cancel",
+                "zh-CN": "取消",
+                "zh-TW": "取消"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 12,
+          "type": "urn:gb-t-46456:property:safety-braking-reason:00003c34:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Safety braking reason",
+            "zh-CN": "安全制动原因",
+            "zh-TW": "安全制動原因"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "uint8",
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "en-US": "None",
+                "zh-CN": "无",
+                "zh-TW": "無"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "en-US": "Weight trigger",
+                "zh-CN": "重量触发",
+                "zh-TW": "重量觸發"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "en-US": "Infrared trigger",
+                "zh-CN": "红外触发",
+                "zh-TW": "紅外觸發"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "en-US": "Anti-pinch triggered",
+                "zh-CN": "防夹触发",
+                "zh-TW": "防夾觸發"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "en-US": "Radar triggered",
+                "zh-CN": "雷达触发",
+                "zh-TW": "雷達觸發"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 13,
+          "type": "urn:gb-t-46456:property:excretion-duration:00003c35:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Pet toilet duration",
+            "zh-CN": "宠物如厕时长",
+            "zh-TW": "寵物如廁時長"
+          },
+          "access": [
+            "argument"
+          ],
+          "format": "uint16",
+          "value-range": [
+            0,
+            65535,
+            1
+          ],
+          "unit": "s"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:action:immediate-clean:00003c29:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Clean now",
+            "zh-CN": "立即清理",
+            "zh-TW": "立即清理"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:action:flat-litter:00003c2a:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Level cat litter",
+            "zh-CN": "平整猫砂",
+            "zh-TW": "平整貓砂"
+          },
+          "in": [],
+          "out": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:action:empty-litter:00003c2b:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Cat litter cleaning",
+            "zh-CN": "猫砂清理",
+            "zh-TW": "貓砂清理"
+          },
+          "in": [
+            {
+              "type": "urn:gb-t-46456:property:litter-action:00003c33:igisyx:yepmsn:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": []
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:action:filter-replace-reset:00001e15:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Filter/filter cartridge replacement reset",
+            "zh-CN": "滤网/滤芯更换复位",
+            "zh-TW": "濾網/濾芯更換復位"
+          },
+          "in": [],
+          "out": []
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:event:clean-finished:00003c29:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Cleaning task complete",
+            "zh-CN": "清理任务完成",
+            "zh-TW": "清理任務完成"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:gb-t-46456:event:waste-bin-full-alarm:00003c2a:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Waste bin full alarm",
+            "zh-CN": "集便仓满告警",
+            "zh-TW": "集便倉滿告警"
+          },
+          "arguments": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:gb-t-46456:event:pet-entered:00003c2b:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Pet enters",
+            "zh-CN": "宠物进入",
+            "zh-TW": "寵物進入"
+          },
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:pet-weight:00003c2e:igisyx:yepmsn:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:gb-t-46456:event:safety-braking:00003c2c:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Cabin entry safety brake",
+            "zh-CN": "入舱安全制动",
+            "zh-TW": "入艙安全制動"
+          },
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:safety-braking-reason:00003c34:igisyx:yepmsn:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:gb-t-46456:event:pet-excretion-record:00003c2d:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Pet toilet record",
+            "zh-CN": "宠物如厕记录",
+            "zh-TW": "寵物如廁記錄"
+          },
+          "arguments": [
+            {
+              "type": "urn:gb-t-46456:property:excretion-duration:00003c35:igisyx:yepmsn:1",
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "urn:gb-t-46456:property:pet-weight:00003c2e:igisyx:yepmsn:1",
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:gb-t-46456:service:filter:0000000b:igisyx:yepmsn:1",
+      "description": {
+        "en-US": "Filter/filter cartridge",
+        "zh-CN": "滤网/滤芯",
+        "zh-TW": "濾網/濾芯"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:gb-t-46456:property:filter-life-remained:0000183e:igisyx:yepmsn:1",
+          "description": {
+            "en-US": "Filter/filter cartridge remaining life",
+            "zh-CN": "滤网/滤芯剩余寿命",
+            "zh-TW": "濾網/濾芯剩餘壽命"
+          },
+          "access": [
+            "read",
+            "notify"
+          ],
+          "format": "uint8",
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "%"
+        }
+      ],
+      "actions": [],
+      "events": []
+    }
+  ]
+}
