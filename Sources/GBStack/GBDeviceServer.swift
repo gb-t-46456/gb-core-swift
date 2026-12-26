@@ -169,6 +169,10 @@ public final class GBDeviceServer {
     // Callbacks
     public var onLog: ((GBStackLogEntry) -> Void)?
     public var onStateChanged: ((GBDeviceSnapshot) -> Void)?
+    /// NetConfigReq (0x4F) handler, invoked on the server queue for an
+    /// encrypted BLE/SLE session. Return a `GBNetConfigRetCode` raw value;
+    /// report the eventual Wi-Fi result later with `reportNetConfigResult`.
+    var netConfigHandler: ((GBNetConfigRequest, GBPeer) -> UInt8)?
 
     // Queues / environment
     let queue: DispatchQueue
@@ -901,6 +905,10 @@ public final class GBDeviceServer {
                 handleActionInvoke(data: data, context: context)
             case GBOpCode.timedActionInvokeRequest:
                 handleTimedActionInvoke(data: data, context: context)
+            case GBOpCode.netConfigRequest:
+                handleNetConfigRequest(data: data, context: context)
+            case GBOpCode.netConfigResponse, GBOpCode.netConfigResult:
+                log(.debug, "业务", "忽略设备侧响应操作码", String(format: "0x%02X", opcode), peer: context.peer)
             case GBOpCode.sessionReq, GBOpCode.sessionRsp, GBOpCode.sessionFinish:
                 log(.warning, "会话", "加密会话内收到会话建立操作码，忽略", String(format: "0x%02X", opcode), peer: context.peer)
             case GBOpCode.pbkdfParamReq ... GBOpCode.provisionResult:
@@ -938,11 +946,13 @@ public final class GBDeviceServer {
              GBOpCode.propertyReadRequest, GBOpCode.propertyWriteRequest,
              GBOpCode.timedPropertyWriteRequest, GBOpCode.actionInvokeRequest,
              GBOpCode.timedActionInvokeRequest, GBOpCode.sessionClose,
-             GBOpCode.heartbeat, GBOpCode.assocDeleteNotify:
+             GBOpCode.heartbeat, GBOpCode.assocDeleteNotify,
+             GBOpCode.netConfigRequest:
             log(.warning, "安全", "该操作码需要已建立的加密会话，忽略", String(format: "0x%02X", opcode), peer: context.peer)
         case GBOpCode.pbkdfParamResp, GBOpCode.pake2, GBOpCode.pakeResult,
              GBOpCode.attestResp, GBOpCode.provisionResult, GBOpCode.sessionRsp,
-             GBOpCode.assocQueryResponse, GBOpCode.assocDeleteResponse:
+             GBOpCode.assocQueryResponse, GBOpCode.assocDeleteResponse,
+             GBOpCode.netConfigResponse, GBOpCode.netConfigResult:
             log(.debug, "安全", "忽略设备侧响应操作码", String(format: "0x%02X", opcode), peer: context.peer)
         case GBOpCode.propertyReadResponse, GBOpCode.propertyWriteResponse,
              GBOpCode.actionInvokeResponse, GBOpCode.propertyReport, GBOpCode.eventReport:

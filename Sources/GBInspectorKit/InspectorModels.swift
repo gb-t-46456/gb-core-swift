@@ -30,6 +30,9 @@ public enum GBProtocolNames {
         case GBOpCode.sessionFinish: return "0x48 SessionFinish"
         case GBOpCode.sessionClose: return "0x49 SessionClose"
         case GBOpCode.heartbeat: return "0x4A Heartbeat"
+        case GBOpCode.netConfigRequest: return "0x4F NetConfigReq"
+        case GBOpCode.netConfigResponse: return "0x50 NetConfigResp"
+        case GBOpCode.netConfigResult: return "0x51 NetConfigResult"
         case GBOpCode.propertyReadRequest: return "0x58 PropertyReadRequest"
         case GBOpCode.propertyReadResponse: return "0x59 PropertyReadResponse"
         case GBOpCode.propertyWriteRequest: return "0x5A PropertyWriteRequest"
@@ -144,6 +147,21 @@ public enum GBProtocolNames {
         case 14: return "EXPIRED"
         case 15: return "USER_CLOSE"
         case 16: return "BUSY"
+        default: return "UNKNOWN(\(code))"
+        }
+    }
+
+    public static func netConfigRetCode(_ code: UInt8) -> String {
+        switch code {
+        case 0: return "SUCCESS"
+        case 11: return "BAND_UNSUPPORTED"
+        case 12: return "SCAN_NAME_NOT_FOUND"
+        case 13: return "SCAN_UNKNOWN"
+        case 14: return "ASSOC_UNREACHABLE"
+        case 15: return "ASSOC_AUTH_FAIL"
+        case 16: return "ASSOC_UNKNOWN"
+        case 17: return "DHCP_TIMEOUT"
+        case 18: return "DHCP_UNKNOWN"
         default: return "UNKNOWN(\(code))"
         }
     }
@@ -296,6 +314,8 @@ public struct GBSessionInfo: Equatable, Sendable {
     public var rxMsgID: UInt32
     public var utc: UInt32
     public var establishedAt: Date
+    /// MIC length of encrypted session frames: 8 on IP bearers, 4 on BLE/SLE.
+    public var micLength: Int = GBSessionCodec.ipMICLength
 }
 
 // MARK: - Business models
@@ -392,6 +412,18 @@ public struct GBACLDeleteNotification: Equatable, Sendable {
     public var receivedAt: Date
 }
 
+// MARK: - NetConfig
+
+public struct GBNetConfigProvisioningResult: Equatable, Sendable {
+    public var response: GBNetConfigResponse
+    public var result: GBNetConfigResult?
+
+    public init(response: GBNetConfigResponse, result: GBNetConfigResult? = nil) {
+        self.response = response
+        self.result = result
+    }
+}
+
 // MARK: - Local model query
 
 public struct GBModelQueryResult: Equatable, Sendable {
@@ -460,6 +492,7 @@ public enum InspectorError: Error, LocalizedError, Equatable, CustomStringConver
     case crypto(String)
     case encoding(String)
     case modelTransfer(String)
+    case netConfig(code: UInt8)
     case cancelled
 
     public var errorDescription: String? { description }
@@ -485,6 +518,8 @@ public enum InspectorError: Error, LocalizedError, Equatable, CustomStringConver
         case .crypto(let reason): return "Crypto error: \(reason)"
         case .encoding(let reason): return "Encoding error: \(reason)"
         case .modelTransfer(let reason): return "Model transfer error: \(reason)"
+        case .netConfig(let code):
+            return "NetConfig failed: \(GBProtocolNames.netConfigRetCode(code)) (\(code))"
         case .cancelled: return "Operation cancelled"
         }
     }

@@ -64,7 +64,9 @@ public final class GBReliableTransport {
         var deadline: TimeInterval
     }
 
-    public let configuration: Configuration
+    /// Transport parameters. `mss` may be updated for non-IP bearers once the
+    /// link MTU is negotiated (Part 1 §7.1.5: BLE/SLE MSS = ATT_MTU - 7).
+    public private(set) var configuration: Configuration
     public let sendRaw: (Data) -> Void
     public var onMessage: ((Data) -> Void)?
     public var onEvent: ((GBTransportEvent) -> Void)?
@@ -108,6 +110,13 @@ public final class GBReliableTransport {
         self.randomBytes = randomBytes
         self.sendRaw = sendRaw
         self.currentRTO = configuration.initialRetransmitTimeout
+    }
+
+    /// Updates the application-layer MSS used for fragmentation and
+    /// unreliable-frame sizing. Intended to be called before parameter sync
+    /// (or after the BLE/SLE link negotiates a new ATT MTU / MTU).
+    public func setMSS(_ mss: Int) {
+        configuration.mss = max(1, mss)
     }
 
     public var localParams: GBTransportParams {

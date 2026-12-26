@@ -1,6 +1,12 @@
 import Foundation
 import GBDeviceCoreKit
 
+/// Bearer currently used by the inspector client.
+public enum InspectorTransportKind: String, Equatable, Sendable {
+    case udp
+    case ble
+}
+
 /// Point-in-time view of the controller's connection, transport and session
 /// state, safe to render from the UI.
 public struct GBInspectorSnapshot: Equatable, Sendable {
@@ -13,6 +19,10 @@ public struct GBInspectorSnapshot: Equatable, Sendable {
     public var session: GBSessionInfo?
     public var ltkHex: String?
     public var ltkIDHex: String?
+    public var transportKind: InspectorTransportKind = .udp
+    public var bleIdentifier: String?
+    public var attMTU: UInt16?
+    public var mss: Int?
 
     public init(
         state: InspectorConnectionState = .idle,
@@ -23,7 +33,11 @@ public struct GBInspectorSnapshot: Equatable, Sendable {
         controllerDIDHex: String = "",
         session: GBSessionInfo? = nil,
         ltkHex: String? = nil,
-        ltkIDHex: String? = nil
+        ltkIDHex: String? = nil,
+        transportKind: InspectorTransportKind = .udp,
+        bleIdentifier: String? = nil,
+        attMTU: UInt16? = nil,
+        mss: Int? = nil
     ) {
         self.state = state
         self.peer = peer
@@ -34,6 +48,10 @@ public struct GBInspectorSnapshot: Equatable, Sendable {
         self.session = session
         self.ltkHex = ltkHex
         self.ltkIDHex = ltkIDHex
+        self.transportKind = transportKind
+        self.bleIdentifier = bleIdentifier
+        self.attMTU = attMTU
+        self.mss = mss
     }
 }
 
@@ -69,9 +87,11 @@ public final class GBInspectorClient: @unchecked Sendable {
     private var deviceDIDData: Data?
     private var peer: GBPeer?
     private var udp: GBUDPTransport?
+    private var bleLink: BLELink?
     private var transport: GBReliableTransport?
     private var timer: DispatchSourceTimer?
     private var localPortValue: UInt16?
+    private var netConfigResultBuffer: GBNetConfigResult?
 
     private var connectingToken: UUID?
     private var connectContinuation: CheckedContinuation<Void, Error>?
@@ -154,6 +174,90 @@ public final class GBInspectorClient: @unchecked Sendable {
                 }
                 self.beginConnectLocked(host: host, port: port, did: did, continuation: continuation)
             }
+        }
+    }
+
+    /// Connects to a BLE peripheral by its CoreBluetooth identifier, using
+    /// already-connected GATT characteristics to exchange complete transport
+    /// frames. `attMTU` is the negotiated ATT MTU; the application MSS is
+    /// `max(23, attMTU) - 7`.
+    public func connectBLE(
+        identifier: String,
+        attMTU: UInt16,
+        deviceDIDHex: String? = nil,
+        send: @escaping (Data) -> Void
+    ) async throws {
+        let trimmed = identifier.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            throw InspectorError.encoding("BLE identifier must not be empty")
+        }
+        let did: Data?
+        if let deviceDIDHex, !deviceDIDHex.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            let cleaned = deviceDIDHex.filter { !$0.isWhitespace }
+            guard let parsed = Data(hex: cleaned), parsed.count == 11 else {
+                throw InspectorError.encoding("Device DID must be 22 hex characters (11 bytes)")
+            }
+            did = parsed
+        } else {
+            did = nil
+        }
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            queue.async { [weak self] in
+                guard let self else {
+                    continuation.resume(throwing: InspectorError.cancelled)
+                    return
+                }
+                self.beginConnectBLELocked(
+                    identifier: trimmed,
+                    attMTU: attMTU,
+                    did: did,
+                    send: send,
+                    continuation: continuation
+                )
+            }
+        }
+    }
+
+    /// Updates the BLE ATT MTU after GATT connection setup or a CoreBluetooth
+    /// MTU change notification, adjusting the transport MSS accordingly.
+    public func updateBLEAttMTU(_ attMTU: UInt16) {
+        performOnQueue {
+            guard var link = bleLink else { return }
+            link.attMTU = attMTU
+            bleLink = link
+            let effective = GBStackConstants.bleEffectiveAttMTU(attMTU)
+            let mss = GBStackConstants.bleMSS(forAttMTU: attMTU)
+            if let transport, transport.configuration.mss != mss {
+                transport.setMSS(mss)
+                log(
+                    .info,
+                    .transport,
+                    "Updated BLE transport MSS",
+                    "attMTU=\(effective) mss=\(mss) peer=\(peer?.description ?? "-")",
+                    direction: .local
+                )
+            }
+            notifyStateChangeLocked()
+        }
+    }
+
+    /// Feeds one complete transport frame received as a GATT notification on
+    /// characteristic 0xFFF1 into the controller.
+    public func handleBLEFrame(_ data: Data) {
+        queue.async { [weak self] in
+            guard let self else { return }
+            guard self.transport != nil, let peer = self.peer, peer.isBLE else {
+                self.log(
+                    .debug,
+                    .transport,
+                    "Drop RX BLE frame (no BLE transport)",
+                    "bytes=\(data.count)",
+                    direction: .rx,
+                    hex: data
+                )
+                return
+            }
+            self.receiveDatagramLocked(data, from: peer)
         }
     }
 
@@ -820,11 +924,15 @@ public final class GBInspectorClient: @unchecked Sendable {
                     continuation.resume(throwing: error)
                     return
                 }
+                let micLength = (self.peer?.isNonIP == true)
+                    ? GBSessionCodec.nonIPMICLength
+                    : GBSessionCodec.ipMICLength
                 let sessionCipher = GBSessionCipher(
                     sessionKey: sk,
                     localSessionID: localSessionID,
                     peerSessionID: dSessionID,
-                    localDirection: 0
+                    localDirection: 0,
+                    micLength: micLength
                 )
                 self.cipher = sessionCipher
                 self.txMsgID = 1
@@ -838,21 +946,22 @@ public final class GBInspectorClient: @unchecked Sendable {
                     txMsgID: 1,
                     rxMsgID: 0,
                     utc: resolvedUTC,
-                    establishedAt: Date()
+                    establishedAt: Date(),
+                    micLength: micLength
                 )
                 self.sessionInfo = established
                 self.log(
                     .info,
                     .session,
                     "Session established",
-                    "controllerSessionID=\(localSessionID)(0x\(String(format: "%04X", localSessionID))) deviceSessionID=\(dSessionID)(0x\(String(format: "%04X", dSessionID))) ltkID=\(ltkID.hexString) txMsgID=1 rxMsgID=0 utc=\(resolvedUTC) deviceDID=\(did.hexString)",
+                    "controllerSessionID=\(localSessionID)(0x\(String(format: "%04X", localSessionID))) deviceSessionID=\(dSessionID)(0x\(String(format: "%04X", dSessionID))) ltkID=\(ltkID.hexString) txMsgID=1 rxMsgID=0 utc=\(resolvedUTC) deviceDID=\(did.hexString) micLength=\(micLength)",
                     direction: .local
                 )
                 self.log(
                     .debug,
                     .crypto,
                     "Session keys installed",
-                    "sessionKey(sk)=\(sk.hexString) obfuscationKey=\(sessionCipher.obfuscationKey.hexString) localDirection=0 peerDirection=1",
+                    "sessionKey(sk)=\(sk.hexString) obfuscationKey=\(sessionCipher.obfuscationKey.hexString) localDirection=0 peerDirection=1 micLength=\(micLength)",
                     direction: .local,
                     hex: keyMaterial
                 )
@@ -902,6 +1011,108 @@ public final class GBInspectorClient: @unchecked Sendable {
                 }
             }
         }
+    }
+
+    // MARK: NetConfig provisioning (BLE/SLE)
+
+    /// Sends NetConfigReq (0x4F) over the active encrypted session and waits
+    /// for NetConfigResp (0x50).
+    public func requestNetConfig(
+        _ request: GBNetConfigRequest,
+        timeout: TimeInterval = GBStackConstants.netConfigResponseTimeout
+    ) async throws -> GBNetConfigResponse {
+        let encoded: Data
+        do {
+            encoded = try request.encode()
+        } catch {
+            throw InspectorError.encoding("NetConfigReq: \(error)")
+        }
+        performOnQueue {
+            netConfigResultBuffer = nil
+        }
+        let body = try await requestEncrypted(
+            opcode: GBOpCode.netConfigRequest,
+            data: encoded,
+            expected: GBOpCode.netConfigResponse,
+            expectedName: "NetConfigResp",
+            timeout: timeout
+        )
+        let response: GBNetConfigResponse
+        do {
+            response = try GBNetConfigResponse.decode(body)
+        } catch {
+            log(.error, .business, "NetConfigResp parse failed", "\(error)", direction: .rx, opcode: GBOpCode.netConfigResponse, hex: body)
+            throw InspectorError.invalidResponse("NetConfigResp: \(error)")
+        }
+        log(
+            response.isSuccess ? .info : .warning,
+            .business,
+            "NetConfigResp decoded",
+            "RetCode=\(response.retCode) \(GBProtocolNames.netConfigRetCode(response.retCode)) StatusReport=\(response.statusReport ? 1 : 0) ssid=\(request.ssidString)",
+            direction: .local,
+            opcode: GBOpCode.netConfigResponse,
+            hex: body
+        )
+        return response
+    }
+
+    /// Waits for an encrypted NetConfigResult (0x51) from the device. Results
+    /// that arrived before this call are buffered and returned immediately.
+    public func waitForNetConfigResult(
+        timeout: TimeInterval = GBStackConstants.netConfigResultTimeout
+    ) async throws -> GBNetConfigResult {
+        let body: Data = try await withCheckedThrowingContinuation { continuation in
+            queue.async { [weak self] in
+                guard let self else {
+                    continuation.resume(throwing: InspectorError.cancelled)
+                    return
+                }
+                if let buffered = self.netConfigResultBuffer {
+                    self.netConfigResultBuffer = nil
+                    continuation.resume(returning: buffered.encode())
+                    return
+                }
+                _ = self.addWaiterLocked(
+                    requestOpcode: GBOpCode.netConfigRequest,
+                    expectedOpcode: GBOpCode.netConfigResult,
+                    expectedName: "NetConfigResult",
+                    timeout: timeout,
+                    continuation: continuation
+                )
+            }
+        }
+        let result: GBNetConfigResult
+        do {
+            result = try GBNetConfigResult.decode(body)
+        } catch {
+            throw InspectorError.invalidResponse("NetConfigResult: \(error)")
+        }
+        return result
+    }
+
+    /// Complete BLE/SLE NetConfig provisioning flow:
+    /// NetConfigReq → NetConfigResp; when StatusReport=1 waits up to
+    /// `resultTimeout` for NetConfigResult (0x51). Throws
+    /// `InspectorError.netConfig(code:)` when either RetCode or StatusCode is
+    /// non-zero. When StatusReport=0 the caller disconnects BLE and confirms
+    /// via LAN mDNS discovery.
+    public func configureNetwork(
+        _ request: GBNetConfigRequest,
+        responseTimeout: TimeInterval = GBStackConstants.netConfigResponseTimeout,
+        resultTimeout: TimeInterval = GBStackConstants.netConfigResultTimeout
+    ) async throws -> GBNetConfigProvisioningResult {
+        let response = try await requestNetConfig(request, timeout: responseTimeout)
+        guard response.isSuccess else {
+            throw InspectorError.netConfig(code: response.retCode)
+        }
+        if response.statusReport {
+            let result = try await waitForNetConfigResult(timeout: resultTimeout)
+            guard result.isSuccess else {
+                throw InspectorError.netConfig(code: result.statusCode)
+            }
+            return GBNetConfigProvisioningResult(response: response, result: result)
+        }
+        return GBNetConfigProvisioningResult(response: response, result: nil)
     }
 
     // MARK: Business operations
@@ -1145,6 +1356,47 @@ public final class GBInspectorClient: @unchecked Sendable {
         }
     }
 
+    private func beginConnectBLELocked(
+        identifier: String,
+        attMTU: UInt16,
+        did: Data?,
+        send: @escaping (Data) -> Void,
+        continuation: CheckedContinuation<Void, Error>
+    ) {
+        if let previous = connectContinuation {
+            connectContinuation = nil
+            connectingToken = nil
+            previous.resume(throwing: InspectorError.cancelled)
+        }
+        teardownLocked(failWaitersWith: .cancelled)
+        deviceDIDData = did
+        peer = GBPeer(bleIdentifier: identifier)
+        let effectiveMTU = GBStackConstants.bleEffectiveAttMTU(attMTU)
+        let mss = GBStackConstants.bleMSS(forAttMTU: attMTU)
+        bleLink = BLELink(identifier: identifier, attMTU: attMTU, send: send)
+        let token = UUID()
+        connectingToken = token
+        connectContinuation = continuation
+        log(
+            .info,
+            .system,
+            "Connect requested",
+            "peer=\(identifier) deviceDID=\(did?.hexString ?? "(unknown)") controllerDID=\(controllerDIDData.hexString) transportMode=BLE attMTU=\(effectiveMTU) mss=\(mss)",
+            direction: .local
+        )
+        notifyStateChangeLocked()
+        localPortValue = nil
+        createTransportLocked(mssOverride: mss)
+        startTimerLocked()
+        transport?.initiateSync()
+
+        queue.asyncAfter(deadline: .now() + connectTimeout) { [weak self] in
+            guard let self, self.connectingToken == token, self.connectContinuation != nil else { return }
+            self.log(.error, .system, "BLE transport sync timed out", "peer=\(identifier) timeout=\(self.connectTimeout)s")
+            self.finishConnectLocked(.failure(InspectorError.timeout("BLE transport sync")))
+        }
+    }
+
     private func handleUDPStateLocked(_ state: GBUDPTransport.State) {
         switch state {
         case .idle:
@@ -1165,9 +1417,13 @@ public final class GBInspectorClient: @unchecked Sendable {
         }
     }
 
-    private func createTransportLocked() {
+    private func createTransportLocked(mssOverride: Int? = nil) {
+        var configuration = transportConfiguration
+        if let mssOverride {
+            configuration.mss = max(1, mssOverride)
+        }
         let transport = GBReliableTransport(
-            configuration: transportConfiguration,
+            configuration: configuration,
             clock: { ProcessInfo.processInfo.systemUptime },
             sendRaw: { [weak self] data in
                 self?.transmitRawLocked(data)
@@ -1184,7 +1440,7 @@ public final class GBInspectorClient: @unchecked Sendable {
             .info,
             .transport,
             "Reliable transport created",
-            "mss=\(transportConfiguration.mss) txWindow=\(transportConfiguration.txWindow) maxRxBuf=\(transportConfiguration.maxRxBuf) initialRTO=\(transportConfiguration.initialRetransmitTimeout)s delayedAck=\(transportConfiguration.delayedAckInterval)s maxRetransmits=\(transportConfiguration.maxRetransmits)"
+            "mss=\(configuration.mss) txWindow=\(configuration.txWindow) maxRxBuf=\(configuration.maxRxBuf) initialRTO=\(configuration.initialRetransmitTimeout)s delayedAck=\(configuration.delayedAckInterval)s maxRetransmits=\(configuration.maxRetransmits)"
         )
     }
 
@@ -1212,9 +1468,11 @@ public final class GBInspectorClient: @unchecked Sendable {
         transport?.onEvent = nil
         transport = nil
         localPortValue = nil
+        bleLink = nil
         peer = nil
         cipher = nil
         sessionInfo = nil
+        netConfigResultBuffer = nil
         txMsgID = 1
         rxMsgID = 0
         hasAssociated = false
@@ -1253,7 +1511,9 @@ public final class GBInspectorClient: @unchecked Sendable {
     private func transmitRawLocked(_ data: Data) {
         guard let peer else { return }
         logTransportFrame(direction: .tx, data: data, peer: peer)
-        if let customSendDatagram {
+        if let bleLink {
+            bleLink.send(data)
+        } else if let customSendDatagram {
             customSendDatagram(data, peer)
         } else {
             udp?.send(data, to: peer)
@@ -1303,7 +1563,7 @@ public final class GBInspectorClient: @unchecked Sendable {
         log(
             level,
             .transport,
-            "\(prefix) datagram",
+            "\(prefix) \(peer.isBLE ? "BLE frame" : "datagram")",
             "\(descriptor) bytes=\(data.count)",
             direction: direction,
             peer: peer.description,
@@ -1570,8 +1830,38 @@ public final class GBInspectorClient: @unchecked Sendable {
             onSessionClosed?(reason)
         case GBOpCode.heartbeat:
             log(.debug, .session, "Heartbeat acknowledged/echoed by device", "\(body.count) B", direction: .rx, opcode: opcode, peer: endpoint)
+        case GBOpCode.netConfigResult:
+            handleNetConfigResultLocked(body, endpoint: endpoint)
         default:
             log(.warning, .system, "Unhandled response/notification", "\(GBProtocolNames.opcode(opcode)) \(body.count) B", direction: .rx, opcode: opcode, peer: endpoint, hex: body)
+        }
+    }
+
+    private func handleNetConfigResultLocked(_ body: Data, endpoint: String) {
+        do {
+            let result = try GBNetConfigResult.decode(body)
+            netConfigResultBuffer = result
+            log(
+                result.isSuccess ? .info : .warning,
+                .business,
+                "NetConfigResult received",
+                "StatusCode=\(result.statusCode) \(GBProtocolNames.netConfigRetCode(result.statusCode))",
+                direction: .rx,
+                opcode: GBOpCode.netConfigResult,
+                peer: endpoint,
+                hex: body
+            )
+        } catch {
+            log(
+                .warning,
+                .business,
+                "NetConfigResult parse failed",
+                "\(error)",
+                direction: .rx,
+                opcode: GBOpCode.netConfigResult,
+                peer: endpoint,
+                hex: body
+            )
         }
     }
 
@@ -1907,7 +2197,11 @@ public final class GBInspectorClient: @unchecked Sendable {
             controllerDIDHex: controllerDIDData.hexString,
             session: currentSession,
             ltkHex: storedLTK?.hexString,
-            ltkIDHex: storedLTKID?.hexString
+            ltkIDHex: storedLTKID?.hexString,
+            transportKind: bleLink != nil ? .ble : .udp,
+            bleIdentifier: bleLink?.identifier,
+            attMTU: bleLink.map { GBStackConstants.bleEffectiveAttMTU($0.attMTU) },
+            mss: transport?.configuration.mss
         )
     }
 
@@ -2180,6 +2474,8 @@ public final class GBInspectorClient: @unchecked Sendable {
             return .acl
         case GBOpCode.sessionReq...GBOpCode.heartbeat:
             return .session
+        case GBOpCode.netConfigRequest...GBOpCode.netConfigResult:
+            return .business
         default:
             return .business
         }
@@ -2209,6 +2505,26 @@ public final class GBInspectorClient: @unchecked Sendable {
                 return "\(body.count) B txid=\(body[0]) retCode=\(GBProtocolNames.businessRetCode(body[1]))"
             }
             return "\(body.count) B"
+        case GBOpCode.netConfigRequest:
+            if let request = try? GBNetConfigRequest.decode(body) {
+                var parts = ["ssid=\(request.ssidString)", "passwordLength=\(request.password.count)"]
+                if let country = request.country { parts.append("country=\(country)") }
+                if let bssid = request.bssid { parts.append("bssid=\(bssid.hexString)") }
+                if let channel = request.channel { parts.append("channel=\(channel)") }
+                if let vendor = request.vendorData { parts.append("vendor=\(vendor.hexString)") }
+                return "\(body.count) B " + parts.joined(separator: " ")
+            }
+            return "\(body.count) B malformed NetConfigReq"
+        case GBOpCode.netConfigResponse:
+            if let response = try? GBNetConfigResponse.decode(body) {
+                return "\(body.count) B retCode=\(response.retCode) \(GBProtocolNames.netConfigRetCode(response.retCode)) statusReport=\(response.statusReport ? 1 : 0)"
+            }
+            return "\(body.count) B malformed NetConfigResp"
+        case GBOpCode.netConfigResult:
+            if let result = try? GBNetConfigResult.decode(body) {
+                return "\(body.count) B statusCode=\(result.statusCode) \(GBProtocolNames.netConfigRetCode(result.statusCode))"
+            }
+            return "\(body.count) B malformed NetConfigResult"
         default:
             return "\(body.count) B"
         }
@@ -2305,6 +2621,12 @@ public final class GBInspectorClient: @unchecked Sendable {
     }
 
     // MARK: Supporting types
+
+    private struct BLELink {
+        let identifier: String
+        var attMTU: UInt16
+        let send: (Data) -> Void
+    }
 
     private final class Waiter {
         let id = UUID()

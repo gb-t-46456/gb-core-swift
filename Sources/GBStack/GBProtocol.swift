@@ -34,6 +34,11 @@ public enum GBOpCode {
     public static let sessionClose: UInt8 = 0x49
     public static let heartbeat: UInt8 = 0x4A
 
+    // Network configuration provisioning over BLE/SLE (inside an encrypted session)
+    public static let netConfigRequest: UInt8 = 0x4F
+    public static let netConfigResponse: UInt8 = 0x50
+    public static let netConfigResult: UInt8 = 0x51
+
     // Business interaction (inside an encrypted session)
     public static let propertyReadRequest: UInt8 = 0x58
     public static let propertyReadResponse: UInt8 = 0x59
@@ -154,6 +159,19 @@ public enum GBPasscodeSource: UInt8, CaseIterable, Sendable {
     }
 }
 
+/// NetConfig RetCode / StatusCode values (§8.10.1).
+public enum GBNetConfigRetCode: UInt8, CaseIterable, Sendable, Equatable {
+    case success = 0
+    case bandUnsupported = 11
+    case scanNameNotFound = 12
+    case scanUnknown = 13
+    case assocUnreachable = 14
+    case assocAuthFail = 15
+    case assocUnknown = 16
+    case dhcpTimeout = 17
+    case dhcpUnknown = 18
+}
+
 /// Model storage form (table 8-2-7).
 public enum GBModelStorageType: UInt8, CaseIterable, Sendable {
     case local = 0
@@ -167,6 +185,19 @@ public enum GBStackConstants {
     public static let maxSessionLifetime: TimeInterval = 7 * 24 * 60 * 60
     public static let sessionNegotiationTimeout: TimeInterval = 5
     public static let pakePhaseTimeout: TimeInterval = 30
+    /// Controller waits for NetConfigResp / NetConfigResult (§8.10.4).
+    public static let netConfigResponseTimeout: TimeInterval = 5
+    public static let netConfigResultTimeout: TimeInterval = 300
+    /// BLE/SLE transport framing overhead over ATT: the application MSS is
+    /// `ATT_MTU - 7` (Part 1 §7.1.5 table 7-1-13) and the minimum ATT MTU is 23.
+    public static let bleMinimumAttMTU: UInt16 = 23
+    public static let bleFramingOverhead = 7
+    public static func bleEffectiveAttMTU(_ attMTU: UInt16) -> UInt16 {
+        max(attMTU, bleMinimumAttMTU)
+    }
+    public static func bleMSS(forAttMTU attMTU: UInt16) -> Int {
+        Int(bleEffectiveAttMTU(attMTU)) - bleFramingOverhead
+    }
     public static let defaultMaxModelSize = 512 * 1024
     public static let specialCtrID = Data([0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF])
     public static let aclPermissionRead: UInt8 = 1

@@ -171,6 +171,35 @@ final class GBTransportTests: XCTestCase {
         XCTAssertEqual(clientOpened.payload, Data("ok".utf8))
     }
 
+    func testSessionCipherNonIPFourByteMIC() throws {
+        let key = Data(repeating: 0x22, count: 16)
+        let client = GBSessionCipher(sessionKey: key, localSessionID: 0x1111, peerSessionID: 0x2222, localDirection: 0, micLength: GBSessionCodec.nonIPMICLength)
+        let device = GBSessionCipher(sessionKey: key, localSessionID: 0x2222, peerSessionID: 0x1111, localDirection: 1, micLength: GBSessionCodec.nonIPMICLength)
+        XCTAssertEqual(client.micLength, 4)
+        XCTAssertEqual(device.micLength, 4)
+        var flag = GBSessionFlag()
+        flag.insert(.hasSrcDID)
+        flag.insert(.hasDstDID)
+        let srcDID = Data(repeating: 0x01, count: 11)
+        let dstDID = Data(repeating: 0x02, count: 11)
+        let payload = Data("ble payload".utf8)
+        let wire = try client.seal(plaintext: payload, msgID: 1, flag: flag, srcDID: srcDID, dstDID: dstDID)
+        let envelope = try GBSessionCodec.parseEncryptedEnvelope(wire)
+        // Wire size compared with the 8-byte MIC layout: header + ciphertext + 4-byte MIC.
+        let opened = try device.open(wire)
+        XCTAssertEqual(opened.payload, payload)
+        XCTAssertEqual(envelope.sessionID, 0x2222)
+
+        let eightByte = GBSessionCipher(sessionKey: key, localSessionID: 0x1111, peerSessionID: 0x2222, localDirection: 0)
+        let wire8 = try eightByte.seal(plaintext: payload, msgID: 1, flag: flag, srcDID: srcDID, dstDID: dstDID)
+        XCTAssertEqual(wire.count + 4, wire8.count)
+
+        // MIC length mismatch must fail authentication.
+        let device8 = GBSessionCipher(sessionKey: key, localSessionID: 0x2222, peerSessionID: 0x1111, localDirection: 1)
+        XCTAssertThrowsError(try device8.open(wire))
+        XCTAssertThrowsError(try device.open(wire8))
+    }
+
     func testSessionPlainCodecRejectsInvalidCombination() throws {
         let frame = GBSessionFrame(flag: [.hasSrcDID], srcDID: Data(repeating: 1, count: 11), payload: Data([0x46]))
         let roundTrip = try GBSessionCodec.decodePlain(try GBSessionCodec.encodePlain(frame))

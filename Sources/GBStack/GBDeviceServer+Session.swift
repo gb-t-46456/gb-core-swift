@@ -249,7 +249,8 @@ extension GBDeviceServer {
             sessionKey: pending.sk,
             localSessionID: pending.localSessionID,
             peerSessionID: cSessionID,
-            localDirection: 1
+            localDirection: 1,
+            micLength: pending.peer.isNonIP ? GBSessionCodec.nonIPMICLength : GBSessionCodec.ipMICLength
         )
         let session = SessionState(
             localSessionID: pending.localSessionID,

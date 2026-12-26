@@ -47,6 +47,11 @@ public struct GBDeviceConfiguration: Sendable {
     public var heartbeatEnabled: Bool
     public var supportsTimedValidation: Bool
     public var maxModelSize: Int
+    /// BLE/SLE provisioning: advertise support for NetConfigResult (0x51)
+    /// status reporting in NetConfigResp.StatusReport (§8.10.4). When false,
+    /// the controller disconnects BLE/SLE after NetConfigResp and confirms
+    /// provisioning via LAN mDNS discovery.
+    public var netconfigStatusReport: Bool
 
     /// Device attestation credentials. nil makes AttestReq return ERR_CERT_NOT_FOUND.
     public var credentials: GBCredentials?
@@ -83,6 +88,7 @@ public struct GBDeviceConfiguration: Sendable {
         heartbeatEnabled: Bool = true,
         supportsTimedValidation: Bool = true,
         maxModelSize: Int = GBStackConstants.defaultMaxModelSize,
+        netconfigStatusReport: Bool = false,
         credentials: GBCredentials? = try? GBCredentials.loadBundled(),
         typeURN: String? = nil
     ) {
@@ -115,6 +121,7 @@ public struct GBDeviceConfiguration: Sendable {
         self.heartbeatEnabled = heartbeatEnabled
         self.supportsTimedValidation = supportsTimedValidation
         self.maxModelSize = maxModelSize
+        self.netconfigStatusReport = netconfigStatusReport
         self.credentials = credentials
         self.typeURN = typeURN
     }

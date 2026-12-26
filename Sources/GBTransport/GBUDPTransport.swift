@@ -1,18 +1,48 @@
 import Foundation
 import Network
 
-/// A remote GB peer identified by host and UDP port (Part 1: IP peers are
-/// identified by IP address and port).
+/// Underlying link for a GB peer. IP (UDP) peers are keyed by host/port;
+/// BLE peers are keyed by a connection identifier (the NimBLE conn handle on
+/// the device side, or the peripheral identifier on the controller side).
+public enum GBPeerBearer: String, Hashable, Sendable {
+    case ip
+    case ble
+}
+
+/// A remote GB peer. IP peers are identified by host and UDP port; BLE peers
+/// are identified by a bearer-specific connection identifier.
 public struct GBPeer: Hashable, Sendable, CustomStringConvertible {
     public let host: String
     public let port: UInt16
+    public let bearer: GBPeerBearer
+    /// Non-nil only for BLE peers.
+    public let bleIdentifier: String?
 
     public init(host: String, port: UInt16) {
         self.host = host
         self.port = port
+        self.bearer = .ip
+        self.bleIdentifier = nil
     }
 
-    public var description: String { "\(host):\(port)" }
+    public init(bleIdentifier: String) {
+        self.host = "ble"
+        self.port = 0
+        self.bearer = .ble
+        self.bleIdentifier = bleIdentifier
+    }
+
+    public init(bleConnHandle: UInt16) {
+        self.init(bleIdentifier: "conn-\(bleConnHandle)")
+    }
+
+    public var isBLE: Bool { bearer == .ble }
+    public var isNonIP: Bool { bearer != .ip }
+
+    public var description: String {
+        if let bleIdentifier { return "BLE(\(bleIdentifier))" }
+        return "\(host):\(port)"
+    }
 
     /// Derives a peer from a Network.framework endpoint, dropping IPv6 scope
     /// suffixes so the same device always maps to the same key.
@@ -24,6 +54,8 @@ public struct GBPeer: Hashable, Sendable, CustomStringConvertible {
         }
         self.host = text
         self.port = port.rawValue
+        self.bearer = .ip
+        self.bleIdentifier = nil
     }
 }
 

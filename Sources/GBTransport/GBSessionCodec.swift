@@ -49,6 +49,8 @@ public enum GBSessionCodec {
     public static let sessionIDLength = 2
     public static let msgIDLength = 4
     public static let ipMICLength = 8
+    /// Non-IP (BLE/SLE) encrypted session frames use a 4-byte MIC (§8.8.3.3).
+    public static let nonIPMICLength = 4
 
     // MARK: Unencrypted (association / session establishment)
 
@@ -134,13 +136,25 @@ public struct GBSessionCipher: Sendable {
     public let peerSessionID: UInt16
     /// 0 when this endpoint initiated the session, 1 when it is the responder.
     public let localDirection: UInt8
+    /// MIC length for encrypted session frames: 8 on IP bearers, 4 on
+    /// BLE/SLE (§8.8.3.3). Association and session-establishment frames keep
+    /// their fixed 8-byte MIC.
+    public let micLength: Int
 
-    public init(sessionKey: Data, localSessionID: UInt16, peerSessionID: UInt16, localDirection: UInt8) {
+    public init(
+        sessionKey: Data,
+        localSessionID: UInt16,
+        peerSessionID: UInt16,
+        localDirection: UInt8,
+        micLength: Int = GBSessionCodec.ipMICLength
+    ) {
         precondition(sessionKey.count == 16)
+        precondition(micLength == GBSessionCodec.ipMICLength || micLength == GBSessionCodec.nonIPMICLength)
         self.sessionKey = sessionKey
         self.localSessionID = localSessionID
         self.peerSessionID = peerSessionID
         self.localDirection = localDirection
+        self.micLength = micLength
     }
 
     public var peerDirection: UInt8 { localDirection == 0 ? 1 : 0 }
@@ -207,7 +221,7 @@ public struct GBSessionCipher: Sendable {
             sessionID: peerSessionID,
             msgID: msgID
         )
-        let cipher = try GBCrypto.seal(plaintext, key: sessionKey, nonce: nonce, aad: aad, micLength: GBSessionCodec.ipMICLength)
+        let cipher = try GBCrypto.seal(plaintext, key: sessionKey, nonce: nonce, aad: aad, micLength: micLength)
         let obfuscated = GBSessionCipher.obfuscate(header: header, key: obfuscationKey, pseudonym: cipher)
 
         var out = Data([actualFlag.rawValue])
@@ -248,7 +262,7 @@ public struct GBSessionCipher: Sendable {
             key: sessionKey,
             nonce: nonce,
             aad: aad,
-            micLength: GBSessionCodec.ipMICLength
+            micLength: micLength
         ) else {
             throw GBSessionError.authenticationFailed
         }

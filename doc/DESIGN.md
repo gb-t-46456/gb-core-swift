@@ -2,9 +2,9 @@
 
 本仓库提供 GB 智能家居互联互通（第 1 部分：局域网接入要求）的 Swift 共享实现，最低支持 macOS 14 与 iOS 17，供独立应用依赖：
 
-- 设备模拟器 `gb-t-46456-device-simulator-for-mac`：依赖 `GBDeviceCoreKit`，使用 `GBStack` 的设备端服务与 `GBModel` 物模型。
-- macOS 设备调试器 `gb-t-46456-device-inspector-for-mac`：依赖 `GBDeviceCoreKit` 与 `GBInspectorKit`，使用控制器状态机、DNS-SD 浏览、模型解析与日志工具。
-- iPhone 设备调试器 `gb-t-46456-device-inspector-for-iphone`：依赖 `GBDeviceCoreKit` 与 `GBInspectorKit`，通过扫描模拟器二维码添加设备并复用同一控制器引擎。
+- 设备模拟器 `gb-device-simulator-for-mac`：依赖 `GBDeviceCoreKit`，使用 `GBStack` 的设备端服务与 `GBModel` 物模型。
+- macOS 设备调试器 `gb-device-inspector-for-mac`：依赖 `GBDeviceCoreKit` 与 `GBInspectorKit`，使用控制器状态机、DNS-SD 浏览、模型解析与日志工具。
+- iPhone 设备调试器 `gb-device-inspector-for-iphone`：依赖 `GBDeviceCoreKit` 与 `GBInspectorKit`，通过扫描模拟器二维码添加设备并复用同一控制器引擎。
 
 ## 分层结构
 
@@ -13,9 +13,9 @@ GBDeviceCoreKit (聚合库, @_exported)
   GBCodec        字节序、变长整数、TLV/TLV8、属性值编解码、CBOR
   GBCrypto       P-256、AES-CCM、HMAC/HKDF/PBKDF2、PAKE、测试设备凭据
   GBModel        产品规范/模板/定义、运行时实例、约束校验、物模型 CBOR 编码
-  GBTransport    传输帧、可靠传输（同步/分片/ACK/重传）、安全会话编解码、mDNS、UDP
-  GBStack        设备端服务编排（关联、会话、ACL、产品信息、模型查询、业务交互）
-  GBPairing      配网二维码（附录 E.1 表 E.1 + base64url + m 厂商扩展）编解码与严格校验
+  GBTransport    传输帧、可靠传输（同步/分片/ACK/重传）、安全会话编解码、mDNS、UDP、BLE/IP 对端承载
+  GBStack        设备端服务编排（关联、会话、ACL、产品信息、模型查询、业务交互、BLE 入口、NetConfig）
+  GBPairing      配网二维码（附录 E.1 表 E.1 + base64url + m 厂商扩展）与 BLE 广播（表 8-1-7）编解码与严格校验
 
 GBInspectorKit
   GBInspectorClient   控制器协议状态机（串行队列）
@@ -75,7 +75,8 @@ GBInspectorKit
 - `GBReliableTransport`：同步握手（SyncRequest / SyncResponse / SyncConfirm，回显响应方 nonce）、分片重组、累积 ACK、延迟/立即 ACK、乱序缓存、重复丢弃、超时指数退避重传与最大重试、不可靠帧透传。
 - `GBSessionCodec`：明文帧与加密帧、SessionFlag、DID 标志镜像；`GBSessionCipher` 负责 AES-CCM 加解密、nonce/AAD 计算、MsgHeader 混淆、MsgID 重放窗口；`GBPeer` 定义对端地址。
 - `GBMDNSAdvertisement` / `GBMDNSAdvertiser`：未关联 `_ISp._udp` 与已关联 `_ISo._udp` 记录及 TXT 编码，通过系统 `dnssd` 注册。
-- `GBUDPTransport`：基于 `Network.framework` 的 UDP 收发。
+- `GBUDPTransport`：基于 `Network.framework` 的 UDP 收发。`GBPeer` 区分 `.ip` 与 `.ble` 承载（`GBPeer(bleIdentifier:)` 控制器侧、`GBPeer(bleConnHandle:)` 设备侧）；`GBReliableTransport.setMSS(_:)` 支持 BLE ATT MTU 变化后调整分片大小。
+- BLE（非 IP）承载：`GBSessionCodec.nonIPMICLength = 4`；会话建立后 `GBSessionCipher(micLength: 4)` 使用 4 字节 MIC（关联/会话建立阶段仍为 8 字节）。
 
 ### `GBStack`
 
@@ -87,13 +88,15 @@ GBInspectorKit
 4. **ACL**（`+ACL.swift`）：查询/删除、权限判定、删除通知与清除会话、删除最后一条记录的恢复出厂。
 5. **产品信息与本地模型查询**（`+ProductInfo.swift`）：ProductInfoResponse、LocalModelResponse 分段与 JobID/Offset 续传状态。
 6. **业务交互**（`+Business.swift`）：属性读/写、定时写、方法调用、定时调用、属性上报、事件上报与错误映射；本地 API `setProperty` / `reportProperty` / `emitEvent` 供模拟器应用使用。
+7. **BLE 与 NetConfig**（`+BLE.swift` / `+NetConfig.swift` / `GBNetConfig.swift`）：`handleBLEFrame(connHandle:attMTU:data:)` 入口按 `max(23, ATT_MTU) - 7` 设置 MSS 并送入可靠传输，`bleDisconnected(connHandle:)` 清理会话/待处理会话/关联/缓存；`setNetConfigHandler` 处理加密会话内 `0x4F` 并回复 `0x50`（RetCode 11：非 BLE 承载、权限不足、格式错误或未注册回调）；`reportNetConfigResult(_:)` 向最近活跃的非 IP 会话发送 `0x51`。
 
 ## `GBInspectorKit`
 
 - `GBInspectorClient` 控制器状态机：`idle → connecting → synced → associated → sessionActive`，提供产品信息、配置关联、安全会话、本地模型查询、属性/方法业务、ACL 查询删除、心跳与详细分层日志埋点。
 - `GBMDNSBrowser`：浏览 `_ISp._udp` / `_ISo._udp`，解析主机、地址、端口与 TXT。
 - `GBRemoteModelParser`：将设备本地 CBOR 模型转换为 `GBRemoteModel` / 服务 / 属性 / 动作 / 事件，并按 `scale` / valueRange 计算小数位与系数。
-- 集成测试使用 `LoopbackLink` 将控制器 `sendDatagram` 接到真实 `GBDeviceServer.handleDatagram` 做回环验证，不依赖真实网络或 mDNS。
+- BLE 控制器入口：`connectBLE(identifier:attMTU:deviceDIDHex:send:)`、`handleBLEFrame(_:)`、`updateBLEAttMTU(_:)`，以及 NetConfig `requestNetConfig(_:)` / `waitForNetConfigResult(timeout:)` / `configureNetwork(_:)`；`GBBLEAdvertisement` 提供完整广播解析与 CoreBluetooth 服务数据值解析助手。
+- 集成测试使用 `LoopbackLink` 将控制器 `sendDatagram` 接到真实 `GBDeviceServer.handleDatagram` 做回环验证；BLE 回环测试把 `send` 闭包接到 `GBDeviceServer.handleBLEFrame`，不依赖真实网络、CoreBluetooth 或 mDNS。
 
 ## 测试
 
@@ -101,4 +104,6 @@ GBInspectorKit
 - `GBCryptoTests`：AES-CCM、KDF/凭据、NoOOB 常量、PAKE 全流程。
 - `GBTransportTests`：帧编解码、同步握手与分片、重传退避、会话加密/篡改/DID 镜像/会话 ID。
 - `GBStackTests`：完整配置关联→会话→产品信息→模型查询→属性读写/定时/方法/不支持操作码→ACL 查询/删除→出厂重置、明文产品信息与窗口关闭、PAKE 忙/非法点、事件上报。
-- `GBInspectorKitTests`：控制器完整流程、事件上报与关闭会话、动态 PIN / No-OOB / 不匹配口令来源、手动 DID 校验与未知操作码。
+- `GBPairingTests`：附录 E.1 二维码、BLE 广播编解码/校验。
+- `GBStackTests`：NetConfig TLV/响应/结果与 BLE MSS。
+- `GBInspectorKitTests`：控制器完整流程、事件上报与关闭会话、动态 PIN / No-OOB / 不匹配口令来源、手动 DID 校验与未知操作码、BLE 配网回环（4 字节 MIC、NetConfig 成功/拒绝/失败/超时、StatusReport=0、MTU 更新、断开清理、IP 承载拒绝）。
